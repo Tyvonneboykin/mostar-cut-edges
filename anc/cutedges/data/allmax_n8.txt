@@ -1,0 +1,18 @@
+n=8 k=0 max=60 count=2
+  G??F~{
+  G?B~~{
+n=8 k=1 max=52 count=2
+  G??Fv{
+  G?AFvs
+n=8 k=2 max=46 count=1
+  G??Ff{
+n=8 k=3 max=42 count=1
+  G??FF{
+n=8 k=4 max=40 count=3
+  G??EFw
+  G??EF{
+  G?ACNw
+n=8 k=5 max=40 count=1
+  G??CF{
+n=8 k=7 max=42 count=1
+  G???F{

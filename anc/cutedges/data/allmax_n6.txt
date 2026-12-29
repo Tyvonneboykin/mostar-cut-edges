@@ -1,0 +1,10 @@
+n=6 k=0 max=24 count=1
+  E?~w
+n=6 k=1 max=20 count=1
+  E?zw
+n=6 k=2 max=18 count=1
+  E?rw
+n=6 k=3 max=18 count=1
+  E?bw
+n=6 k=5 max=20 count=1
+  E?Bw

@@ -1,0 +1,8 @@
+n=4 nonthr=3 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=5 nonthr=18 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=6 nonthr=124 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=7 nonthr=980 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=8 nonthr=12218 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=9 nonthr=274412 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+n=10 nonthr=12004656 | M(some maxdeg x works)=fail 0 | every maxdeg x works: fail 0 | y=maxdeg partner: some works fail 0, all work fail 0 | formula mismatches 0
+ALLDONE

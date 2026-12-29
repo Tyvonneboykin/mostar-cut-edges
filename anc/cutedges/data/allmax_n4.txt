@@ -1,0 +1,6 @@
+n=4 k=0 max=4 count=1
+  C^
+n=4 k=1 max=4 count=1
+  CV
+n=4 k=3 max=6 count=1
+  CF

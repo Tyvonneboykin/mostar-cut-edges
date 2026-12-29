@@ -1,0 +1,76 @@
+m=8 twoedgeconnected=7403
+K=0 best=60 g6=G??F~{ x=0
+K=1 best=69 g6=G?B~~{ x=0
+K=2 best=78 g6=G?B~~{ x=0
+K=3 best=87 g6=G?B~~{ x=0
+K=4 best=96 g6=G?B~~{ x=0
+K=5 best=111 g6=G?B~~{ x=0
+K=6 best=126 g6=G?B~~{ x=0
+K=7 best=141 g6=G?B~~{ x=0
+K=8 best=156 g6=G?B~~{ x=0
+K=9 best=171 g6=G?B~~{ x=0
+K=10 best=186 g6=G?B~~{ x=0
+K=11 best=201 g6=G?B~~{ x=0
+K=12 best=216 g6=G?B~~{ x=0
+K=13 best=232 g6=G?~v~{ x=0
+K=14 best=248 g6=G?~v~{ x=0
+K=15 best=264 g6=G?~v~{ x=0
+K=16 best=280 g6=G?~v~{ x=0
+K=17 best=296 g6=G?~v~{ x=0
+K=18 best=312 g6=G?~v~{ x=0
+K=19 best=328 g6=G?~v~{ x=0
+K=20 best=344 g6=G?~v~{ x=0
+K=21 best=360 g6=G?~v~{ x=0
+K=22 best=376 g6=G?~v~{ x=0
+K=23 best=392 g6=G?~v~{ x=0
+K=24 best=408 g6=G?~v~{ x=0
+K=25 best=424 g6=G?~v~{ x=0
+K=26 best=440 g6=G?~v~{ x=0
+K=27 best=456 g6=G?~v~{ x=0
+K=28 best=472 g6=G?~v~{ x=0
+K=29 best=488 g6=G?~v~{ x=0
+K=30 best=504 g6=G?~v~{ x=0
+K=31 best=520 g6=G?~v~{ x=0
+K=32 best=536 g6=G?~v~{ x=0
+K=33 best=552 g6=G?~v~{ x=0
+K=34 best=568 g6=G?~v~{ x=0
+K=35 best=584 g6=G?~v~{ x=0
+K=36 best=600 g6=G?~v~{ x=0
+K=37 best=616 g6=G?~v~{ x=0
+K=38 best=632 g6=G?~v~{ x=0
+K=39 best=648 g6=G?~v~{ x=0
+K=40 best=664 g6=G?~v~{ x=0
+K=41 best=680 g6=G?~v~{ x=0
+K=42 best=696 g6=G?~v~{ x=0
+K=43 best=712 g6=G?~v~{ x=0
+K=44 best=728 g6=G?~v~{ x=0
+K=45 best=744 g6=G?~v~{ x=0
+K=46 best=760 g6=G?~v~{ x=0
+K=47 best=776 g6=G?~v~{ x=0
+K=48 best=792 g6=G?~v~{ x=0
+K=49 best=808 g6=G?~v~{ x=0
+K=50 best=824 g6=G?~v~{ x=0
+K=51 best=840 g6=G?~v~{ x=0
+K=52 best=856 g6=G?~v~{ x=0
+K=53 best=872 g6=G?~v~{ x=0
+K=54 best=888 g6=G?~v~{ x=0
+K=55 best=904 g6=G?~v~{ x=0
+K=56 best=920 g6=G?~v~{ x=0
+K=57 best=936 g6=G?~v~{ x=0
+K=58 best=952 g6=G?~v~{ x=0
+K=59 best=968 g6=G?~v~{ x=0
+K=60 best=984 g6=G?~v~{ x=0
+K=61 best=1000 g6=G?~v~{ x=0
+K=62 best=1016 g6=G?~v~{ x=0
+K=63 best=1032 g6=G?~v~{ x=0
+K=64 best=1048 g6=G?~v~{ x=0
+line sigma=7 beta=60 g6=G??F~{ x=6
+line sigma=8 beta=52 g6=G?Bv~{ x=5
+line sigma=9 beta=48 g6=G?bv~{ x=5
+line sigma=10 beta=42 g6=G?BF~{ x=5
+line sigma=11 beta=40 g6=G?AF~{ x=0
+line sigma=12 beta=40 g6=G??F~{ x=0
+line sigma=13 beta=36 g6=G?bv~{ x=0
+line sigma=14 beta=34 g6=G?Bv~{ x=0
+line sigma=15 beta=36 g6=G?B~~{ x=0
+line sigma=16 beta=24 g6=G?~v~{ x=0

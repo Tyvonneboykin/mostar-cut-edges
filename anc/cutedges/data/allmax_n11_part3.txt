@@ -1,0 +1,23 @@
+n=11 k=0 max=168 count=1
+  J???F~~~~~_
+n=11 k=1 max=140 count=1
+  J??CBz|~^z_
+n=11 k=2 max=122 count=4
+  J???FA^f{~_
+  J??E@{~Nx~_
+  J?AA@bx}^r_
+  J?AAFrx}^r_
+n=11 k=3 max=114 count=1
+  J???F?^Fw~_
+n=11 k=4 max=102 count=1
+  J???FB`wW~_
+n=11 k=5 max=92 count=2
+  J?AA@_oK^o_
+  J?AA@_pK]R_
+n=11 k=6 max=86 count=2
+  J??CCD__s|?
+  J??CCD__s~?
+n=11 k=7 max=83 count=1
+  J??CCD_ECL_
+n=11 k=8 max=76 count=1
+  J??CCD_ECH_

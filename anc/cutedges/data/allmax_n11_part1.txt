@@ -1,0 +1,23 @@
+n=11 k=0 max=162 count=1
+  J???CB~~~~_
+n=11 k=1 max=150 count=1
+  J???CB}~n|_
+n=11 k=2 max=128 count=1
+  J???CB{~N|_
+n=11 k=3 max=112 count=1
+  J??CEA{nLx_
+n=11 k=4 max=100 count=4
+  J???C@?}F{_
+  J???C@_fK|_
+  J???C@obk\_
+  J??CB`p[[Z_
+n=11 k=5 max=95 count=1
+  J???C@o[K\_
+n=11 k=6 max=92 count=1
+  J???C@_WK|_
+n=11 k=7 max=89 count=1
+  J???C@?_V}?
+n=11 k=8 max=84 count=1
+  J???C@?GF}?
+n=11 k=10 max=84 count=1
+  J???C@?GF{?

@@ -1,0 +1,79 @@
+m=9 twoedgeconnected=197442
+K=0 best=90 g6=H??F~~~ x=0
+K=1 best=102 g6=H??F~~~ x=0
+K=2 best=114 g6=H??F~~~ x=0
+K=3 best=126 g6=H??F~~~ x=0
+K=4 best=138 g6=H??F~~~ x=0
+K=5 best=150 g6=H??F~~~ x=0
+K=6 best=168 g6=H??F~~~ x=0
+K=7 best=188 g6=H?B~~~~ x=0
+K=8 best=208 g6=H?B~~~~ x=0
+K=9 best=228 g6=H?B~~~~ x=0
+K=10 best=248 g6=H?B~~~~ x=0
+K=11 best=268 g6=H?B~~~~ x=0
+K=12 best=288 g6=H?B~~~~ x=0
+K=13 best=308 g6=H?B~~~~ x=0
+K=14 best=328 g6=H?B~~~~ x=0
+K=15 best=348 g6=H?B~~~~ x=0
+K=16 best=368 g6=H?B~~~~ x=0
+K=17 best=388 g6=H?B~~~~ x=0
+K=18 best=408 g6=H?B~~~~ x=0
+K=19 best=428 g6=H?B~~~~ x=0
+K=20 best=448 g6=H?B~~~~ x=0
+K=21 best=468 g6=H?B~~~~ x=0
+K=22 best=488 g6=H?B~~~~ x=0
+K=23 best=508 g6=H?B~~~~ x=0
+K=24 best=528 g6=H?B~~~~ x=0
+K=25 best=548 g6=H?B~~~~ x=0
+K=26 best=568 g6=H?B~~~~ x=0
+K=27 best=588 g6=H?B~~~~ x=0
+K=28 best=608 g6=H?B~~~~ x=0
+K=29 best=628 g6=H?B~~~~ x=0
+K=30 best=648 g6=H?B~~~~ x=0
+K=31 best=668 g6=H?B~~~~ x=0
+K=32 best=688 g6=H?B~~~~ x=0
+K=33 best=708 g6=H?B~~~~ x=0
+K=34 best=728 g6=H?B~~~~ x=0
+K=35 best=748 g6=H?B~~~~ x=0
+K=36 best=768 g6=H?B~~~~ x=0
+K=37 best=788 g6=H?B~~~~ x=0
+K=38 best=808 g6=H?B~~~~ x=0
+K=39 best=828 g6=H?B~~~~ x=0
+K=40 best=848 g6=H?B~~~~ x=0
+K=41 best=868 g6=H?B~~~~ x=0
+K=42 best=888 g6=H?B~~~~ x=0
+K=43 best=908 g6=H?B~~~~ x=0
+K=44 best=928 g6=H?B~~~~ x=0
+K=45 best=948 g6=H?B~~~~ x=0
+K=46 best=968 g6=H?B~~~~ x=0
+K=47 best=988 g6=H?B~~~~ x=0
+K=48 best=1008 g6=H?B~~~~ x=0
+K=49 best=1028 g6=H?B~~~~ x=0
+K=50 best=1048 g6=H?B~~~~ x=0
+K=51 best=1068 g6=H?B~~~~ x=0
+K=52 best=1088 g6=H?B~~~~ x=0
+K=53 best=1108 g6=H?B~~~~ x=0
+K=54 best=1128 g6=H?B~~~~ x=0
+K=55 best=1148 g6=H?B~~~~ x=0
+K=56 best=1168 g6=H?B~~~~ x=0
+K=57 best=1188 g6=H?B~~~~ x=0
+K=58 best=1208 g6=H?B~~~~ x=0
+K=59 best=1228 g6=H?B~~~~ x=0
+K=60 best=1248 g6=H?B~~~~ x=0
+K=61 best=1268 g6=H?B~~~~ x=0
+K=62 best=1288 g6=H?B~~~~ x=0
+K=63 best=1308 g6=H?B~~~~ x=0
+K=64 best=1328 g6=H?B~~~~ x=0
+line sigma=8 beta=90 g6=H??F~~~ x=6
+line sigma=9 beta=80 g6=H??Fv~~ x=6
+line sigma=10 beta=76 g6=H?AFv~~ x=6
+line sigma=11 beta=70 g6=H?BFv~~ x=6
+line sigma=12 beta=66 g6=H?B@~~~ x=6
+line sigma=13 beta=60 g6=H??CF~~ x=0
+line sigma=14 beta=62 g6=H?BF~~~ x=5
+line sigma=15 beta=56 g6=H?AFf~~ x=0
+line sigma=16 beta=60 g6=H?AF~~~ x=0
+line sigma=17 beta=56 g6=H??Fv~~ x=0
+line sigma=18 beta=60 g6=H??F~~~ x=0
+line sigma=19 beta=48 g6=H?Bv~~~ x=0
+line sigma=20 beta=48 g6=H?B~~~~ x=0

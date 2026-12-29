@@ -1,0 +1,21 @@
+n=11 k=0 max=162 count=1
+  J???Fz~~~~_
+n=11 k=1 max=142 count=1
+  J???EA~n|~_
+n=11 k=2 max=132 count=1
+  J???E?~Nx~_
+n=11 k=3 max=114 count=1
+  J??CBA\f[z_
+n=11 k=4 max=100 count=1
+  J???E?oBw^_
+n=11 k=5 max=96 count=2
+  J???EB?o^{_
+  J???EB@oX~_
+n=11 k=6 max=90 count=1
+  J???E?ooO^_
+n=11 k=7 max=83 count=1
+  J???E?oB?^?
+n=11 k=8 max=78 count=1
+  J???E?oBCF_
+n=11 k=10 max=78 count=1
+  J???E?oB?F_

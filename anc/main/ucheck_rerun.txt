@@ -1,0 +1,8 @@
+n=3 f=2 graphs=4 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:2 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=4 f=6 graphs=11 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:4 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=5 f=12 graphs=34 L>f:0 | L=f:5 without_universal:0 chain_violations:0 | Mo=f(conn):2 not_correct_split:0 | diam<=2&Mo=L:6 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=6 f=24 graphs=156 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:10 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=7 f=40 graphs=1044 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:14 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=8 f=60 graphs=12346 L>f:0 | L=f:11 without_universal:0 chain_violations:0 | Mo=f(conn):2 not_correct_split:0 | diam<=2&Mo=L:21 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=9 f=90 graphs=274668 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:29 not_complete_multipartite:0 | cmp_with_diam>2:0
+n=10 f=126 graphs=12005168 L>f:0 | L=f:1 without_universal:0 chain_violations:0 | Mo=f(conn):1 not_correct_split:0 | diam<=2&Mo=L:41 not_complete_multipartite:0 | cmp_with_diam>2:0

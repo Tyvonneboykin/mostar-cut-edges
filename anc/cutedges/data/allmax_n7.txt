@@ -1,0 +1,12 @@
+n=7 k=0 max=40 count=1
+  F?B~w
+n=7 k=1 max=34 count=1
+  F?Bvw
+n=7 k=2 max=30 count=1
+  F?Bfw
+n=7 k=3 max=28 count=1
+  F?BFw
+n=7 k=4 max=28 count=1
+  F?AFw
+n=7 k=6 max=30 count=1
+  F??Fw

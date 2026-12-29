@@ -1,0 +1,32 @@
+m=11 twoedgeconnected=207839023
+K=0 best=162 g6=J???CB~~~~_ x=0
+K=1 best=180 g6=J???CB~~~~_ x=1
+K=2 best=198 g6=J???CB~~~~_ x=1
+K=3 best=216 g6=J???CB~~~~_ x=1
+K=4 best=234 g6=J???CB~~~~_ x=1
+K=5 best=252 g6=J???CB~~~~_ x=1
+K=6 best=274 g6=J??Fv~~~~~_ x=0
+K=7 best=303 g6=J??Fv~~~~~_ x=0
+K=8 best=332 g6=J??Fv~~~~~_ x=0
+K=9 best=361 g6=J??Fv~~~~~_ x=0
+line sigma=10 beta=162 g6=J???CB~~~~_ x=8
+line sigma=11 beta=148 g6=J???CB|~~~_ x=8
+line sigma=12 beta=150 g6=J???CB}~~~_ x=8
+line sigma=13 beta=150 g6=J??CFz~~~~_ x=7
+line sigma=14 beta=146 g6=J???Fr~~~~_ x=7
+line sigma=15 beta=130 g6=J??CEB{~~~_ x=8
+line sigma=16 beta=130 g6=J??CFF~~~~_ x=7
+line sigma=17 beta=126 g6=J??EDf~~~~_ x=7
+line sigma=18 beta=126 g6=J??CBb~~~~_ x=7
+line sigma=19 beta=118 g6=J?ABFb~~~~_ x=7
+line sigma=20 beta=120 g6=J?AAFB~~~~_ x=7
+line sigma=21 beta=122 g6=J??CEB~~~~_ x=0
+line sigma=22 beta=126 g6=J???CB~~~~_ x=0
+line sigma=23 beta=114 g6=J???CB}~~~_ x=1
+line sigma=24 beta=120 g6=J???CB~~~~_ x=1
+line sigma=25 beta=118 g6=J??CFz~~~~_ x=0
+line sigma=26 beta=114 g6=J???Fr~~~~_ x=0
+line sigma=27 beta=110 g6=J??CFz~~~~_ x=1
+line sigma=28 beta=104 g6=J?AAF~~~~~_ x=2
+line sigma=29 beta=100 g6=J??Fv~~~~~_ x=0
+line sigma=30 beta=88 g6=J?AF~z~~~~_ x=1
