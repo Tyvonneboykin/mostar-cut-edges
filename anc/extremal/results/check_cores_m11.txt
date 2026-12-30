@@ -1,0 +1,4 @@
+m=11, all 40 parts, K<=24
+blocks 902818087
+  split, x independent, a=4: 70
+  split, x independent, a=5: 90

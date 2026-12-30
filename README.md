@@ -1,10 +1,10 @@
 # The maximum Mostar index of graphs with a given number of cut edges
 
-Tyvonne Boykin, Von Base Enterprises. This repository holds two papers. The first appeared on 29 December 2026. The second appeared the same day and was extended on 30 December 2026.
+Tyvonne Boykin, Von Base Enterprises. This repository holds two papers. The first appeared on 29 December 2026. The second appeared the same day and was extended twice on 30 December 2026.
 
-## New: the cut-edge formula for every n
+## New: the cut-edge formula for every n, and all extremal graphs
 
-- Paper: [mostar_cut_edges_all_n.pdf](mostar_cut_edges_all_n.pdf) (20 pages, version of 30 December 2026), LaTeX source: [mostar_cut_edges_all_n.tex](mostar_cut_edges_all_n.tex)
+- Paper: [mostar_cut_edges_all_n.pdf](mostar_cut_edges_all_n.pdf) (26 pages, third version, 30 December 2026), LaTeX source: [mostar_cut_edges_all_n.tex](mostar_cut_edges_all_n.tex)
 
 Let M(n,k) be the largest Mostar index of a connected graph on n vertices with exactly k cut edges. The paper proves
 
@@ -12,9 +12,16 @@ Let M(n,k) be the largest Mostar index of a connected graph on n vertices with e
 
 where F(m,K) is an explicit maximum over complete split graphs on m vertices. This was Conjecture 7.5 of the first paper below, which this paper turns into a theorem. The proof covers every size and is by hand, except for a short finite check of integer inequalities ([lemmaV_small.py](anc/allsizes/lemmaV_small.py), Table 1 of the paper). For n-k >= 7 the paper also shows that the maximum is attained with a clique of between floor((n-k+1)/3) and (n-k)/2 vertices, and with the k pendant edges at a vertex of the independent set.
 
-The 10-page version of 29 December proved the case n-k >= 12 by hand and used the computer enumeration of the first paper ([anc/cutedges/](anc/cutedges/)) for n-k <= 11. That enumeration is now only an independent check. The earlier version is in this repository's history (commit 7d9059f). Further checks: [anc/allsizes/](anc/allsizes/).
+New in the third version (Theorem 1.3, Section 5): the complete list of the graphs that attain M(n,k). Put m = n-k. For m >= 8 they are
 
-Status: the proofs were developed largely with an AI system, and the proof of the formula was checked by independent AI readers. It has not yet been peer reviewed.
+- complete split graphs on m vertices (a clique of a vertices joined to b = m-a independent vertices, for the one or two optimal values of a) with the k pendant edges at independent vertices: all at one vertex if k >= b, and spread in any way if k < b;
+- if m is even and k >= (m/2)(m/2 - 1), one more graph: the split graph with a = b = m/2 with one clique edge deleted, and all pendant edges at one independent vertex.
+
+For m <= 7 the list has a few more cases. The proof is by hand; the check programs are in [anc/extremal/](anc/extremal/).
+
+The 10-page version of 29 December proved the case n-k >= 12 by hand and used the computer enumeration of the first paper ([anc/cutedges/](anc/cutedges/)) for n-k <= 11. That enumeration is now only an independent check. The earlier versions are in this repository's history (commits 7d9059f and cc91cc5). Further checks: [anc/allsizes/](anc/allsizes/).
+
+Status: the proofs were developed largely with an AI system, and the proofs of the formula and of the list of extremal graphs were checked by independent AI readers. The work has not yet been peer reviewed.
 
 ## First paper: A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges
 
@@ -29,7 +36,7 @@ The Mostar index of a connected graph G is Mo(G) = sum over edges uv of |n_G(u,v
 
 - The maximum Mostar index and its extremal graphs were proved first by N. Chen, M. Liu, Z. Ren and G. Wang, arXiv:2612.45132 (28 December 2026). The first paper gives a second, independent proof by a different method (Kelmans shifting through the bound Mo**). Chen et al. also cite an earlier proof by Y. Li, which we have not been able to read.
 - The universal-vertex result for Mo** and the maximum of Mo** are proved explicitly in the first paper; as it notes, both can also be derived from the argument of Chen et al.
-- The results on graphs with exactly k cut edges are new to our knowledge: the lower bound M(n,k) >= k(n-2) + F(n-k,k) for all n and 1 <= k <= n-3 and a computer-assisted proof that it is exact whenever n-k <= 11 (first paper, Section 7), the proof that it is exact for all n-k >= 3 (new paper; it uses the idea of Chen et al. to order the vertices by degree and count triangles), and a counterexample to the upper bound in S. M. Hosamani, arXiv:2604.06839.
+- The results on graphs with exactly k cut edges are new to our knowledge: the lower bound M(n,k) >= k(n-2) + F(n-k,k) for all n and 1 <= k <= n-3 and a computer-assisted proof that it is exact whenever n-k <= 11 (first paper, Section 7), the proof that it is exact for all n-k >= 3 (new paper; it uses the idea of Chen et al. to order the vertices by degree and count triangles), the list of all extremal graphs for 1 <= k <= n-3 (new paper, Theorem 1.3), and a counterexample to the upper bound in S. M. Hosamani, arXiv:2604.06839.
 
 ## Rerunning the computer checks
 
@@ -40,4 +47,4 @@ Requirements: Linux, gcc, Python 3, and nauty's geng (Debian/Ubuntu package `nau
     for m in 3 4 5 6 7 8 9 10; do nauty-geng -cq $m | ./envelope > env_m$m.txt; done
     python3 check_envelope.py 10
 
-Full instructions for every check, including the m = 11 run and the checks of Sections 2 to 6, are in [anc/README.md](anc/README.md). Sections 2 to 6 of the first paper do not depend on computation; Theorem 7.4 (the exact value for n-k <= 11) is computer-assisted; the new paper proves it without that enumeration. The checks for the new paper run with `sh anc/allsizes/run_checks.sh WORKDIR`.
+Full instructions for every check, including the m = 11 run and the checks of Sections 2 to 6, are in [anc/README.md](anc/README.md). Sections 2 to 6 of the first paper do not depend on computation; Theorem 7.4 (the exact value for n-k <= 11) is computer-assisted; the new paper proves it without that enumeration. The checks for the new paper run with `sh anc/allsizes/run_checks.sh WORKDIR` and `sh anc/extremal/run_checks.sh WORKDIR`.

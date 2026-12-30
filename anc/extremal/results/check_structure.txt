@@ -1,0 +1,25 @@
+m=5
+eq3.4: L1 edgeless, m<=5: 236
+eq3.4: a=1: 96
+eq3.4: ecc 3 family: 7
+eq3.4: family G(a,b,q), J with edge or a=1..: 456
+max: complete split: 71
+max: complete split (with bridges): 4
+m=6
+eq3.4: family G(a,b,q), J with edge or a=1..: 789
+max: complete split: 77
+max: exception S_{a,a}-e: 57
+m=7
+eq3.4: family G(a,b,q), J with edge or a=1..: 1331
+max: complete split: 105
+m=8
+eq3.4: family G(a,b,q), J with edge or a=1..: 1956
+max: complete split: 112
+max: exception S_{a,a}-e: 52
+m=9 (four parts)
+eq3.4: family G(a,b,q), J with edge or a=1..: 576
+max: complete split: 36
+eq3.4: family G(a,b,q), J with edge or a=1..: 461
+max: complete split: 95
+eq3.4: family G(a,b,q), J with edge or a=1..: 514
+eq3.4: family G(a,b,q), J with edge or a=1..: 549

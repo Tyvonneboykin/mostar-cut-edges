@@ -33,7 +33,7 @@ exactly $k$ cut edges, for all $n$ and $1\le k\le n-3$. With $m=n-k$,
 M(n,k)=k(n-2)+F(m,k),
 \]
 where $F(m,k)$ is an explicit maximum over complete split graphs on $m$ vertices. The maximum is attained by such a graph with $k$ pendant edges at one vertex; for $m\ge7$ this vertex can be taken in the independent set of the split graph and the clique has between
-$\lfloor(m+1)/3\rfloor$ and $m/2$ vertices. The proof does not depend on computation, apart from a short finite check of integer inequalities. It extends the method by which Chen, Liu, Ren and Wang recently determined the maximum of $\Mo$ over all connected graphs on $n$ vertices to graphs with one heavy vertex. The formula replaces
+$\lfloor(m+1)/3\rfloor$ and $m/2$ vertices. The proof does not depend on computation, apart from a short finite check of integer inequalities. It extends the method by which Chen, Liu, Ren and Wang recently determined the maximum of $\Mo$ over all connected graphs on $n$ vertices to graphs with one heavy vertex. We also determine all graphs that attain the maximum. For $m\ge8$ they are the graphs $S_{a,b}$, $a+b=m$, with optimal $a$ and with the pendant edges at the independent set, all at one vertex if $k\ge b$ and distributed arbitrarily if $k<b$, and, for even $m$ and $k\ge\frac m2(\frac m2-1)$, one more graph, obtained from $S_{m/2,m/2}$ by deleting an edge of the clique, with all pendant edges at one vertex of the independent set. The formula replaces
 an upper bound in a recent preprint, to which we give a counterexample. In an appendix we give a second proof of the theorem of Chen et al., by
 Kelmans shifting.
 \end{abstract}
@@ -77,22 +77,42 @@ M(n,k)=k(n-2)+\max\bigl\{B_k(a,m-a):\lfloor (m+1)/3\rfloor\le a\le m/2\bigr\}.
 \]
 \end{corollary}
 
+Our second main result describes all extremal graphs. Attaching a pendant vertex to $v$ means adding a new vertex that is adjacent only to $v$. In $S_{a,b}$ we call the $a$ vertices of $K_a$ the \emph{clique} and the other $b$ vertices the \emph{independent set}.
+
+\begin{theorem}\label{thm:ext}
+Let $1\le k\le n-3$ and $m=n-k$. A connected graph $G$ on $n$ vertices with exactly $k$ cut edges satisfies $\Mo(G)=M(n,k)$ if and only if it is obtained by attaching $k$ pendant vertices to a graph $H$ on $m$ vertices in one of the following ways.
+\begin{enumerate}
+\item[(a)] $H=S_{a,b}$ with $a,b\ge2$, $a+b=m$ and $B_k(a,b)=F(m,k)$, and the pendant vertices are attached to vertices of the independent set: to one vertex if $k\ge b$, and in an arbitrary way if $k\le b-1$.
+\item[(b)] $m=2a$ is even, $H$ is obtained from $S_{a,a}$ by deleting one edge of the clique, all pendant vertices are attached to one vertex of the independent set, and $k\ge a(a-1)$ if $m\ge6$, $k\ge4$ if $m=4$.
+\item[(c)] $m\le7$, and either $m=3$, $H=K_3$ and all pendant vertices are attached to one vertex; or $4\le m\le6$, $k\le4$, $H=S_{2,m-2}$ and all pendant vertices are attached to one vertex of the clique; or $m=7$, $k\le3$, $H=S_{2,5}$, one vertex of the clique has at least one pendant vertex, the other has none, and the remaining pendant vertices are attached to the independent set in an arbitrary way.
+\end{enumerate}
+\end{theorem}
+
+For $m=4$ the graph $H$ in (b) is the $4$-cycle. The numbers $a$ that occur in (a) are described in Proposition~\ref{prop:opt} and, for $m\le7$, in the table after its proof: for given $m\ge5$ and $k$ there are at most two of them, and if there are two, they are consecutive. The number of extremal graphs behaves very differently for small and for large $k$.
+
+\begin{corollary}\label{cor:count}
+\begin{enumerate}
+\item[(i)] If $m=n-k\ge8$ and $k\le m/2-1$, then the number of extremal graphs, up to isomorphism, is $\pi(k)$ or $2\pi(k)$, where $\pi(k)$ is the number of partitions of $k$. Both cases occur; the second one for instance for $m=13$, $k=4$, where $a=4$ and $a=5$ are optimal.
+\item[(ii)] If $m=n-k\ge4$ and $k>m^2/4$, then there is exactly one extremal graph if $m$ is odd, and there are exactly two if $m$ is even.
+\end{enumerate}
+\end{corollary}
+
 \medskip\noindent\textbf{Relation to earlier work.} In~\cite[Conjecture~20]{DMSTZ} it was conjectured that among all graphs on $n$ vertices the split graph $S_{n/3,2n/3}$ has the maximal Mostar index. Put
 \[
 f(n)=\max_{1\le a\le n-1}a(n-a)(n-a-1),
 \]
 so that $f(n)$ is the maximum of $\Mo(S_{a,n-a})$. After partial results in~\cite{GT,MPRW,MPRW2}, Chen, Liu, Ren and Wang~\cite{CLRW} (arXiv, 28 December 2026) proved that $\Mo(G)\le f(n)$ for every connected graph on $n\ge3$ vertices and found all graphs with equality. They have priority for this theorem; they also cite a proof of it by
 Li~\cite{Li}, which we have not been able to read. Our Theorem~\ref{thm:cutfull} is a refinement of the value $f(n)$, in the following sense. For $n\ge5$ the case $k=0$ of the formula in Theorem~\ref{thm:cutfull} is their theorem for graphs without cut edges, $f(n)=F(n,0)$, and $f(n)$ is the largest of the numbers $M(n,k)$ over all $k\ge0$.
-Theorem~\ref{thm:cutfull} gives the maximum separately for every $k\ge1$. It does not contain their description of the extremal graphs, and it was not proved independently of their method: they order the vertices by degree and count each triangle at its first and
+Theorem~\ref{thm:cutfull} gives the maximum separately for every $k\ge1$. Its extremal graphs are described in Theorem~\ref{thm:ext}; the extremal graphs for $k=0$ are due to Chen et al. Theorem~\ref{thm:cutfull} was not proved independently of their method: they order the vertices by degree and count each triangle at its first and
 its middle vertex, and Section~\ref{ss:bound} below starts from this idea. To treat a vertex $x$ that carries an extra weight $K$, we order the vertices by degree minus $K$ times the distance from $x$, keep track of the layers around $x$, and then have to solve an extremal
 problem for layered digraphs, which is the main part of the proof (Sections~\ref{ss:conf}--\ref{ss:compare}).
 
 Hosamani~\cite{Hos} studied $M(n,k)$ and stated an upper bound, which holds for $n-k=3$ but fails whenever $n-k\ge4$ (Remark~\ref{rem:hos}).
 
 \medskip\noindent\textbf{Earlier versions.} In a first paper~\cite{v4}, made public on 29 December 2026, we proved the lower bound in Theorem~\ref{thm:cutfull} for all $n$ and $k$, proved equality for $n-k\le11$ by an exhaustive computation, and stated the general case as a conjecture. The first version of the present paper, made public on the same day, proved the upper bound by hand for $n-k\ge12$ and used the computation for $n-k\le11$.
-The proof given here covers all cases and does not use that computation, which is now an independent check (Section~\ref{sec:comp}). Corollary~\ref{cor:range} and its asymptotic consequences in Section~\ref{sec:cons} are also new in this version.
+The proof given here covers all cases and does not use that computation, which is now an independent check (Section~\ref{sec:comp}). Corollary~\ref{cor:range} and its asymptotic consequences in Section~\ref{sec:cons} were added in the second version, made public on 30 December 2026. Theorem~\ref{thm:ext}, Corollary~\ref{cor:count} and Section~\ref{sec:ext} are new in this third version.
 
-\medskip\noindent\textbf{Appendix.} The first paper~\cite{v4} also contains a second proof of the theorem of Chen et al.\ by Kelmans shifting, found before~\cite{CLRW} appeared. For completeness it is repeated in the appendix, with two statements on a bound of Werner, Pardey and Rautenbach~\cite{W}. It is not used in the proof of Theorem~\ref{thm:cutfull}.
+\medskip\noindent\textbf{Appendix.} The first paper~\cite{v4} also contains a second proof of the theorem of Chen et al.\ by Kelmans shifting, found before~\cite{CLRW} appeared. For completeness it is repeated in the appendix, with two statements on a bound of Werner, Pardey and Rautenbach~\cite{W}. It is not used in the proofs of Theorems~\ref{thm:cutfull} and~\ref{thm:ext}.
 
 \section{Reduction to one heavy vertex}\label{sec:reduction}
 
@@ -466,11 +486,6 @@ For fixed $k$ and $n\to\infty$ the maximum in Corollary~\ref{cor:range} is attai
 $M(n,k)=\frac4{27}n^3-\frac29(k+1)n^2+O_k(n)$. As $f(n)=\frac4{27}n^3-\frac29n^2+O(n)$, each required cut edge lowers the maximum by about $\frac29n^2$. On the other hand, if $m\ge7$ is fixed and $k$ is large, then $B_k(a,m-a)=k\,a(m-a)+O_m(1)$ and the maximum is attained at $a=\lfloor m/2\rfloor$.
 \end{remark}
 
-\begin{remark}
-The graphs attaining $M(n,k)$ need not be unique, and we do not determine all of them. For
-instance the $4$-cycle with $n-4$ pendant edges at one vertex attains $M(n,n-4)$ for every $n\ge8$, since $W(C_4,x,K)=4K=F(4,K)$ for $K\ge4$, and so does $S_{2,2}$ with $n-4$ pendant edges at a vertex of degree~$2$.
-\end{remark}
-
 \begin{remark}\label{rem:hos}
 Theorem~3.1 of~\cite{Hos} states that $\Mo(G)\le k(n-2)+k(n-k-1)$ for every connected graph on $n$ vertices with exactly $k$
 cut edges, with equality only for $K_{n-k}$ with $k$ pendant edges at one vertex. For $n-k=3$ the bound equals $M(n,k)$, but for all $n-k\ge4$ it is smaller than $M(n,k)$, since $F(m,k)\ge A_k(2,m-2)>k(m-1)$ for $m\ge4$. For $n=5$, $k=1$, the
@@ -482,12 +497,190 @@ it fails for $n=4$, $k=1$ (a triangle with a pendant vertex has Mostar index $4$
 $\Mo(G)\le|E(G)|(n-2)$. Neither paper determines $M(n,k)$.
 \end{remark}
 
+\section{The extremal graphs}\label{sec:ext}
+
+In this section we prove Theorem~\ref{thm:ext}. Throughout, $m=n-k$. For $a\ge2$ let $S^-_{a,a}$ be the graph obtained from $S_{a,a}$ by deleting one edge of the clique; so $S^-_{2,2}$ is the $4$-cycle. By \emph{the independent set} of $S_{a,b}$ or $S^-_{a,a}$ we mean the $b$ (respectively $a$) vertices outside the clique $K_a$ of the definition. For $S^-_{2,2}$ either pair of opposite vertices can play this role.
+
+\subsection{The numbers $a$ that occur}
+\begin{proposition}\label{prop:opt}
+Let $m\ge5$ and $K\ge1$, and let $\mathcal A(m,K)$ be the set of all $a$ with $2\le a\le m-1$ for which $B_K(a,m-a)$ is maximum.
+\begin{enumerate}
+\item[(i)] $\mathcal A(m,K)$ consists of one integer or of two consecutive integers, and $a^*\le a\le m/2$ for $a\in\mathcal A(m,K)$.
+\item[(ii)] If $m\ge6$ is even, then $m/2\in\mathcal A(m,K)$ if and only if $K\ge\frac m2(\frac m2-1)$.
+\item[(iii)] If $m\ge8$, then $F(m,K)=B_K(a,m-a)$ for $a\in\mathcal A(m,K)$, and $A_K(a,m-a)<F(m,K)$ for $2\le a\le m$.
+\end{enumerate}
+Moreover, if $a>b\ge2$, then $B_K(a,b)<B_K(b,a)$.
+\end{proposition}
+\begin{proof}
+For $b=m-a\ge1$ put $h_1(a)=a[b(b-1)+(b-2)K]$ and $h_2(a)=a[(b-1)(b-2)+bK]$. These are the values of $B_K(a,b)$ with $|b-1-K|$ replaced by $b-1-K$ and by $K-b+1$. So $h(a):=B_K(a,m-a)$ is the larger of the two; it equals $h_1(a)$ if $K\le b-1$ and $h_2(a)$ if $K\ge b-1$.
+
+\emph{The last statement.} Let $a>b\ge2$. If $K\ge b-1$, then $B_K(b,a)-B_K(a,b)\ge h_2(b)-h_2(a)=(a-b)(ab-2)>0$. If $K\le b-1$, then $B_K(b,a)-B_K(a,b)\ge h_1(b)-h_1(a)=(a-b)(ab+2K)>0$.
+
+\emph{(i).} By the last statement no $a$ with $m/2<a\le m-2$ is in $\mathcal A(m,K)$. Also $m-1\notin\mathcal A(m,K)$, since $B_K(m-1,1)=(m-1)K$ and $B_K(2,m-2)\ge h_2(2)=2(m-3)(m-4)+2(m-2)K>(m-1)K$. We have
+\begin{equation}\label{eq:incr}
+\begin{aligned}
+h_1(a+1)-h_1(a)&=(m-a-1)(m-2-3a)+K(m-3-2a),\\
+h_2(a+1)-h_2(a)&=(m-a-2)(m-3-3a)+K(m-1-2a).
+\end{aligned}
+\end{equation}
+Let $2\le a<a^*$. Then $m\ge8$, $3a\le m-2$ and $2a\le\frac23(m-2)<m-3$. So $h_1(a+1)>h_1(a)$, and if $K\ge b-1=m-a-1$, then $h_2(a+1)-h_2(a)\ge-(m-a-2)+(m-a-1)>0$. So $h(a+1)\ge h_1(a+1)>h_1(a)=h(a)$ if $K\le b-1$, and $h(a+1)\ge h_2(a+1)>h_2(a)=h(a)$ if $K\ge b-1$. Hence $\mathcal A(m,K)\subseteq[a^*,m/2]$.
+
+We show that the increments $h(a+1)-h(a)$, $a^*\le a<a+1\le m/2$, are strictly decreasing in $a$; then the maximum is attained at one integer or at two consecutive integers. Let $a$ and $a+2$ be in $[a^*,m/2]$, so $2a\le m-4$. By~\eqref{eq:incr} the second differences are
+\begin{align*}
+h_1(a+2)-2h_1(a+1)+h_1(a)&=6a+8-4m-2K,\\
+h_2(a+2)-2h_2(a+1)+h_2(a)&=6a+12-4m-2K,
+\end{align*}
+and both are negative, since $6a\le3m-12$. As $h(j)=h_1(j)$ for $j\le m-1-K$ and $h(j)=h_2(j)$ for $j\ge m-1-K$, it remains to treat $a+1=m-1-K$. Put $c=a+1$ and $d=m-c$, so $K=d-1$ and $d-c=m-2c\ge2$ (as $c+1\le m/2$). By~\eqref{eq:incr}
+\[
+\bigl(h_2(c+1)-h_2(c)\bigr)-\bigl(h_1(c)-h_1(c-1)\bigr)=2(2c-3d+3)\le2(-c-3)<0 .
+\]
+
+\emph{(ii).} Let $m=2c$, $c\ge3$. If $K\ge c$, then $h(c-1)-h(c)=h_2(c-1)-h_2(c)=c(c-1)-K$, and if $K\le c-1$, then $h(c-1)-h(c)=h_1(c-1)-h_1(c)=c(c-1)+K>0$. Note $c-1\ge a^*$ for $c\ge4$, and $c-1=a^*=2$ for $c=3$. So $h(c-1)>h(c)$ if $K<c(c-1)$, and if $K\ge c(c-1)$, then $h(c)\ge h(c-1)$, and by the monotonicity of the increments $h(c)\ge h(a)$ for all $a$ in $[a^*,c]$.
+
+\emph{(iii).} By the proof of Corollary~\ref{cor:range}, $A_K(a,m-a)\le A_K(a^*,m-a^*)=g(a^*)+K(m-1)$ for all $a$, and $B_K(a^*,m-a^*)\ge g(a^*)+Ka^*(m-2-a^*)$. For $m\ge8$, $a^*(m-2-a^*)>m-1$: for $m=8$ this is $9>7$, and for $m\ge9$ the left side is at least $\frac{m-1}3\cdot\frac{2m-7}3>m-1$.
+\end{proof}
+
+For $5\le m\le7$ the values are as follows; they are obtained by comparing the few linear functions of $K$ involved.
+\begin{center}\small
+\begin{tabular}{c|l|l|l}
+$m$ & $F(m,K)$, $K\ge1$ & $A_K(a,m-a)=F(m,K)$ & $B_K(a,m-a)=F(m,K)$\\ \hline
+$5$ & $\max\{12+4K,\,4+6K\}$ & $a=2$, $K\le4$ & $a=2$, $K\ge4$\\
+$6$ & $\max\{24+5K,\,12+8K,\,6+9K\}$ & $a=2$, $K\le4$ & $a=2$, $4\le K\le6$; $a=3$, $K\ge6$\\
+$7$ & $\max\{40+6K,\,18+12K\}$ & $a=2$, $K\le3$ & $a=2$, $K\le3$; $a=3$, $K\ge4$
+\end{tabular}
+\end{center}
+For $m=4$, $F(4,K)=\max\{4+3K,4K\}$, where $4+3K=A_K(2,2)$ and $4K=B_K(2,2)$ for $K\ge1$.
+
+\subsection{Statement in terms of weights}\label{ss:extred}
+Let $G$ be a connected graph with $n$ vertices and exactly $k$ cut edges, $1\le k\le n-3$, and $\Mo(G)=M(n,k)$. The proof of Theorem~\ref{thm:cutfull} shows that the right side of~\eqref{eq:decomp} is at most $M(n,k)$. So equality holds in~\eqref{eq:decomp}, every cut edge contributes $n-2$, and by Lemma~\ref{lem:cutedge} all cut edges are pendant edges. Deleting their $k$ end vertices of degree $1$ leaves a connected graph $H$ on $m\ge3$ vertices without cut edges. So $G$ is obtained from a $2$-edge-connected graph $H$ on $m$ vertices by attaching $p(v)$ pendant vertices to each $v\in V(H)$, where $\sum_vp(v)=k$, and
+$\Mo(G)=k(n-2)+W(H,1+p)$. Conversely, every graph of this form has exactly $k$ cut edges. So we have to find all pairs $(H,p)$ with
+\begin{equation}\label{eq:Hp}
+W(H,1+p)=F(m,k).
+\end{equation}
+
+\begin{lemma}\label{lem:face}
+Let $H$ be a $2$-edge-connected graph on $m\ge3$ vertices, let $p$ satisfy~\eqref{eq:Hp} and let $X=\{v:p(v)>0\}$. Then $W(H,1+p')=F(m,k)$ for every real $p'\ge0$ that vanishes outside $X$ and has $\sum_vp'(v)=k$. In particular $W(H,x,k)=F(m,k)$ for every $x\in X$.
+\end{lemma}
+\begin{proof}
+These $p'$ form a simplex, $p$ lies in its relative interior, and $W(H,1+p')$ is convex in $p'$. At the corners the value is $W(H,x,k)\le F(m,k)$ by Theorem~\ref{thm:weighted} and Lemma~\ref{lem:small}. So the maximum over the simplex is $F(m,k)$ and is attained at a point of the relative interior; hence the function is constant.
+\end{proof}
+
+\subsection{One heavy vertex}
+\begin{proposition}\label{prop:exheavy}
+Let $m\ge5$, $K\ge1$, let $H$ be a $2$-edge-connected graph on $m$ vertices, $x\in V(H)$ and $W(H,x,K)=F(m,K)$. Then either $H=S_{a,b}$ with $a\ge2$, $b\ge1$, or $H=S^-_{a,a}$ with $m=2a\ge6$, $x$ is in the independent set of $S^-_{a,a}$, and $B_K(a,a)=F(m,K)$.
+\end{proposition}
+\begin{proof}
+We use the notation of Section~\ref{ss:bound} and write $\vartheta(v)=d(v)-K\lambda(v)$. There, ties in the order were arbitrary; now we choose the order $v_1,\dots,v_m$ so that $\vartheta$ is non-decreasing and $x$ comes before every other vertex $v$ with $\vartheta(v)=\vartheta(x)$. Let $z=v_m$. A \emph{common non-neighbour} of $u$ and $v$ is a vertex other than $u,v$ that is adjacent to neither.
+
+\emph{Step 1: equality conditions.} By Lemma~\ref{lem:edge}, Lemma~\ref{lem:sum}, Lemma~\ref{lem:conf} and the rest of the proof of Theorem~\ref{thm:weighted}, $W(H,x,K)$ is at most the sum of the bounds of Lemma~\ref{lem:edge}, this is at most the bound of Lemma~\ref{lem:sum}, and this is at most $F(m,K)$. So we have equality everywhere in Lemmas~\ref{lem:edge} and~\ref{lem:sum}. This gives the following.
+\begin{enumerate}
+\item[(E1)] For every edge $uv$, all common non-neighbours of $u$ and $v$ are strictly closer to one and the same end of $uv$. If $\vartheta(u)<\vartheta(v)$, this end is $v$.
+\item[(E2)] If two later neighbours of a vertex $i$ are not adjacent, then both are near to $i$.
+\item[(E3)] If $h\to i\to j$ and $h,j$ are not adjacent, then $\lambda(h)=\lambda(i)+1=\lambda(j)+2$.
+\item[(E4)] Every vertex except $z$ is adjacent to a later vertex, and the last $\lfloor m/3\rfloor+1$ vertices of the order form a clique. In particular, if $m\ge6$, then $H$ contains a triangle.
+\end{enumerate}
+For (E1), recall from the proof of Lemma~\ref{lem:edge} that $t_{uv}=|D|$, $D\le X_v$ and $-D\le X_u$, and that $D=X_v$ only if every common non-neighbour is strictly closer to $u$, and $-D=X_u$ only if every one is strictly closer to $v$. Equality in Lemma~\ref{lem:edge} means $|D|=\max\{X_u,X_v\}$, so $D=X_v$ or $-D=X_u$. If $\vartheta(u)<\vartheta(v)$, then $X_u>X_v\ge D$, so $-D=X_u$.
+(E2) is equality in $T\le\sum_i[\binom{p_i}2-\mu(A_i)]$, and (E3) is equality in $T\le\sum_i[p_iq_i-r_if'_i]$. For (E4), equality in the last line of the proof of Lemma~\ref{lem:sum} gives $P_q=m-q$ for all $q$ with $m+1-3q>0$, that is, for $1\le q\le\lfloor m/3\rfloor$. For such $q$ each of the vertices $v_1,\dots,v_{m-q}$ has at least $q$ later neighbours. With $q=1$ this is the first statement, and it also shows that $v_{m-q}$ is adjacent to all $q$ later vertices, which is the second.
+
+\emph{Step 2: $\lambda(z)\le1$, and $z$ is adjacent to every vertex $w\ne z$ with $\lambda(w)\le\lambda(z)+1$.} Let $w\ne z$. By (E4) there are directed paths from $w$ to $z$; let $w=u_0\to u_1\to\dots\to u_s=z$ be a shortest one. If $s\ge2$, then for $1\le j<s$ the vertices $u_{j-1}$ and $u_{j+1}$ are not adjacent, since otherwise $u_{j-1}\to u_{j+1}$ would give a shorter path; so (E3) shows that $\lambda(u_{j-1})=\lambda(u_j)+1=\lambda(u_{j+1})+2$. Thus $w$ is adjacent to $z$ or $\lambda(w)=\lambda(z)+s\ge\lambda(z)+2$. If $x\ne z$, this applies to $w=x$, so $x$ is adjacent to $z$ and $\lambda(z)=1$.
+
+Let $A$ be the set of neighbours of $x$, $a=|A|$, let $I=V(H)\setminus A$ and $b=|I|$. As $H$ is $2$-edge-connected, $a\ge2$.
+
+\emph{Step 3: if $m\ge6$, then $I$ is an independent set, every vertex of $I$ is adjacent to every vertex of $A$, and $H[A]$ has an edge.}
+
+\emph{Case $z=x$.} By the choice of the order, $\vartheta(i)<\vartheta(x)$ for all $i\ne x$. Let $i\in A$. By (E1) for the edge $ix$,
+\begin{equation}\label{eq:farther}
+\operatorname{dist}(w,i)>\lambda(w)\quad\text{for every vertex $w$ with $\lambda(w)\ge2$ that is not adjacent to $i$.}
+\end{equation}
+If there were a vertex $w$ with $\lambda(w)=3$, then $\operatorname{dist}(w,i)=2$ for some $i\in A$, contrary to~\eqref{eq:farther}. So $\lambda\le2$. If $w,w'\in I\setminus\{x\}$ were adjacent, then $x$ would be a common non-neighbour with $\lambda(w)=\lambda(w')$, contrary to (E1). So $I$ is independent. As $m\ge6$, $H$ contains a triangle by (E4), and since $I$ is independent, a triangle has two vertices in $A$. So $H[A]$ has an edge.
+Let $ij$ be an edge of $H[A]$. A common non-neighbour $w$ of $i$ and $j$ would have distance $2$ from both if $w\in A$ (via $x$), and distance $3$ from both if $w\in I$ (by~\eqref{eq:farther}, and since $w$ has a neighbour in $A$); both contradict (E1). So every vertex other than $i,j$ is adjacent to $i$ or to $j$. In particular $H[A]$ is connected. Let $w\in I\setminus\{x\}$. Then $w$ has a neighbour $i'\in A$, and if $j'\in A$ is adjacent to $i'$, then $w$ is adjacent to $j'$, since otherwise $\operatorname{dist}(w,j')=2$, contrary to~\eqref{eq:farther}. As $H[A]$ is connected, $w$ is adjacent to all of $A$.
+
+\emph{Case $z\ne x$.} By Step 2, $z\in A$ and $z$ is adjacent to all other vertices $w$ with $\lambda(w)\le2$. As $a\ge2$, $H[A]$ has an edge. Suppose $u\in A$ and $y$ with $\lambda(y)=2$ are not adjacent. Then $u\ne z$ and $\operatorname{dist}(y,u)=2=\operatorname{dist}(y,x)$, because $z$ is adjacent to $y$ and $u$. So $y$ is a common non-neighbour of the ends of the edge $xu$ at equal distance from both, contrary to (E1). Hence every $y$ with $\lambda(y)=2$ is adjacent to all of $A$. If there were a vertex $w$ with $\lambda(w)=3$, it would have distance $2$ from every vertex of $A$, contrary to (E1) for an edge of $H[A]$. So $\lambda\le2$, and $I$ is independent as in the first case.
+
+\emph{Step 4: if the conclusions of Step 3 hold, then $H[A]$ is the join of a complete graph on $a-q$ vertices and an independent set $Q$ with $q$ vertices, where $1\le q\le a-1$.} If $uw$ is an edge of $H[A]$, then no $v\in A$ is a common non-neighbour of $u$ and $w$, since it would have distance $2$ from both. So being equal or non-adjacent is a transitive relation on $A$, and $H[A]$ is a complete multipartite graph; it has at least two classes, because it has an edge. Let $i$ be the first vertex of $A$ in the order and $Q$ its class. All vertices of $A\setminus Q$ are later neighbours of $i$ and are not near to $i$. By (E2) they are pairwise adjacent.
+
+\emph{Step 5: the value of $W(H,x,K)$ in the situation of Step 4.} If $q=1$, then $H=S_{a,b}$. If $b=1$, then $H=S_{a-q+1,q}$. In both cases we are done. So let $q\ge2$ and $b\ge2$. We first show
+\begin{equation}\label{eq:signs}
+K+b-q\ge0,\qquad K+q-b\ge0 .
+\end{equation}
+Let $i\in Q$ and $w\in I\setminus\{x\}$; they are adjacent. Suppose $i\to w$. If $i\to x$, then $x$ and $w$ are non-adjacent later neighbours of $i$ and $w$ is not near to $i$, contrary to (E2). If $x\to i$, then $x\to i\to w$ and $\lambda(x)=0$, contrary to (E3). So $w\to i$, and $\vartheta(w)\le\vartheta(i)$ says $a-2K\le(a-q+b)-K$, the first inequality.
+If two vertices of $Q$ were later than $x$, they would be non-adjacent later neighbours of $x$ that are not near to $x$, contrary to (E2). So there is $i\in Q$ with $i\to x$, and $\vartheta(i)\le\vartheta(x)$ says $a-q+b-K\le a$, the second inequality.
+
+Now $H$ has diameter $2$, and for an edge $uv$ the vertices closer to $u$ are $u$ and the neighbours of $u$, other than $v$, not adjacent to $v$. The edges of $H[A]$ inside $A\setminus Q$ contribute $0$ and the $q(a-q)$ edges between $Q$ and $A\setminus Q$ contribute $q-1$ each. For $i\in Q$ and $w\in I\setminus\{x\}$, the vertices closer to $i$ are $i$ and $I\setminus\{w\}$, of total weight $b+K$, and those closer to $w$ are $w$ and $Q\setminus\{i\}$, of total weight $q$; so the edge $iw$ contributes $|K+b-q|=K+b-q$. For the edge $ix$ the vertices closer to $x$ are $x$ and $Q\setminus\{i\}$, of total weight $K+q$, and those closer to $i$ are $i$ and $I\setminus\{x\}$, of total weight $b$; so it contributes $|K+q-b|=K+q-b$. For $i\in A\setminus Q$ the edges to $I$ contribute the same as in $S_{a,b}$, namely $(b-1)(b-1+K)+|b-1-K|$ in total. Comparing with $B_K(a,b)$ we get
+\[
+W(H,x,K)-B_K(a,b)=q(q-1)(a-q)+q\bigl[-(b-1)(q-1)+(K+q-b)-|b-1-K|\bigr].
+\]
+As $K+q-b=(q-1)+(K-b+1)\le(q-1)+|b-1-K|$,
+\begin{equation}\label{eq:Wq}
+W(H,x,K)\le B_K(a,b)+q(q-1)(a-b-q+2),\quad\text{with equality if and only if }K\ge b-1 .
+\end{equation}
+
+\emph{Step 6: comparison.} Let $r=q-1\ge1$ and $u=a-b-r$, so that $a-b-q+2=u+1$.
+
+Suppose $u\ge0$. Then $a-r=b+u\ge2$, and we compare with $S_{a-r,b+r}$. If $K\ge b-1$, then, using $|b+r-1-K|\ge K-b-r+1$,
+\[
+\frac{B_K(a-r,b+r)-B_K(a,b)}r-(r+1)(u+1)\ge b^2-3+r(b-1)+u(2b-4+K)>0,
+\]
+and if $K\le b-1$, then
+\[
+\frac{B_K(a-r,b+r)-B_K(a,b)}r-(r+1)(u+1)=b^2-1+r(b-1)+u(2b-2+K)+2K>0 .
+\]
+So $W(H,x,K)<B_K(a-r,b+r)\le F(m,K)$ by~\eqref{eq:Wq}, a contradiction.
+
+So $u\le-1$, and $W(H,x,K)\le B_K(a,b)\le F(m,K)$ by~\eqref{eq:Wq}. Equality must hold throughout, so $u=-1$, $B_K(a,b)=F(m,K)$ and $a=b+q-2$. If $q\ge3$, then $a>b\ge2$ and $B_K(a,b)<B_K(b,a)\le F(m,K)$ by Proposition~\ref{prop:opt}, a contradiction. So $q=2$ and $a=b$, that is, $H=S^-_{a,a}$ with independent set $I\ni x$, and $a\ge q+1=3$.
+
+\emph{Step 7: $m=5$.} In Step 3 the assumption $m\ge6$ was used only to show, in the case $z=x$, that $H[A]$ has an edge; if it has one, the conclusions of Step 3 hold, and Steps 4--6 apply and gives $H=S_{a,b}$, since $m$ is odd. So let $z=x$ and let $A$ be independent. As in Step 3, $\lambda\le2$ and $I$ is independent. So $H$ is a $2$-edge-connected bipartite graph on $5$ vertices. It contains a $4$-cycle, and the fifth vertex has at least two neighbours, which lie in the same class of the bipartition; so $H=K_{2,3}$. If $x$ is in the class of size $2$, then $W(H,x,K)=3[(K+1)+(K-1)]=6K$, and if $x$ is in the class of size $3$, then $W(H,x,K)=2[(K-1)+2(K+1)]=6K+2$. Both are less than $4+6K\le F(5,K)$.
+\end{proof}
+
+\subsection{Several vertices carrying pendant edges}
+\begin{lemma}\label{lem:spread}
+Let $a,b\ge2$, $m=a+b$, $k\ge1$, and let $H=S_{a,b}$ with clique $C$ and independent set $I$. Let $p$ satisfy~\eqref{eq:Hp} and let $X=\{v:p(v)>0\}$. Then $|X\cap C|\le1$. If $X\subseteq I$, then $B_k(a,b)=F(m,k)$, and $|X|=1$ or $k\le b-1$. If $X$ meets both $C$ and $I$, then $(a,b)=(2,5)$ and $k\le3$. Conversely, if $B_k(a,b)=F(m,k)$ and $k\le b-1$, then every $p\ge0$ with $\sum_vp(v)=k$ that vanishes on $C$ satisfies~\eqref{eq:Hp}; and if $(a,b)=(2,5)$ and $k\le3$, then every $p\ge0$ with $\sum_vp(v)=k$ that is positive on at most one vertex of $C$ satisfies~\eqref{eq:Hp}.
+\end{lemma}
+\begin{proof}
+For real $p\ge0$ with sum $k$ let $s=\sum_{y\in I}p(y)$. As in the proof of Proposition~\ref{prop:cutlower},
+\begin{equation}\label{eq:Wp}
+W(H,1+p)=\sum_{\{u,u'\}\subseteq C}|p(u)-p(u')|+\sum_{u\in C}\sum_{y\in I}|p(u)+b-1+s-2p(y)| .
+\end{equation}
+We use Lemma~\ref{lem:face}: moving weight between vertices of $X$ does not change~\eqref{eq:Wp}.
+
+Suppose $u,u'\in X\cap C$. Put weight $c$ on $u$ and $k-c$ on $u'$. Then the second sum in~\eqref{eq:Wp} is $ab(b-1)+bk$ for every $c$, and the first sum is $|2c-k|+(a-2)k$, which is not constant. So $|X\cap C|\le1$.
+
+Let $X\subseteq I$. Then $B_k(a,b)=F(m,k)$ by Lemma~\ref{lem:face} and Proposition~\ref{prop:cutlower}. Suppose $y,y'\in X$, $y\ne y'$, and $k\ge b$. With weight $c$ on $y$ and $k-c$ on $y'$,~\eqref{eq:Wp} equals
+$a\bigl[|b-1+k-2c|+|b-1-k+2c|+(b-2)(b-1+k)\bigr]$. The first two terms add up to $2k$ for $c=k$ and to $2(b-1)<2k$ for $c=k/2$, a contradiction. Conversely, if $k\le b-1$ and $p$ vanishes on $C$, then $b-1+k-2p(y)\ge0$ for all $y\in I$, so~\eqref{eq:Wp} equals $a[b(b-1)+(b-2)k]=B_k(a,b)$.
+
+Let $u\in X\cap C$ and $y\in X\cap I$. By Lemma~\ref{lem:face}, $A_k(a,b)=B_k(a,b)=F(m,k)$. By Proposition~\ref{prop:opt}(iii) and the values for $m\le7$ given there, $a=2$ and either $m\in\{4,5,6\}$, $k=4$, or $m=7$, $k\le3$. Suppose $m\le6$ and $k=4$, so $b\in\{2,3,4\}$. Put weight $4-c$ on $u$ and $c$ on $y$. All terms of~\eqref{eq:Wp} are convex functions of $c$, and the term of the edge from the other vertex of $C$ to $y$ is $|b-1-c|$, which is not affine on $[0,4]$. So~\eqref{eq:Wp} is not constant, a contradiction.
+Conversely, let $(a,b)=(2,5)$, $k\le3$, and let $p$ be positive on at most one vertex $u$ of $C$. Then no absolute value in the second sum of~\eqref{eq:Wp} changes the sign, since $b-1+s-2p(y)\ge4-s>0$, and~\eqref{eq:Wp} equals $p(u)+\bigl[5p(u)+20+3s\bigr]+\bigl[20+3s\bigr]=40+6k=F(7,k)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+By Section~\ref{ss:extred} we have to find all pairs $(H,p)$ with~\eqref{eq:Hp}. Let $(H,p)$ be one and $X=\{v:p(v)>0\}$.
+
+\emph{Let $m=3$.} Then $H=K_3$, and $W(H,1+p)=2(\max p-\min p)$ is equal to $F(3,k)=2k$ if and only if $|X|=1$.
+
+\emph{Let $m=4$.} Then $H$ is $K_4$, $S_{2,2}$ or $C_4$. For $K_4$, $W(K_4,x,k)=3k<4k\le F(4,k)$, contrary to Lemma~\ref{lem:face}. For $S_{2,2}$ we have $4+3k=F(4,k)$ if and only if $k\le4$, and $4k=F(4,k)$ if and only if $k\ge4$. With Lemma~\ref{lem:spread} this gives (a) and (c) for $S_{2,2}$ (note that $k\ge4>b-1$ in the case $X\subseteq I$). For $C_4$ we have $W(C_4,x,k)=4k$, so $k\ge4$, and $|X|=1$: if $X$ contained two vertices, we could put weight $k/2$ on each of them, and then $W=0$ if they are opposite and $W=2k$ if they are adjacent, contrary to Lemma~\ref{lem:face}. This is (b) for $a=2$.
+
+\emph{Let $m\ge5$.} By Lemma~\ref{lem:face} and Proposition~\ref{prop:exheavy}, $H=S_{a,b}$ with $a\ge2$, $b\ge1$, or $H=S^-_{a,a}$ with $a\ge3$.
+
+If $H=S_{a,1}=K_m$, then $W(H,x,k)=(m-1)k<B_k(2,m-2)$ by the proof of Proposition~\ref{prop:opt}(i), a contradiction. If $H=S_{a,b}$ with $b\ge2$, we apply Lemma~\ref{lem:spread}. The case $X\subseteq I$ gives (a). In the case $X\subseteq C$, $|X|=1$, we have $A_k(a,b)=F(m,k)$, so $m\le7$ by Proposition~\ref{prop:opt}(iii), and the table for $5\le m\le7$ gives (c). The remaining case is $m=7$, $a=2$, $k\le3$, also in (c).
+
+Let $H=S^-_{a,a}$, $a\ge3$. Then $X\subseteq I$, where $I$ is the independent set: this is part of Proposition~\ref{prop:exheavy}, because for $a\ge3$ the set $I$ is determined by $H$ as the only component of size $a$ of the complement of $H$. Also $B_k(a,a)=F(m,k)$, that is, $k\ge a(a-1)$, by Proposition~\ref{prop:opt} for $m\ge8$ and by the table for $m=6$. Suppose $y,y'\in X$ with $y\ne y'$, and put weight $c$ on $y$ and $k-c$ on $y'$. All terms of $W(H,1+p)$ are convex in $c$, and for a vertex $u\in V(H)\setminus I$ adjacent to all other vertices (it exists because $a\ge3$) the edges $uy,uy'$ contribute $|a-1+k-2c|+|a-1-k+2c|$, which is $2k$ at $c=k$ and at $c=0$ and $2(a-1)<2k$ at $c=k/2$. So $W(H,1+p)$ is not constant, contrary to Lemma~\ref{lem:face}. This gives (b).
+
+Conversely, all graphs listed are extremal. For (a) this is Proposition~\ref{prop:cutlower} and Lemma~\ref{lem:spread}, for (c) Proposition~\ref{prop:cutlower}, the values of $F(m,K)$ for $m\le7$ and Lemma~\ref{lem:spread}. For (b) with $a=2$ it was shown above. For (b) with $a\ge3$, $K=k\ge a(a-1)\ge a-1$, the computation in Step~5 of the proof of Proposition~\ref{prop:exheavy} applies with $b=a$ and $q=2$ (the numbers in~\eqref{eq:signs} are non-negative), and~\eqref{eq:Wq} gives $W(H,x,k)=B_k(a,a)=F(m,k)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:count}]
+(i) Let $a\in\mathcal A(m,k)$ and $b=m-a$. Then $b\ge m/2$ and $k\le m/2-1\le b-1$, so $k<\frac m2(\frac m2-1)$ and (b) does not occur; (c) does not occur since $m\ge8$. By (a), for each $a\in\mathcal A(m,k)$ the extremal graphs correspond to the multisets of positive numbers of pendant vertices at the vertices of the independent set, that is, to the partitions of $k$; they have at most $k\le b-1$ parts. The graph $G$ determines $H$, and $H$ determines $a$, as $a$ is the number of vertices of degree $m-1$. Now use Proposition~\ref{prop:opt}(i).
+
+(ii) For $m=4$ and $k\ge5$ Theorem~\ref{thm:ext} gives $S_{2,2}$ and $C_4$. Let $m\ge5$, $c=\lfloor m/2\rfloor$ and $k>m^2/4$. Then $k\ge m-c+1$, so $B_k(c-1,m-c+1)=h_2(c-1)$ and $B_k(c,m-c)=h_2(c)$, and by~\eqref{eq:incr} $h_2(c)-h_2(c-1)$ is $k-c(c-1)>0$ if $m=2c$ and $2k-c(c-1)>0$ if $m=2c+1$. If $m=5$, then $\mathcal A(m,k)=\{2\}$ by Proposition~\ref{prop:opt}(i). If $m\ge6$, then $c-1\ge a^*$, and as the increments of $B_k(a,m-a)$ are decreasing, $\mathcal A(m,k)=\{c\}$. Also $B_k(c,m-c)=F(m,k)$ and $k\ge m-c$ (for $m\le7$ see the table). So (a) gives one graph, (b) gives one more if and only if $m$ is even, and (c) gives none.
+\end{proof}
+
 \section{Computational checks}\label{sec:comp}
 
-The proof of Theorem~\ref{thm:cutfull} uses no computation except the finite check behind Table~\ref{tab:V} (cases $m\le11$ of Lemma~\ref{lem:V}); it is a few lines of code. As safeguards we ran the following checks. Code and results are included as ancillary files.
+The proofs of Theorems~\ref{thm:cutfull} and~\ref{thm:ext} use no computation except the finite check behind Table~\ref{tab:V} (cases $m\le11$ of Lemma~\ref{lem:V}); it is a few lines of code. As safeguards we ran the following checks. Code and results are included as ancillary files.
 \begin{itemize}
 \item \emph{Exhaustive check of Theorem~\ref{thm:weighted} for $m\le11$.} For every $2$-edge-connected graph $H$ on $m\le11$ vertices ($902{,}818{,}087$ of them for $m=11$, generated with nauty's \texttt{geng}~\cite{nauty}), every $x$ and every integer $K\ge0$, $W(H,x,K)\le F(m,K)$, where $K\ge1$ if $m\le4$. For $K\ge m-2$, $W(H,x,K)=\sum_e|c_e+K\eta_e|$ with integers $|c_e|\le m-2$ and $\eta_e\in\{-1,0,1\}$ is a linear function of $K$, and $F(m,K)$ is a maximum of finitely many linear functions of $K$. So all $K$ are covered by checking $K\le m-2$, the breakpoints of $F(m,\cdot)$ beyond $m-2$, and that the slope of $W(H,x,\cdot)$ is at most the largest slope of $F(m,\cdot)$, which we did.
 \item \emph{Exhaustive check of Theorem~\ref{thm:cutfull} for $n\le11$.} The maximum of $\Mo$ over all connected graphs on $n\le11$ vertices (about $1.02\times10^9$ graphs) with $k$ cut edges equals the formula for all $4\le n\le11$, $1\le k\le n-3$.
+\item \emph{Extremal graphs.} For every $2$-edge-connected graph $H$ on $m\le11$ vertices, every $x$ and every $1\le K\le24$, $W(H,x,K)=F(m,K)$ holds exactly in the cases given by Theorem~\ref{thm:ext}. For $m\le8$ we also ran through all distributions of $k$ pendant vertices on every such $H$ (for $m=3,\dots,8$ up to $k=30,24,20,14,8,5$), and equality in~\eqref{eq:Hp} holds exactly for those of Theorem~\ref{thm:ext}. For $n\le11$ the list of all extremal graphs from the previous item agrees with Theorem~\ref{thm:ext}. For all connected graphs on $m\le9$ vertices the structure derived from (E1)--(E4) in Section~\ref{sec:ext} was compared with the graphs that have equality in Lemma~\ref{lem:sum}. Proposition~\ref{prop:opt} was checked for $m\le120$ and all $K\le m^2/4+9$.
 \item \emph{Lemmas~\ref{lem:sum} and~\ref{lem:conf}.} For every connected graph on $5\le m\le8$ vertices, every $x$ and every $0\le K\le2m+6$, $W(H,x,K)\le f(m)+\Theta(\mathcal C)\le F(m,K)$ for the configuration $\mathcal C$ of Lemma~\ref{lem:conf}.
 \item \emph{Configurations.} Simulated annealing over all configurations, not only those that come from graphs, for $m\in\{5,\dots,10,12,14\}$ and at least six values of $K$ for each $m$, never exceeded $F(m,K)-f(m)$ and reached it in every case. With $L_1,L_2,L_3$ non-empty and some $A_i\ne\emptyset$, $i\in L_3$, prescribed, it always stayed below.
 \item \emph{Larger cores.} Simulated annealing over graphs for $m\in\{12,\dots,16,18,20,22,24,26\}$ and ten or eleven values of $K$ for each $m$ never exceeded $F(m,K)$ and reached it in every case.
@@ -923,8 +1116,8 @@ distance-based edge sums can be handled by the same shifting argument after a di
 
 \section*{Acknowledgements}
 We thank Florian Werner, Johannes Pardey and Dieter Rautenbach, whose bound $\Moss$ is the starting point of the appendix, and
-\v{S}tefko Miklavi\v{c} and the same authors for the suggestion to look for a universal vertex. The proofs in this paper, including the proof of Theorem~\ref{thm:cutfull}, and the computer
-checks were developed largely with an AI system. The proof of Theorem~\ref{thm:weighted} was also checked by separate instances of an AI system, which re-derived the steps and wrote their own tests; it has not yet been refereed by a human expert. The author takes full responsibility for the content.
+\v{S}tefko Miklavi\v{c} and the same authors for the suggestion to look for a universal vertex. The proofs in this paper, including the proofs of Theorems~\ref{thm:cutfull} and~\ref{thm:ext}, and the computer
+checks were developed largely with an AI system. The proofs of Theorems~\ref{thm:weighted} and~\ref{thm:ext} were also checked by separate instances of an AI system, which re-derived the steps and wrote their own tests; they have not yet been refereed by a human expert. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 

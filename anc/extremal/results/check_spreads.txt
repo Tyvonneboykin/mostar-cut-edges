@@ -1,0 +1,25 @@
+m=3, k<=30
+blocks 1, weightings 5455, maximal 90, mismatches 0
+   one clique vertex m=3: 90
+m=4, k<=24
+blocks 3, weightings 61422, maximal 134, mismatches 0
+   exception m=4: 84
+   independent side m=4: 42
+   one clique vertex m=4: 8
+m=5, k<=20
+blocks 11, weightings 584419, maximal 59, mismatches 0
+   independent side m=5: 51
+   one clique vertex m=5: 8
+m=6, k<=14
+blocks 60, weightings 2325540, maximal 74, mismatches 0
+   exception m=6: 27
+   independent side m=6: 39
+   one clique vertex m=6: 8
+m=7, k<=8
+blocks 502, weightings 3229868, maximal 131, mismatches 0
+   independent side m=7: 75
+   mixed m=7 m=7: 50
+   one clique vertex m=7: 6
+m=8, k<=5
+blocks 7403, weightings 9520258, maximal 130, mismatches 0
+   independent side m=8: 130
