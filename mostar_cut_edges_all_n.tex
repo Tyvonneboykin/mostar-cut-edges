@@ -1,0 +1,434 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mo}{\mathrm{Mo}}
+\newcommand{\Kbar}{\overline{K}}
+\emergencystretch=1.5em
+
+\title[The maximum Mostar index of graphs with given cut edges]{The maximum Mostar index of graphs\\ with a given number of cut edges}
+\author{Tyvonne Boykin}
+\address{Von Base Enterprises}
+\date{29 December 2026}
+
+\subjclass[2020]{05C09, 05C12, 05C35}
+\keywords{Mostar index, distance-unbalancedness, cut edge, bridge, extremal graph theory, split graph}
+
+\begin{document}
+\begin{abstract}
+The Mostar index of a connected graph $G$ is $\Mo(G)=\sum_{uv\in E(G)}|n_G(u,v)-n_G(v,u)|$, where $n_G(u,v)$ is the
+number of vertices closer to $u$ than to $v$. We determine the maximum $M(n,k)$ of $\Mo$ over all connected graphs on $n$ vertices with
+exactly $k$ cut edges, for all $n$ and $1\le k\le n-3$: it is $k(n-2)+F(n-k,k)$, where $F$ is an explicit maximum over complete split graphs, and it is attained by a complete split graph with $k$ pendant edges at one vertex. We conjectured this formula in an earlier paper. For $n-k\ge12$ we give a proof
+by hand; for $n-k\le11$ the result rests on a computer enumeration from the earlier paper.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. For a graph $G$ and vertices $u,v$ let $n_G(u,v)$ be the number of vertices $w$ with
+$d_G(w,u)<d_G(w,v)$. The \emph{Mostar index} of a connected graph $G$, introduced by Do\v{s}li\'c, Martinjak,
+\v{S}krekovski, Tipuri\'c Spu\v{z}evi\'c and Zubac~\cite{DMSTZ}, is
+$\Mo(G)=\sum_{uv\in E(G)}|n_G(u,v)-n_G(v,u)|$.
+A \emph{cut edge} is an edge whose removal disconnects the graph. For $1\le k\le n-1$ let $M(n,k)$ be the maximum of $\Mo(G)$ over connected graphs $G$ on $n$ vertices with exactly
+$k$ cut edges. No graph has exactly $n-2$ cut edges, and for $k=n-1$, that is for trees, the maximum is $(n-1)(n-2)$, attained by the star~\cite{DMSTZ}.
+
+For $a,b\ge1$ let $S_{a,b}$ be the complete split graph obtained from a clique on $a$ vertices and an
+independent set on $b$ vertices by adding all edges between them, and let $S_{a,0}=K_a$. For integers $m\ge3$, $K\ge0$, $2\le a\le m$ and $b=m-a$ put
+\begin{align*}
+A_K(a,b)&=ab(b-1)+K(m-1),\\
+B_K(a,b)&=a\bigl[(b-1)(b-1+K)+|b-1-K|\bigr]\qquad(b\ge1),
+\end{align*}
+and let $F(m,K)$ be the largest of these numbers over all $a$ with $2\le a\le m$ (with $B_K$ only for $b\ge1$).
+
+\begin{theorem}\label{thm:cutfull}
+$M(n,k)=k(n-2)+F(n-k,k)$ for all integers $n$ and $k$ with $1\le k\le n-3$.
+\end{theorem}
+
+For $n-k\le11$ this is Theorem~\ref{thm:cutexact} below. It is computer-assisted: it rests on an enumeration of all $2$-edge-connected graphs on at most $11$ vertices. That theorem, and the lower bound for all $n$ and $k$, were proved in~\cite{v4}, where the general formula was stated as a conjecture. What is new here is the
+proof of the upper bound for all $n-k\ge12$, which does not use a computer (Section~\ref{sec:full}).
+
+\medskip\noindent\textbf{Earlier work.} The maximum of $\Mo$ over all connected graphs on $n$ vertices is $\max_aa(n-a)(n-a-1)$, as conjectured in~\cite{DMSTZ}. This theorem, with a description of all extremal graphs, is due to Chen, Liu, Ren and Wang~\cite{CLRW}; they also cite an earlier proof by Li~\cite{Li}, which we have not been able to read. We claim no priority for it.
+Theorem~\ref{thm:cutfull} refines the maximum according to the number $k\ge1$ of cut edges; it does not describe all extremal graphs. Our proof uses the idea of~\cite{CLRW} to order the vertices by degree and to count each triangle at its first and its middle vertex (Section~\ref{ss:bound}). The new part is
+the treatment of a vertex that carries an additional weight.
+
+Hosamani~\cite[Theorem~3.1]{Hos} stated the upper bound $k(n-2)+k(n-k-1)$ for $M(n,k)$. It does not hold: for $n=5$, $k=1$ it gives $6$, but $K_4$ minus an edge with a pendant vertex attached to a vertex of degree $3$ has Mostar index $10$. Another upper bound was stated in~\cite[Theorem~4]{Asm} and shown to fail in~\cite{LCJ}.
+
+\medskip\noindent\textbf{Status.} The proofs in this paper, including the proof of Theorem~\ref{thm:weighted}, and the computer checks were developed largely with an AI system. The proof of Theorem~\ref{thm:weighted} was checked by independent AI readers, which worked separately, re-derived the steps and wrote their own tests; they did not rerun
+the enumeration behind Theorem~\ref{thm:cutexact}. The paper has not yet been peer reviewed. The author takes full responsibility for the content.
+
+\section{Reduction to one heavy vertex}\label{sec:reduction}
+
+\begin{lemma}\label{lem:cutedge}
+If $e=uv$ is a cut edge and the component of $G-e$ containing $u$ has $s$ vertices, then $e$ contributes $|n-2s|\le n-2$ to
+$\Mo(G)$, with equality if and only if $e$ is a pendant edge.
+\end{lemma}
+
+\begin{proof}
+Every path from a vertex $w$ on the side of $u$ to $v$ passes through $u$, so $d(w,v)=d(w,u)+1$ and $w$ is strictly closer to
+$u$; symmetrically for the side of $v$. Hence $n_G(u,v)=s$ and $n_G(v,u)=n-s$, and $1\le s\le n-1$.
+\end{proof}
+
+Let $B$ be a connected graph and $\omega:V(B)\to\{1,2,\dots\}$. For an edge $uv$ of $B$ put
+\[
+t_{uv}(\omega)=\Bigl|\sum_{y:\,d_B(y,u)<d_B(y,v)}\omega(y)-\sum_{y:\,d_B(y,v)<d_B(y,u)}\omega(y)\Bigr|\quad\text{and}\quad W(B,\omega)=\sum_{uv\in E(B)}t_{uv}(\omega).
+\]
+For $x\in V(B)$ and an integer $K\ge0$ let $W(B,x,K)=W(B,\omega)$ for the weights $\omega(x)=1+K$ and $\omega(y)=1$ for $y\ne x$. So $W(B,x,0)=\Mo(B)$.
+
+Deleting the $k$ cut edges of a connected graph $G$ leaves $k+1$ components, each either a single vertex or a $2$-edge-connected subgraph with at least
+three vertices, which we call a \emph{bridge-block}. If $B_1,\dots,B_h$ are the bridge-blocks, then $\sum_i(|B_i|-1)=n-k-1$. For a bridge-block $B$ and a
+vertex $w\notin B$ let $r(w)\in B$ be the vertex at which every path from $w$ enters $B$ (it exists because the component
+structure is a tree), put $r(y)=y$ for $y\in B$, and let $\omega_B(y)=|\{w:r(w)=y\}|$. Then $\omega_B\ge1$ and
+$\sum_{y\in B}\omega_B(y)=n$. Distances between vertices of $B$ are the same in $B$ and in $G$, and $d(w,y)=d(w,r(w))+d_B(r(w),y)$
+for $y\in B$. Hence an edge $uv$ of $B$ contributes $t_{uv}(\omega_B)$ to $\Mo(G)$, and by Lemma~\ref{lem:cutedge}
+\begin{equation}\label{eq:decomp}
+\Mo(G)\le k(n-2)+\sum_{i=1}^hW(B_i,\omega_{B_i}),
+\end{equation}
+with equality if all cut edges are pendant edges.
+
+\begin{proposition}\label{prop:cutreduce}
+For every connected $G$ with $k$ cut edges and bridge-blocks $B_1,\dots,B_h$,
+\[
+\Mo(G)\le k(n-2)+\sum_{i=1}^h\max_{x\in B_i}W\bigl(B_i,x,n-|B_i|\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For each bridge-block $B$, $W(B,\omega)$ is a sum of absolute values of linear functions of
+$\omega$, hence convex, so on the simplex $\{\omega\ge1,\ \sum\omega=n\}$ it is maximised at a vertex of the simplex, where $\omega(x)=1+n-|B|$ for one $x$ and $\omega(y)=1$ for $y\ne x$. Use~\eqref{eq:decomp}.
+\end{proof}
+
+\begin{proposition}\label{prop:cutlower}
+Let $m\ge3$, $K\ge0$, $2\le a\le m$ and $b=m-a$. Then $W(S_{a,b},x,K)$ equals $A_K(a,b)$ if $x$ is in the clique and $B_K(a,b)$ if $x$ is in the independent set. Consequently $M(n,k)\ge k(n-2)+F(n-k,k)$ for $1\le k\le n-3$.
+\end{proposition}
+
+\begin{proof}
+As $S_{a,b}$ has diameter at most $2$, for an edge $uv$ the vertices closer to $u$ are $u$ and
+the neighbours of $u$, other than $v$, that are not adjacent to $v$. If $x$ is in the clique, the $a-1$ clique edges at $x$ give $K$ each, the $b$ edges
+from $x$ to the independent set give $b-1+K$ each and the other $(a-1)b$ cross edges give $b-1$ each, for a total of $A_K(a,b)$.
+If $x$ is in the independent set, clique edges give $0$, the $a$ edges at $x$ give $|b-1-K|$ each and the other $a(b-1)$ cross
+edges give $b-1+K$ each, for a total of $B_K(a,b)$. Now let $m=n-k$ and attach $k$ pendant vertices to one vertex $x$ of $S_{a,b}$, which is $2$-edge-connected because $a\ge2$ and $m\ge3$. The result has $n$ vertices and exactly $k$ cut edges, all of them pendant, and one bridge-block, on which $\omega(x)=1+k$. So its Mostar index is $k(n-2)+W(S_{a,b},x,k)$ by~\eqref{eq:decomp}.
+\end{proof}
+
+\section{The case \texorpdfstring{$n-k\le11$}{n-k <= 11}}
+
+This section repeats a result of~\cite{v4}.
+
+\begin{theorem}\label{thm:cutexact}
+For every $n$ and every $k$ with $1\le k\le n-3$ and $n-k\le11$, $M(n,k)=k(n-2)+F(n-k,k)$. In particular this holds for every
+$n\le12$ and every $1\le k\le n-3$.
+\end{theorem}
+
+\begin{proof}[Proof (computer-assisted)]
+By Propositions~\ref{prop:cutreduce} and~\ref{prop:cutlower} it suffices to check, for every $m\le11$: (i) for every
+$2$-edge-connected graph $H$ on $m$ vertices, every $x\in V(H)$ and every integer $K\ge0$,
+$W(H,x,K)\le F(m,K)$; and (ii) for every way of writing $m-1=\sum_{i=1}^t(m_i-1)$ with $t\ge2$ and all $m_i\ge3$, and every integer
+$K\ge t-1$, $\sum_iF(m_i,K+m-m_i)\le F(m,K)$. (By (i), a bridge-block on $m_i$ vertices contributes at most
+$F(m_i,n-m_i)$, and $n-m_i=k+m-m_i$; a graph with $t$ bridge-blocks has $k\ge t-1$.) For fixed $(H,x)$,
+$W(H,x,K)=\sum_{e}|c_e+K\sigma_e|$ with integers $|c_e|\le m-2$ and $\sigma_e\in\{-1,0,1\}$, so for $K\ge m-2$ it is
+a linear function of $K$, while $F(m,K)$ is a maximum of linear functions of $K$. We therefore compare all $K<m-2$ directly, and
+for $K\ge m-2$ compare the line of each $(H,x)$ with $F$ at $K=m-2$, at every breakpoint of $F$, and by slope. In part (ii) both sides are maxima of linear functions; we compared them directly
+for all $K\le3000$ and beyond that by slope (all constant terms are below $700$ in absolute value, so every breakpoint
+lies below $K=3000$). All $2$-edge-connected graphs on $m\le11$ vertices were generated (with nauty's \texttt{geng};
+$902{,}818{,}087$ of them for $m=11$). No case exceeded the formula.
+\end{proof}
+
+As an independent check, an exhaustive search over all connected graphs on $n\le11$ vertices (about $1.02\times10^9$ graphs)
+agrees with $k(n-2)+F(n-k,k)$ for every $4\le n\le11$ and $1\le k\le n-3$, and with the star value $(n-1)(n-2)$ for
+$k=n-1$ ($44$ pairs in all).
+
+
+\section{The case \texorpdfstring{$n-k\ge12$}{n-k >= 12}}\label{sec:full}
+
+\begin{theorem}\label{thm:weighted}
+Let $m\ge12$ and $K\ge1$. Then $W(H,x,K)\le F(m,K)$ for every connected graph $H$ on $m$ vertices and every $x\in V(H)$.
+\end{theorem}
+
+\begin{remark}
+For $m=3$ and $m=4$ this inequality does not hold for all connected graphs: if $H$ is the star with centre $x$, then $W(H,x,K)=(m-1)(m-2+K)$, which exceeds $F(m,K)$ for $m=3$ and, for example, for $m=4$, $K=1$. Theorem~\ref{thm:cutexact} is not affected, because it only uses $2$-edge-connected graphs.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutfull} from Theorem~\ref{thm:weighted}]
+The lower bound is Proposition~\ref{prop:cutlower}, and the case $n-k\le11$ is Theorem~\ref{thm:cutexact}. Let $m=n-k\ge12$, and let $G$ be a connected graph with $n$ vertices, exactly $k\ge1$ cut edges and bridge-blocks $B_1,\dots,B_h$. Then $h\ge1$, since otherwise $G$ is a tree and $k=n-1$. By Proposition~\ref{prop:cutreduce} there are $x_i\in B_i$ with
+$\Mo(G)\le k(n-2)+\sum_iW(B_i,x_i,n-|B_i|)$. Let $H$ be the graph obtained from disjoint copies of $B_1,\dots,B_h$ by identifying
+$x_1,\dots,x_h$ to one vertex $x$. Since $\sum_i(|B_i|-1)=m-1$, $H$ has $m$ vertices, and it is connected. In $H$ with the weight $1+k$ at $x$ and $1$ elsewhere, every
+vertex outside $B_i$ reaches $B_i$ through $x$, and distances in $B_i$ are the same in $H$. So for an edge of $B_i$ the vertices outside $B_i$ act as additional weight at $x$, which then has total weight
+$1+k+\sum_{j\ne i}(|B_j|-1)=1+n-|B_i|$. Hence $W(H,x,k)=\sum_iW(B_i,x_i,n-|B_i|)$, and Theorem~\ref{thm:weighted} gives
+$\Mo(G)\le k(n-2)+F(m,k)$.
+\end{proof}
+
+The rest of this section proves Theorem~\ref{thm:weighted}. Fix $m\ge12$ and $K\ge1$, and put
+\[
+\sigma_q=\max\{0,3q-m-1\},\quad S(r)=\sum_{q=1}^r\sigma_q,\quad a^*=\lfloor (m+1)/3\rfloor,\quad g(a)=a(m-a)(m-a-1)
+\]
+for integers $q\ge1$ and $r\ge0$. So $\sigma_q\ge1$ exactly for $q>a^*$, the sequence $\sigma$ is non-decreasing with $\sigma_{q+1}-\sigma_q\le3$, $S$ is convex with $S(0)=S(1)=0$, and
+$S(r+s)\ge S(r)+S(s)$. Since $g(q)-g(q-1)=(m-q)(m+1-3q)$ for $1\le q\le m$ (with $g(0)=0$),
+\begin{equation}\label{eq:gS}
+\max_ag(a)=g(a^*)=\sum_{q=1}^{a^*}(m-q)(m+1-3q),\qquad g(a)=g(a^*)-\sum_{q\le a}\sigma_q(m-q)\quad(a^*\le a\le m).
+\end{equation}
+Let $f(m)=\max_ag(a)=g(a^*)$. Note that $a^*\ge4$ and $2a^*\le m-2$.
+
+\subsection{A bound by degrees and layers}\label{ss:bound}
+Let $H,x$ be as in Theorem~\ref{thm:weighted}, let $\lambda(v)$ be the distance from $x$ to $v$ in $H$, let $d(v)$ be the degree of $v$ and $c_{uv}=|N(u)\cap N(v)|$. In this section $\operatorname{dist}$ is the distance in $H$. Order the vertices
+$v_1,\dots,v_m$ so that $d(v)-K\lambda(v)$ is non-decreasing, and orient every edge from its earlier to its later end; $i\to j$ means that $ij$ is
+an edge and $i$ is earlier.
+
+\begin{lemma}\label{lem:edge}
+If $i\to j$, then $t_{ij}\le m+c_{ij}-2d(i)+K(\lambda(i)-\lambda(j))$.
+\end{lemma}
+\begin{proof}
+For an edge $uv$ let $X_v=m+c_{uv}-2d(v)+K(\lambda(v)-\lambda(u))$ and define $X_u$ by exchanging $u$ and $v$. We show that
+$D:=\sum_{w:\,\operatorname{dist}(w,u)<\operatorname{dist}(w,v)}\omega(w)-\sum_{w:\,\operatorname{dist}(w,v)<\operatorname{dist}(w,u)}\omega(w)\le X_v$. By symmetry $t_{uv}\le\max\{X_u,X_v\}$, and $X_v\ge X_u$ if and only if
+$d(v)-K\lambda(v)\le d(u)-K\lambda(u)$, so the maximum is the $X$ of the earlier end.
+A vertex $w$ of weight $1$ (count weight $1$ for $x$ too) contributes $+1$ to $D$ if $w=u$ or $w\in N(u)\setminus N[v]$, it contributes $-1$ if $w=v$ or $w\in N(v)\setminus N[u]$, it
+contributes $0$ if $w\in N(u)\cap N(v)$, and otherwise at most $1$. These numbers add up to at most
+$(m-c_{uv}-(d(v)-c_{uv}))-(d(v)-c_{uv})=m+c_{uv}-2d(v)$, because $|\{v\}\cup(N(v)\setminus N[u])|=d(v)-c_{uv}$. The additional weight $K$ at $x$ contributes $K$, $-K$ or $0$
+according as $\lambda(u)<\lambda(v)$, $\lambda(u)>\lambda(v)$ or $\lambda(u)=\lambda(v)$; as $|\lambda(u)-\lambda(v)|\le1$, this is $K(\lambda(v)-\lambda(u))$.
+\end{proof}
+
+For a vertex $i$ call a neighbour $j$ \emph{later} if $i\to j$ and \emph{earlier} if $j\to i$, and call it \emph{near}, \emph{level} or \emph{far} according as
+$\lambda(j)-\lambda(i)=-1,0,1$. Let $r_i,s_i,f_i$ be the numbers of later neighbours of $i$ that are near, level, far, and $p_i=r_i+s_i+f_i$; let $f_i'$ be the number of earlier
+far neighbours of $i$, and $q_i$ the number of all earlier neighbours. So $d(i)=p_i+q_i$. Let $A_i$ be the set of later near neighbours of $i$ and $\mu(A_i)$ the number of non-adjacent pairs in $A_i$.
+
+\begin{lemma}\label{lem:sum}
+$W(H,x,K)\le f(m)+\sum_i\bigl[K(r_i-f_i)-S(p_i)-\mu(A_i)-2r_if_i'\bigr]$.
+\end{lemma}
+\begin{proof}
+Sum Lemma~\ref{lem:edge} over all edges. The sum of $c_{ij}$ over all edges is $3T$, where $T$ is the number of triangles. A triangle has a first and a middle vertex in the order. Counting
+triangles at the first vertex, $T\le\sum_i\bigl[\binom{p_i}2-\mu(A_i)\bigr]$. Counting them at the middle vertex, $T\le\sum_i\bigl[p_iq_i-r_if_i'\bigr]$, because an
+earlier far neighbour and a later near neighbour of $i$ lie in layers that differ by $2$ and are not adjacent. We use the first bound once and the second twice. Since
+$p(m-2p-2q)+\binom p2+2pq=\frac12p(2m-1-3p)=\sum_{q'=1}^{p}(m+1-3q')$,
+\[
+W(H,x,K)\le\sum_i\sum_{q=1}^{p_i}(m+1-3q)+\sum_i\bigl[K(r_i-f_i)-\mu(A_i)-2r_if_i'\bigr].
+\]
+The number $P_q$ of vertices with $p_i\ge q$ is at most $m-q$, since such a vertex has $q$ later vertices. As $m+1-3q=\max\{0,m+1-3q\}-\sigma_q$, the double sum equals $\sum_q(m+1-3q)P_q\le\sum_{q\le a^*}(m+1-3q)(m-q)-\sum_q\sigma_qP_q=f(m)-\sum_iS(p_i)$.
+\end{proof}
+
+\subsection{Configurations}\label{ss:conf}
+A \emph{configuration} $\mathcal C$ consists of a set $V'$ of $m-1$ elements (called vertices), a map $\lambda:V'\to\{1,\dots,m\}$ with layers $L_j=\lambda^{-1}(j)$, where $L_1\ne\emptyset$ and the other layers may be empty, for every
+$i$ with $\lambda(i)\ge2$ a set $A_i\subseteq L_{\lambda(i)-1}$ (possibly empty), and on every layer a graph with an acyclic orientation. Let $r_i=|A_i|$ for $\lambda(i)\ge2$, let $s_i$ be the out-degree of $i$ in the
+graph on its layer, let $\mu(A_i)$ be the number of non-adjacent pairs in $A_i$, and for $u\in L_1$ let $\varphi_u=|\{i:u\in A_i\}|$. Put
+\[
+\kappa(0)=-K,\quad\kappa(r)=Kr\ (r\ge1),\qquad\xi(\varphi)=\max\{K-2\varphi,-K\}.
+\]
+The function $\xi$ is convex and non-increasing on the integers $\varphi\ge0$. The value of $\mathcal C$ is
+\[
+\Theta(\mathcal C)=\sum_{u\in L_1}\bigl[\xi(\varphi_u)-S(s_u+1)\bigr]+\sum_{i:\lambda(i)\ge2}\bigl[\kappa(r_i)-S(r_i)-S(s_i)-\mu(A_i)\bigr]-2\sum_{i:\lambda(i)\ge3}\ \sum_{k\in A_i}r_k .
+\]
+
+\begin{lemma}\label{lem:conf}
+For every $H,x$ there is a configuration $\mathcal C$ with $W(H,x,K)\le f(m)+\Theta(\mathcal C)$.
+\end{lemma}
+\begin{proof}
+Take $V'=V(H)\setminus\{x\}$, the distance $\lambda$, the sets $A_i$ of later near neighbours, and on each layer the graph induced by $H$ with the orientation above. Let $L_1=L_1^-\cup L_1^+$, where the
+vertices of $L_1^-$ are earlier than $x$ and those of $L_1^+$ are later. We estimate the terms of Lemma~\ref{lem:sum}.
+
+(i) $\sum_if_i$ is the number of edges directed from a vertex to a far one. Every vertex $i\ne x$ has a near neighbour, so if it has no later near neighbour it is the head of such an edge. Hence
+$\sum_if_i$ is at least the number of $i\ne x$ without a later near neighbour. For $i\in L_1$, the only near neighbour is $x$. So $\sum_iK(r_i-f_i)\le K|L_1^-|-K|L_1^+|+\sum_{\lambda(i)\ge2}\kappa(r_i)$.
+
+(ii) $\sum_ir_if_i'$ counts, for each pair $i\to k$ with $k$ near to $i$, the number of later near neighbours of $k$. For $k=x$ this number is $0$, for $k\in L_1^-$ it is $1$, for $k\in L_1^+$ it is $0$, and for $\lambda(k)\ge2$ it is
+$r_k$. So $2\sum_ir_if'_i=2\sum_{u\in L_1^-}\varphi_u+2\sum_{\lambda(i)\ge3}\sum_{k\in A_i}r_k$. With (i), a vertex $u\in L_1^-$ gets $K-2\varphi_u\le\xi(\varphi_u)$ and a vertex $u\in L_1^+$ gets $-K\le\xi(\varphi_u)$.
+
+(iii) For $\lambda(i)\ge2$, $S(p_i)\ge S(r_i)+S(s_i)$. For $u\in L_1^-$, $p_u\ge s_u+1$. For $u\in L_1^+$, $p_u\ge s_u$, and $p_x=|L_1^+|=:z$. Every later level neighbour of a vertex of $L_1^+$ is later than $x$, so it
+belongs to $L_1^+$; hence if $u\in L_1^+$ is the $j$-th from the end among the vertices of $L_1^+$ then $s_u\le j-1$ and $S(s_u+1)-S(s_u)=\sigma_{s_u+1}\le\sigma_j$. Therefore
+$\sum_{u\in L_1^+}S(s_u+1)\le\sum_{u\in L_1^+}S(s_u)+\sum_{j=1}^z\sigma_j\le\sum_{u\in L_1^+}S(p_u)+S(p_x)$.
+
+Adding up gives the claim (the term $\mu(A_u)$ for $u\in L_1\cup\{x\}$ is dropped).
+\end{proof}
+
+So it is enough to prove $f(m)+\Theta(\mathcal C)\le F(m,K)$ for every configuration $\mathcal C$. Up to isomorphism there are finitely many configurations. Let $\mathcal C$ be one of maximum value $\Theta$ and, among these, with
+$\Lambda(\mathcal C)=\sum_{i\in V'}\lambda(i)$ minimum. If a modification of $\mathcal C$ gives a configuration, does not decrease $\Theta$ and does not change $\Lambda$, then $\Theta$ is still maximum and we may replace $\mathcal C$ by the result; we do this a few times below. If a modification does not decrease $\Theta$ and decreases $\Lambda$, we have a contradiction.
+
+\subsection{Nested sets}
+For integers $j\ge0$ and real $n\ge0$ let $Q_1(j,n)=\sum_{q=1}^{j}\min\{\sigma_q,n\}$ and $Q_0(j,n)=\sum_{q=1}^{j-1}\min\{\sigma_q,n\}$ (so $Q_0(0,n)=0$).
+
+\begin{lemma}\label{lem:nested}
+Let $c\in\{0,1\}$, let $U$ be a finite set with a graph with an acyclic orientation and out-degrees $s_u$, and let $A_1,\dots,A_h\subseteq U$, $r_k=|A_k|$, $n_j=|\{k:r_k\ge j\}|$. Then
+\[
+\sum_{u\in U}S(s_u+c)+\sum_{k=1}^h\mu(A_k)\ \ge\ \sum_{j=1}^{|U|}Q_c(j,n_j).
+\]
+Equality is attained, for any enumeration $U=\{u_1,u_2,\dots\}$, by $A_k=\{u_1,\dots,u_{r_k}\}$ and a suitable graph on $U$.
+\end{lemma}
+\begin{proof}
+Let $a_q=|\{u:s_u+c\ge q\}|$, so $\sum_uS(s_u+c)=\sum_{q\ge1}\sigma_qa_q$. Fix $k$, list $A_k$ from its last to its first element in an order compatible with the orientation, and let $s^{(i)}$ be the out-degree of the $i$-th listed vertex inside $A_k$. Then $s^{(i)}\le i-1$ and
+$\mu(A_k)=\sum_i(i-1-s^{(i)})=\sum_{q\ge1}|\{i\le r_k:s^{(i)}+c<q\le i-1+c\}|$. Fix $q\ge1$. Exactly $R_k=\max\{0,r_k+c-q\}$ indices $i\le r_k$ satisfy $i-1+c\ge q$, and at most $a_q$ of them have $s^{(i)}+c\ge q$, so the $q$-th summand is at least
+$(R_k-a_q)^+$. For every integer $a\ge0$, $\sum_k(R_k-a)^+=\sum_{i>a}|\{k:R_k\ge i\}|=\sum_{i>a}n_{q-c+i}$, and so
+$\sigma_qa+\sum_k(R_k-a)^+\ge\sum_{i\ge1}\min\{\sigma_q,n_{q-c+i}\}=\sum_{j\ge q-c+1}\min\{\sigma_q,n_j\}$ (where $n_j=0$ for $j>|U|$). Summing over $q$ gives the bound.
+
+For equality orient all edges from larger to smaller index and join $u_j$ to $z_j$ of the vertices $u_1,\dots,u_{j-1}$, where $z_j\le j-1$ is the largest integer with $z_j=0$ or $\sigma_{z_j+c}\le n_j$. A non-adjacent pair $u_iu_j$, $i<j$, lies in exactly $n_j$ of the sets $A_k$. So the left side is
+$\sum_j[S(z_j+c)+n_j(j-1-z_j)]=\sum_j\sum_{q\le j-1+c}\min\{\sigma_q,n_j\}$, using $\sigma_1=0$ when $z_j=0$ and $c=1$.
+\end{proof}
+
+\subsection{At most two layers}
+Let $e$ be the largest index with $L_e\ne\emptyset$ in $\mathcal C$. For $1\le\alpha\le m-2$ put
+\begin{equation}\label{eq:Gamma}
+\Gamma(\alpha)=t\bigl(K\alpha-S(\alpha)\bigr)-\sum_{j=1}^\alpha Q_1(j,t)+\alpha\,\xi(t),\qquad t=m-1-\alpha .
+\end{equation}
+Here $\xi(t)=\max\{K-2t,-K\}$ and $Q_1(j,t)$ are also used for real $t\ge0$. By Lemma~\ref{lem:nested}, $\Gamma(\alpha)$ is the value of the configuration with $L_1=A$, $|A|=\alpha$, a suitable graph on $A$, and $t$ vertices in $L_2$ that all have $A_i=A$. We show that $\Theta(\mathcal C)\le K(m-1)$ or $\Theta(\mathcal C)\le\Gamma(\alpha)$ for some $\alpha$.
+
+\medskip\noindent\textbf{The case $e\ge3$.}
+
+\emph{Step 1: all $A_v$, $v\in L_e$, are equal to one non-empty set $A$ and $L_{e-1}=A$.}
+The set $A_v$ of $v\in L_e$ enters $\Theta$ only through $\omega(A_v)=\kappa(r_v)-S(r_v)-\mu(A_v)-2\sum_{y\in A_v}r_y$. Replace all sets $A_v$, $v\in L_e$, by one of them with $\omega$ maximum, and delete all edges inside $L_e$. This does not decrease $\Theta$ and keeps $\Lambda$. If $A=\emptyset$,
+then $\omega=-K$, and moving one vertex of $L_e$ to $L_1$ as an isolated vertex that belongs to no $A_i$ replaces $-K$ by $\xi(0)-S(1)=K$, a contradiction. So $A\ne\emptyset$.
+Suppose $y\in L_{e-1}\setminus A$. Then $y$ belongs to no $A_i$. Delete the edges inside $L_{e-1}$ at $y$; this does not decrease $\Theta$. Fix $v\in L_e$. Let $\mathcal C_1$ arise by deleting $v$ and adding a second copy of $y$ (same layer, same
+set $A_y$, no edges in the layer), and $\mathcal C_2$ by deleting $y$ and adding a second copy of $v$. The contributions of $v$ and its copies are additive. The same holds for $y$, except that in the case $e=3$ the terms $\xi(\varphi_u)$ with $u\in A_y$ change to $\xi(\varphi_u+1)$ and $\xi(\varphi_u-1)$. As $\xi$ is convex,
+$\Theta(\mathcal C_1)+\Theta(\mathcal C_2)\ge2\Theta(\mathcal C)$. So $\mathcal C_1$ has maximum value, and $\Lambda(\mathcal C_1)=\Lambda(\mathcal C)-1$, a contradiction. So we may assume that $\mathcal C$ has the stated form.
+
+Let $U=L_{e-2}$, $\alpha=|A|\ge1$, $l=|L_e|\ge1$. Every $y\in A$ has $A_y\subseteq U$, and only the sets $A_y$, $y\in A$, meet $U$. If $e=3$ then $U=L_1$. Put $n_j=|\{y\in A:r_y\ge j\}|$.
+
+\emph{Step 2: $r_y\le1$ for all $y\in A$.} Suppose $r_y\ge2$ for some $y\in A$; then $|U|\ge2$. Enumerate $U=\{u_1,u_2,\dots\}$ and replace $A_y$ by the set of the first $r_y$ elements of $U$, for every $y\in A$, and the graph on $U$ by the graph of Lemma~\ref{lem:nested}, with $c=1$ if $e=3$ and $c=0$ if $e\ge4$. If $e\ge4$ choose the
+enumeration with $r_{u_1}\le r_{u_2}\le\cdots$; if $e=3$ it is arbitrary. This does not decrease $\Theta$: by Lemma~\ref{lem:nested} the terms $S(s_u+c)$, $u\in U$, and $\mu(A_y)$, $y\in A$, do not increase in total. If $e\ge4$, $\sum_{u\in A_y}r_u$ does not increase. If $e=3$, the numbers $\varphi_u$ are replaced by $n_1\ge n_2\ge\cdots$; since
+the sum of any $i$ of the $\varphi_u$ is at most $\sum_y\min\{r_y,i\}=n_1+\dots+n_i$, with equality for $i=|U|$, and $\xi$ is convex, $\sum_u\xi(\varphi_u)\le\sum_j\xi(n_j)$ by Karamata's inequality. The numbers $r_y$, the layers and $\Lambda$ do not change.
+
+Now $n_2\ge1$. Fix $v\in L_e$. Let $\mathcal C_+$ arise from $\mathcal C$ by deleting $v$, inserting a copy $u_2'$ of $u_2$ (same layer and, if $e\ge4$, same set $A_{u_2}$) into the enumeration of $U$ directly after $u_2$, and replacing $r_y$ by $r_y+1$ for every $y\in A$ with $r_y\ge2$, where $A_y$ is again an initial segment and $U$ again carries the graph of
+Lemma~\ref{lem:nested}. Let $\mathcal C_-$ arise by adding a copy of $v$, deleting $u_2$, and replacing $r_y$ by $r_y-1$ for every $y\in A$ with $r_y\ge2$, with initial segments and the graph of Lemma~\ref{lem:nested} again. The graph on $A$ is unchanged. Both are configurations: $U$ has $|U|+1$ elements in $\mathcal C_+$, and in $\mathcal C_-$ it still contains $u_1$, so $L_1\ne\emptyset$; if $l=1$, then $L_e$ is empty in $\mathcal C_+$, which is allowed. We compute $D=\Theta(\mathcal C_+)+\Theta(\mathcal C_-)-2\Theta(\mathcal C)$.
+\begin{itemize}
+\item The vertices of $L_e$: with $R=\sum_{y\in A}r_y$ each of them contributes $C-2R$ in $\mathcal C$, where $C=\kappa(\alpha)-S(\alpha)-\mu(A)$, and $C-2(R\pm n_2)$ in $\mathcal C_\pm$. Their share of $D$ is $(l-1)(C-2R-2n_2)+(l+1)(C-2R+2n_2)-2l(C-2R)=4n_2$.
+\item The terms $\kappa(r_y)$, $y\in A$: share $0$, because $r_y-1\ge1$ whenever $r_y$ changes. The terms $-S(r_y)$: share $-\sum_{y:r_y\ge2}(\sigma_{r_y+1}-\sigma_{r_y})\ge-3n_2$. The terms $S(s_y)$, $y\in A$, do not change.
+\item The own terms $\kappa(r_u)-S(r_u)-\mu(A_u)$ of $u=u_2$ if $e\ge4$, and the terms $-2r_w$ for $w\in A_{u_2}$ if $e\ge5$: share $0$. If $e=4$, the terms $\xi(\varphi_w)$, $w\in A_{u_2}\subseteq L_1$: share $\ge0$ by convexity.
+\item If $e\ge4$, the terms $-2\sum_{y\in A}\sum_{u\in A_y}r_u=-2\sum_jr_{u_j}n_j$: they change by $\mp2r_{u_2}n_2$, share $0$. If $e=3$, the terms $\sum_j\xi(n_j)$ change by $\pm\xi(n_2)$, share $0$.
+\item The terms $-\sum_jQ_c(j,n_j)$. In $\mathcal C_+$ the sequence $(n_j)$ becomes $(n_1,n_2,n_2,n_3,\dots)$ and in $\mathcal C_-$ it becomes $(n_1,n_3,n_4,\dots)$. Write $\tau_j=\sigma_{j}$ if $c=1$ and $\tau_j=\sigma_{j-1}$ if $c=0$, so $Q_c(j,n)-Q_c(j-1,n)=\min\{\tau_j,n\}$ for $j\ge2$. The share is $-E$ with
+\[
+\begin{aligned}
+E&=\min\{\tau_3,n_2\}+\sum_{j\ge3}\bigl[\min\{\tau_{j+1},n_j\}-\min\{\tau_j,n_j\}\bigr]\\
+&=\sum_{j\ge3}\bigl[\min\{\tau_j,n_{j-1}\}-\min\{\tau_j,n_j\}\bigr]\le\sum_{j\ge3}(n_{j-1}-n_j)=n_2 .
+\end{aligned}
+\]
+\end{itemize}
+So $D\ge4n_2-3n_2-n_2=0$. Hence $\mathcal C_+$ also has maximum value, but $\Lambda(\mathcal C_+)=\Lambda(\mathcal C)-e+(e-2)<\Lambda(\mathcal C)$, a contradiction.
+
+\emph{Step 3: $\sigma_\alpha\ge1$.} Suppose $\sigma_\alpha=0$. Move $A$ to layer $1$ and $L_e$ to layer $2$, keeping $A_v=A$ for $v\in L_e$, the graph on $A$ and everything on $L_1,\dots,L_{e-2}$, with no edges between $A$ and the old $L_1$. The contributions of $L_1,\dots,L_{e-2}$ do not decrease, since their vertices lose
+members of the sets $A_y$, $y\in A$, and $\xi$ is non-increasing. (If $e\ge4$, we also drop the terms $-2r_u\le0$, $u\in A_y$, $y\in A$.) The other terms of $y\in A$, together with the terms $-2r_y$ in the contributions of $L_e$, were at most $K-2l$ (if $r_y=1$) or $-K$ (if $r_y=0$), minus $S(s_y)$; now they are $\xi(l)-S(s_y+1)=\xi(l)$, as $s_y+1\le\alpha$. The other terms of $L_e$ do not change. So $\Theta$
+does not decrease while $\Lambda$ decreases (as $e\ge3$), a contradiction.
+
+\emph{Step 4: $\Theta(\mathcal C)\le\Gamma(\alpha)$.} Now $\sigma:=\sigma_\alpha=3\alpha-m-1\ge1$, so $\alpha\ge a^*+1\ge5$. Let $Z=L_1\cup\dots\cup L_{e-2}$ and $\rho=|Z|\ge|L_1|\ge1$; so $\alpha+l+\rho=m-1$. Let $\varepsilon=1$ if $r_y=1$ for some $y\in A$ and $\varepsilon=0$ otherwise.
+Choose $y\in A$ with $r_y=\varepsilon$ and $v\in L_e$. Removing $y$ from $A_v$ alone changes $\Theta$ by at least $-K+\sigma+2r_y$ (as $\alpha\ge2$), so by maximality
+\begin{equation}\label{eq:Kbig}
+K\ge\sigma+2\varepsilon .
+\end{equation}
+A vertex of $L_1$ contributes at most $K$ and a vertex $i\in L_j$, $j\ge2$, at most $K|L_{j-1}|$. So $Z$ contributes at most $K(|L_1|+\sum_{j=2}^{e-2}|L_j||L_{j-1}|)$. This is $K$ times the number of pairs in consecutive layers of $\{x\}\cup Z$ (with $x$ in layer $0$). These pairs form a bipartite graph on
+$\rho+1$ vertices, so $Z$ contributes at most $K(\rho+1)^2/4$. As in Step 3, $y\in A$ contributes, together with the terms $-2r_y$ in $L_e$ (and dropping the terms $-2r_u\le0$, $u\in A_y$, if $e\ge4$), at most $w_y-S(s_y)$, where $w_y=K-2l$ if $r_y=1$ and $w_y=-K$ if $r_y=0$. By Lemma~\ref{lem:nested}, with $c=0$ and $l$ copies of the set $A$ in $U=A$,
+$\sum_{y\in A}S(s_y)+l\mu(A)\ge\sum_{j\le\alpha}Q_0(j,l)$. Hence
+\[
+\Theta(\mathcal C)\le\tfrac14K(\rho+1)^2+\sum_{y\in A}w_y+l\bigl(K\alpha-S(\alpha)\bigr)-\sum_{j=1}^\alpha Q_0(j,l).
+\]
+We compare with $\Gamma(\alpha)$, where $t=l+\rho$. If $r_y=0$, then $\xi(t)-w_y\ge0$. If $r_y=1$, then $\xi(t)-w_y\ge(K-2t)-(K-2l)=-2\rho$ and $\xi(t)-w_y\ge-K-(K-2l)\ge-2(K-1)$. Let $\nu=\alpha-a^*\ge1$, the number of $q\le\alpha$ with $\sigma_q\ge1$. Then
+\[
+\sum_{j=1}^\alpha\bigl[Q_1(j,t)-Q_0(j,l)\bigr]\le\sum_{j=1}^\alpha\Bigl[\sigma_j+\sum_{q<j}\bigl(\min\{\sigma_q,l+\rho\}-\min\{\sigma_q,l\}\bigr)\Bigr]\le S(\alpha)+\rho\binom\nu2 .
+\]
+Therefore, with $S=S(\alpha)$ and $P=S+\binom\nu2$,
+\[
+\Gamma(\alpha)-\Theta(\mathcal C)\ \ge\ V(\rho,K):=\rho(K\alpha-P)-2\varepsilon\alpha\min\{\rho,K-1\}-\tfrac14K(\rho+1)^2-S .
+\]
+\begin{lemma}\label{lem:V}
+$V(\rho,K)\ge0$.
+\end{lemma}
+\begin{proof}
+From $m\ge12$ and $m=3\alpha-1-\sigma$ we get $\alpha\ge(\sigma+13)/3$. From $l\ge1$ we get $\rho\le\rho_1:=m-2-\alpha=2\alpha-3-\sigma$. So $1\le\rho\le\rho_1$ and $\alpha\ge(\sigma+3+\rho)/2\ge(\sigma+4)/2$. Let $\sigma'=\sigma_{a^*+1}\in\{1,2,3\}$. Then $\sigma=\sigma'+3(\nu-1)$ and $S=\nu(\sigma'+\sigma)/2$, and
+considering the three values of $\sigma'$ we get
+\begin{equation}\label{eq:SP}
+S\le\tfrac16(\sigma+1)(\sigma+2),\qquad P\le\tfrac19(\sigma+2)(2\sigma+1).
+\end{equation}
+In particular, as $S,P$ are integers, $(S,P)\le(1,1),(2,2),(3,3),(5,6),(7,8)$ for $\sigma=1,2,3,4,5$. Moreover $\alpha\ge5$, and so $\rho_1\ge6$ if $\sigma=1$, $\rho_1\ge5$ if $\sigma=2$; and $\rho_1\ge(17-\sigma)/3\ge4$, $\alpha\ge6$ if $3\le\sigma\le5$.
+
+\emph{Monotonicity in $K$.} For integers $K$, $V(\rho,K+1)-V(\rho,K)=\rho\alpha-\frac14(\rho+1)^2-2\varepsilon\alpha\delta$ with $\delta=1$ if $\rho\ge K$ and $\delta=0$ otherwise. As $\alpha\ge(\rho+4)/2$, this is at least $\frac12\rho(\rho+4)-\frac14(\rho+1)^2>0$ if $\varepsilon\delta=0$. If $\varepsilon\delta=1$, then $\rho\ge K\ge3$ by \eqref{eq:Kbig}, and
+$(\rho-2)\alpha-\frac14(\rho+1)^2$ is at least $5-4>0$ for $\rho=3$, and at least $\frac12(\rho-2)(\rho+4)-\frac14(\rho+1)^2=\frac14(\rho^2+2\rho-17)>0$ for $\rho\ge4$. So we may assume $K=\sigma+2\varepsilon$.
+
+\emph{Case $\varepsilon=0$, $K=\sigma$.} $V$ is concave in $\rho$, so we check $\rho=1$ and $\rho=\rho_1$. First, $V(1)=\sigma\alpha-P-\sigma-S$. Using \eqref{eq:SP} and $\alpha\ge(\sigma+4)/2$ gives $V(1)\ge\frac1{18}(2\sigma^2-\sigma-10)>0$ for $\sigma\ge3$. For $\sigma=1,2$, $\alpha\ge5$ gives $V(1)\ge2$. For $\rho=\rho_1$ we have $\alpha=(\rho+3+\sigma)/2$ and
+\[
+V(\rho_1)=\tfrac14\sigma\rho_1^2+\rho_1\bigl(\sigma+\tfrac12\sigma^2-P\bigr)-\tfrac14\sigma-S .
+\]
+By \eqref{eq:SP}, $\sigma+\frac12\sigma^2-P\ge\frac1{18}(5\sigma^2+8\sigma-4)>0$, so the right side increases with $\rho_1$. At $\rho_1=1$ it is at least $\frac1{18}(2\sigma^2-\sigma-10)>0$ if $\sigma\ge3$. For $\sigma=1$, $\rho_1\ge6$ it is at least $9+3-\frac14-1>0$, and for $\sigma=2$, $\rho_1\ge5$ it is at least $\frac{25}2+10-\frac12-2>0$.
+
+\emph{Case $\varepsilon=1$, $K=\sigma+2$.} $V$ is concave in $\rho$ on $[1,\sigma+1]$ and on $[\sigma+1,\infty)$. So we check $\rho=1$, $\rho=\min\{\sigma+1,\rho_1\}$ and, if $\rho_1>\sigma+1$, $\rho=\rho_1$.
+
+(1) $V(1)=\sigma\alpha-P-\sigma-S-2$. For $\sigma\ge6$ this is at least $\frac1{18}(2\sigma^2-\sigma-46)>0$ as above. For $\sigma=1,2$ and $\alpha\ge5$ it is at least $0$ and $2$. For $3\le\sigma\le5$ and $\alpha\ge6$ it is at least $18-11$, $24-17$ and $30-22$.
+
+(2) Suppose $\rho_1\le\sigma+1$ and $\rho=\rho_1$. Then $\sigma\ne1$, as $\rho_1\ge6$ for $\sigma=1$. Compared with the formula for $V(\rho_1)$ above, $V$ changes by $+2\rho\alpha-2\alpha\rho-\frac12(\rho+1)^2$, so
+\[
+V(\rho_1)=\tfrac14(\sigma-2)\rho_1^2+\rho_1\bigl(\sigma+\tfrac12\sigma^2-P-1\bigr)-\tfrac14\sigma-\tfrac12-S .
+\]
+The coefficient of $\rho_1$ is at least $\frac1{18}(5\sigma^2+8\sigma-22)>0$. For $\sigma\ge6$ the value at $\rho_1=1$ is $V(1)$ with $\alpha=(\sigma+4)/2$, which is at least $\frac1{18}(2\sigma^2-\sigma-46)>0$. For $\sigma=2$ we would have $\rho_1\ge5>\sigma+1$. For $\sigma=3,4,5$ and $\rho_1\ge4$ the value is at least
+$4+4\cdot\frac72-\frac54-3$, $8+4\cdot5-\frac32-5$ and $12+4\cdot\frac{17}2-\frac74-7$, all positive.
+
+(3) Suppose $\sigma+1\le\rho_1$ and $\rho=\sigma+1$. Then $\alpha\ge\sigma+2$, and
+\[
+V(\sigma+1)=(\sigma+1)(\sigma\alpha-P)-\tfrac14(\sigma+2)^3-S\ \ge\ \tfrac1{36}(\sigma+2)(19\sigma^2-18\sigma-46),
+\]
+which is positive for $\sigma\ge3$. For $\sigma=1$ and $\alpha\ge5$, $V(2)\ge2\cdot4-\frac{27}4-1>0$. For $\sigma=2$ and $\alpha\ge5$, $V(3)\ge3\cdot8-16-2>0$.
+
+(4) Suppose $\rho=\rho_1\ge\sigma+1$. With $\alpha=(\rho+3+\sigma)/2$,
+\[
+V(\rho_1)=\rho_1\bigl(\tfrac12(\sigma+2)(\rho_1+3+\sigma)-P\bigr)-(\rho_1+3+\sigma)(\sigma+1)-\tfrac14(\sigma+2)(\rho_1+1)^2-S .
+\]
+The derivative of the right side with respect to $\rho_1$ is $\frac12(\sigma+2)(\rho_1+2+\sigma)-P-(\sigma+1)$. It is positive for $\rho_1\ge\sigma+1$, since $\frac12(\sigma+2)(2\sigma+3)-\frac19(\sigma+2)(2\sigma+1)-(\sigma+1)>0$. At $\rho_1=\sigma+1$ the right side is the value in (3) for $\alpha=\sigma+2$, which is positive for $\sigma\ge3$. For
+$\sigma=1$ and $\rho_1=6$ it is $6\cdot14-20-\frac{147}4-1>0$. For $\sigma=2$ and $\rho_1=5$ it is at least $5\cdot18-30-36-2>0$.
+\end{proof}
+
+\medskip\noindent\textbf{The case $e\le2$.} Delete the edges inside $L_2$; this does not decrease $\Theta$. Suppose the sets $A_i$, $i\in L_2$, take at least two different values; let $A',A''$ be two of them, taken by $h'$ and $h''$ vertices $i$. For $-h'\le\eta\le h''$ let $\Theta_\eta$ be the value if $h'+\eta$ of these $h'+h''$ vertices get the set $A'$ and
+$h''-\eta$ get $A''$. Each $\varphi_u$ is an affine function of $\eta$ and the other terms are affine in $\eta$, so $\Theta_\eta$ is convex in $\eta$ and $\Theta_\eta\ge\Theta_0$ for $\eta=-h'$ or $\eta=h''$. Here $\Lambda$ does not change. Repeating this we may assume that all $A_i$, $i\in L_2$, are equal to one set $A$. If $L_2=\emptyset$ or $A=\emptyset$, every vertex contributes at most $K$ and
+$\Theta(\mathcal C)\le K(m-1)$. Otherwise let $\alpha=|A|\ge1$ and $t=|L_2|\ge1$, so $t+\alpha\le m-1$. Then $\varphi_u=t$ for $u\in A$ and $\varphi_u=0$ for $u\in L_1\setminus A$. By Lemma~\ref{lem:nested} with $c=1$, $U=L_1$ and $t$ copies of $A$,
+\[
+\Theta(\mathcal C)\le\psi(t):=t\bigl(K\alpha-S(\alpha)\bigr)-\sum_{j=1}^\alpha Q_1(j,t)+\alpha\,\xi(t)+K(m-1-t-\alpha).
+\]
+Since $Q_1(j,t)$ is concave and $\xi(t)$ is convex in $t$, $\psi$ is convex, so $\psi(t)\le\max\{\psi(0),\psi(m-1-\alpha)\}=\max\{K(m-1),\Gamma(\alpha)\}$; note $\alpha\le m-2$.
+
+\subsection{Comparison with $F(m,K)$}\label{ss:compare}
+We have shown that $\Theta(\mathcal C)\le K(m-1)$ or $\Theta(\mathcal C)\le\Gamma(\alpha)$ with $1\le\alpha\le m-2$. In the first case $f(m)+\Theta(\mathcal C)\le g(a^*)+K(m-1)=A_K(a^*,m-a^*)\le F(m,K)$. The following lemma finishes the proof of Theorem~\ref{thm:weighted}.
+
+\begin{lemma}\label{lem:Gamma}
+$f(m)+\Gamma(\alpha)\le F(m,K)$ for $1\le\alpha\le m-2$.
+\end{lemma}
+\begin{proof}
+\emph{(a) $a^*\le\alpha\le m/2$.} Here $t=m-1-\alpha\ge m/2-1\ge3\alpha-m-1$, so $\sigma_j\le t$ for $j\le\alpha$ and $Q_1(j,t)=S(j)$. By \eqref{eq:gS}
+\[
+tS(\alpha)+\sum_{j=1}^\alpha S(j)=\sum_{q=1}^\alpha\sigma_q(t+\alpha-q+1)=\sum_{q=1}^\alpha\sigma_q(m-q)=f(m)-g(\alpha).
+\]
+With $b=m-\alpha=t+1$ we get $f(m)+\Gamma(\alpha)=\alpha b(b-1)+\alpha K(b-1)+\alpha\max\{K-2(b-1),-K\}=\alpha\bigl[(b-1)(b-1+K)+|b-1-K|\bigr]=B_K(\alpha,b)\le F(m,K)$.
+
+\emph{(b) $1\le\alpha<a^*$.} Now $S(\alpha)=0$ and
+$\Gamma(\alpha)=\max\{K\alpha(m-2-\alpha),\ (K-2)\alpha(m-1-\alpha)+K\alpha\}$. Since $\alpha+a^*\le m-2$, we have $\alpha(m-2-\alpha)\le a^*(m-2-a^*)$ and $\alpha(m-1-\alpha)\le a^*(m-1-a^*)$. If $K\ge2$, this gives $\Gamma(\alpha)\le\Gamma(a^*)$. If $K=1$, the first expression is the maximum, because $t\ge1$, and again $\Gamma(\alpha)\le\Gamma(a^*)$. Use (a).
+
+\emph{(c) $\alpha>m/2$.} Let $\beta=m-\alpha=t+1$, so $2\le\beta<m/2$, and $\delta=2\alpha-m=\alpha-1-t\ge1$. We show $\Gamma(\alpha)\le\Gamma(\beta)$; then (a) or (b), applied to $\beta$, finishes the proof. As $m-1-\beta=\alpha-1$ and $(t+1)(\alpha-1)-\alpha t=\delta$,
+\[
+\Gamma(\beta)-\Gamma(\alpha)=Y+X,\qquad Y=K\delta+(t+1)\xi(\alpha-1)-\alpha\xi(t),
+\]
+\[
+X=tS(\alpha)-(\alpha-1)S(t+1)+\sum_{j\le\alpha}Q_1(j,t)-\sum_{j\le t+1}Q_1(j,\alpha-1).
+\]
+If $K\ge t$, then $\xi(t)=K-2t$ and $\xi(\alpha-1)\ge K-2(\alpha-1)$, so $Y\ge K\delta-K\delta-2(t+1)(\alpha-1)+2\alpha t=-2\delta$. If $K<t$, then $\xi(t)=-K$ and $\xi(\alpha-1)\ge-K$, so $Y\ge2K\delta>0$. So it is enough to show $X\ge2\delta$. For $j\le t+1$ we have $\sigma_j\le\max\{0,3t+2-m\}\le t$, because $2t+2<m$; so $Q_1(j,t)=S(j)\ge Q_1(j,\alpha-1)$. Hence
+$X\ge tS(\alpha)-(\alpha-1)S(t+1)$. Suppose first $\sigma_{t+1}\ge1$. Then $S(\alpha)\ge S(t+1)+\delta\sigma_{t+2}$, $S(t+1)\le t\sigma_{t+1}$ (as $\sigma_1=0$) and $\sigma_{t+2}=\sigma_{t+1}+3$, so
+$X\ge t\delta\sigma_{t+2}-\delta S(t+1)\ge3t\delta\ge2\delta$. Now suppose $\sigma_{t+1}=0$. Then $S(t+1)=0$ and $X\ge tS(\alpha)\ge\sigma_\alpha\ge3\alpha-m-1=\frac12(m+3\delta)-1$. Since $m=2t+2+\delta\ge\delta+4$, this is at least $2\delta+1$.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Asm} F.~Asmat, A novel relationship between well-known indices: Sombor, Mostar, and Zagreb indices,
+\emph{MATCH Commun. Math. Comput. Chem.} 97 (2027) 1147--1175.
+
+\bibitem{CLRW} N.~Chen, M.~Liu, Z.~Ren, G.~Wang, Extremal Mostar indices of graphs of given order, arXiv:2612.45132 (2026).
+
+\bibitem{DMSTZ} T.~Do\v{s}li\'c, I.~Martinjak, R.~\v{S}krekovski, S.~Tipuri\'c Spu\v{z}evi\'c, I.~Zubac, Mostar index,
+\emph{J. Math. Chem.} 56 (2018) 2995--3013, doi:10.1007/s10910-018-0928-z.
+
+\bibitem{Hos} S.~M.~Hosamani, Extremal Mostar index of graphs with given number of cut edges, arXiv:2604.06839 (2026).
+
+\bibitem{Li} Y.~Li, The maximum Mostar index of connected graphs, Hexagon preprint 2612.08418 (2026), as cited in~\cite{CLRW}; not seen by the author.
+
+\bibitem{LCJ} J.-B.~Liu, Y.-P.~Chen, A.~Jahanbani, Sombor, Mostar, and Zagreb indices: corrections and new bounds,
+\emph{MATCH Commun. Math. Comput. Chem.} 98 (2027) 431--449, doi:10.46793/match.98-1.38526.
+
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014) 94--112.
+
+\bibitem{v4} T.~Boykin, A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges (2026), \url{https://github.com/Tyvonneboykin/mostar-cut-edges}.
+
+\end{thebibliography}
+\end{document}
