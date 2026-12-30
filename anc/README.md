@@ -25,6 +25,9 @@ Compile and run programs outside this folder if your filesystem forbids executio
 - shift4.c: the shift lemma for every admissible (x,y) on every graph n <= 10 (./shift4 DIR n). Output: shift4_rerun.txt.
 - thresh.c: all threshold graphs n <= 24. multipartite.py: all complete multipartite graphs (python3 multipartite.py 45).
 - randchain.py: random graphs up to 40 vertices, full shift chains.
+- check_mos_maximisers.py: checks the description of all graphs with Mo** = f(n) in Concluding remarks (1), from the
+  equality conditions of Chen, Liu, Ren and Wang, on every graph n = 3..9 (nauty-geng -q n | python3 check_mos_maximisers.py n)
+  and every graph with a universal vertex for n = 10 (nauty-geng -q 9 | python3 adduniv.py | python3 check_mos_maximisers.py 10).
 
 ## n12/ - exhaustive maximum of Mo over all connected graphs on 12 vertices
 - mostar.c (scorer), mostar_v4_multi_cell.py (the Colab driver that ran it), check_parts.py (re-adds the 8,000 part files).

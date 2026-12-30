@@ -611,7 +611,13 @@ per-part output files of that run are available from the author).
 \begin{enumerate}
 \item The graphs with $\Moss(G)=f(n)$ are not only complete split graphs: up to isomorphism there are $5$ such graphs for $n=5$
 and $11$ for $n=8$, while for $n\le10$ with $n\not\equiv2\pmod3$ the maximiser is unique. By Theorem~\ref{thm:universal} all of
-them have a universal vertex. A full description of the maximisers of $\Moss$ remains open.
+them have a universal vertex. All of them are described by the equality conditions of Chen, Liu, Ren and
+Wang~\cite[Lemma~2.2 and Proposition~3.1]{CLRW}, taken with equal weights: label the vertices so that $d_1\le\dots\le d_n$,
+breaking ties in any order, orient each edge from its earlier to its later end, and let $p_i$ be the number of later
+neighbours of $i$. Then $\Moss(G)=f(n)$ if and only if $N[i]\subseteq N[j]$ for every edge $i\to j$ and
+$\min\{\lfloor n/3\rfloor,n-i\}\le p_i\le\min\{\lfloor(n+1)/3\rfloor,n-i\}$ for every $i$; this holds for one such
+labelling exactly when it holds for all of them. We checked this description by computer against every graph with
+$3\le n\le9$ and every graph with a universal vertex for $n=10$.
 \item The rule in Lemma~\ref{lem:shift} chooses $x$ of maximum degree in $P(G)$. It would be interesting to know which other
 distance-based edge sums can be handled by the same shifting argument after a distance-free relaxation.
 \end{enumerate}
