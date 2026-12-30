@@ -1,10 +1,10 @@
 # The maximum Mostar index of graphs with a given number of cut edges
 
-Tyvonne Boykin, Von Base Enterprises. This repository holds two papers. The first appeared on 29 December 2026. The second appeared the same day and was extended twice on 30 December 2026.
+Tyvonne Boykin, Von Base Enterprises. This repository holds two papers. The first appeared on 29 December 2026. The second appeared the same day and was extended twice on 30 December 2026 and corrected on 31 December 2026.
 
 ## New: the cut-edge formula for every n, and all extremal graphs
 
-- Paper: [mostar_cut_edges_all_n.pdf](mostar_cut_edges_all_n.pdf) (26 pages, third version, 30 December 2026), LaTeX source: [mostar_cut_edges_all_n.tex](mostar_cut_edges_all_n.tex)
+- Paper: [mostar_cut_edges_all_n.pdf](mostar_cut_edges_all_n.pdf) (27 pages, fourth version, 31 December 2026), LaTeX source: [mostar_cut_edges_all_n.tex](mostar_cut_edges_all_n.tex)
 
 Let M(n,k) be the largest Mostar index of a connected graph on n vertices with exactly k cut edges. The paper proves
 
@@ -21,7 +21,7 @@ For m <= 7 the list has a few more cases. The proof is by hand; the check progra
 
 The 10-page version of 29 December proved the case n-k >= 12 by hand and used the computer enumeration of the first paper ([anc/cutedges/](anc/cutedges/)) for n-k <= 11. That enumeration is now only an independent check. The earlier versions are in this repository's history (commits 7d9059f and cc91cc5). Further checks: [anc/allsizes/](anc/allsizes/).
 
-Status: the proofs were developed largely with an AI system, and the proofs of the formula and of the list of extremal graphs were checked by independent AI readers. The work has not yet been peer reviewed.
+Status: the proofs were developed largely with Claude, an AI model made by Anthropic, and the proofs of the formula and of the list of extremal graphs were checked by separate instances of Claude. The work has not yet been peer reviewed.
 
 ## First paper: A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges
 
@@ -34,9 +34,11 @@ The Mostar index of a connected graph G is Mo(G) = sum over edges uv of |n_G(u,v
 
 ## What was proved first elsewhere, and what these papers add
 
-- The maximum Mostar index and its extremal graphs were proved first by N. Chen, M. Liu, Z. Ren and G. Wang, arXiv:2612.45132 (28 December 2026). The first paper gives a second, independent proof by a different method (Kelmans shifting through the bound Mo**). Chen et al. also cite an earlier proof by Y. Li, which we have not been able to read.
-- The universal-vertex result for Mo** and the maximum of Mo** are proved explicitly in the first paper; as it notes, both can also be derived from the argument of Chen et al.
-- The results on graphs with exactly k cut edges are new to our knowledge: the lower bound M(n,k) >= k(n-2) + F(n-k,k) for all n and 1 <= k <= n-3 and a computer-assisted proof that it is exact whenever n-k <= 11 (first paper, Section 7), the proof that it is exact for all n-k >= 3 (new paper; it uses the idea of Chen et al. to order the vertices by degree and count triangles), the list of all extremal graphs for 1 <= k <= n-3 (new paper, Theorem 1.3), and a counterexample to the upper bound in S. M. Hosamani, arXiv:2604.06839.
+- The maximum Mostar index and its extremal graphs were proved first by Y. Li, [Hexagon 2612.08418v1](https://hexagonmath.org/2612.08418v1) (26 December 2026), and by N. Chen, M. Liu, Z. Ren and G. Wang, arXiv:2612.45132 (28 December 2026). Public priority belongs to them. The first paper gives another proof by a different method (Kelmans shifting through the bound Mo**).
+- The universal-vertex result for Mo** and the maximum of Mo** are proved explicitly in the first paper; both also follow from Theorem 2 of Li, which gives more, and can be derived from the argument of Chen et al.
+- That the upper bound in S. M. Hosamani, arXiv:2604.06839, fails was first made public on 27 November 2026 by the GitHub user vmoney12 ([math-conjecture-hunts](https://github.com/vmoney12/math-conjecture-hunts), folder chemical-indices/hosamani-mostar-cut-edges), with a counterexample and the exact values of M(n,k) for n <= 10.
+- Correction, 31 December 2026: the first paper and the first three versions of the second paper named only Chen et al. as first and presented the counterexample without this credit. The current version of the second paper is correct; the first paper is kept as it was posted.
+- The results on graphs with exactly k cut edges are new to our knowledge: the lower bound M(n,k) >= k(n-2) + F(n-k,k) for all n and 1 <= k <= n-3 and a computer-assisted proof that it is exact whenever n-k <= 11 (first paper, Section 7), the proof that it is exact for all n-k >= 3 (new paper; it uses the idea of Chen et al. to order the vertices by degree and count triangles), and the list of all extremal graphs for 1 <= k <= n-3 (new paper, Theorem 1.3).
 
 ## Rerunning the computer checks
 
