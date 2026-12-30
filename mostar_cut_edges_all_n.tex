@@ -6,27 +6,36 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\Mo}{\mathrm{Mo}}
+\newcommand{\Moss}{\mathrm{Mo}^{**}}
+\newcommand{\Mos}{\mathrm{Mo}^{*}}
 \newcommand{\Kbar}{\overline{K}}
 \emergencystretch=1.5em
 
 \title[The maximum Mostar index of graphs with given cut edges]{The maximum Mostar index of graphs\\ with a given number of cut edges}
 \author{Tyvonne Boykin}
 \address{Von Base Enterprises}
-\date{29 December 2026}
+\date{30 December 2026}
 
 \subjclass[2020]{05C09, 05C12, 05C35}
-\keywords{Mostar index, distance-unbalancedness, cut edge, bridge, extremal graph theory, split graph}
+\keywords{Mostar index, distance-unbalancedness, cut edge, bridge, extremal graph theory, split graph, Kelmans transformation}
 
 \begin{document}
 \begin{abstract}
 The Mostar index of a connected graph $G$ is $\Mo(G)=\sum_{uv\in E(G)}|n_G(u,v)-n_G(v,u)|$, where $n_G(u,v)$ is the
 number of vertices closer to $u$ than to $v$. We determine the maximum $M(n,k)$ of $\Mo$ over all connected graphs on $n$ vertices with
-exactly $k$ cut edges, for all $n$ and $1\le k\le n-3$: it is $k(n-2)+F(n-k,k)$, where $F$ is an explicit maximum over complete split graphs, and it is attained by a complete split graph with $k$ pendant edges at one vertex. We conjectured this formula in an earlier paper. For $n-k\ge12$ we give a proof
-by hand; for $n-k\le11$ the result rests on a computer enumeration from the earlier paper.
+exactly $k$ cut edges, for all $n$ and $1\le k\le n-3$. With $m=n-k$,
+\[
+M(n,k)=k(n-2)+F(m,k),
+\]
+where $F(m,k)$ is an explicit maximum over complete split graphs on $m$ vertices. The maximum is attained by such a graph with $k$ pendant edges at one vertex; for $m\ge7$ this vertex can be taken in the independent set of the split graph and the clique has between
+$\lfloor(m+1)/3\rfloor$ and $m/2$ vertices. The proof does not depend on computation, apart from a short finite check of integer inequalities. It extends the method by which Chen, Liu, Ren and Wang recently determined the maximum of $\Mo$ over all connected graphs on $n$ vertices to graphs with one heavy vertex. The formula replaces
+an upper bound in a recent preprint, to which we give a counterexample. In an appendix we give a second proof of the theorem of Chen et al., by
+Kelmans shifting.
 \end{abstract}
 \maketitle
 
@@ -35,11 +44,15 @@ by hand; for $n-k\le11$ the result rests on a computer enumeration from the earl
 All graphs are finite and simple. For a graph $G$ and vertices $u,v$ let $n_G(u,v)$ be the number of vertices $w$ with
 $d_G(w,u)<d_G(w,v)$. The \emph{Mostar index} of a connected graph $G$, introduced by Do\v{s}li\'c, Martinjak,
 \v{S}krekovski, Tipuri\'c Spu\v{z}evi\'c and Zubac~\cite{DMSTZ}, is
-$\Mo(G)=\sum_{uv\in E(G)}|n_G(u,v)-n_G(v,u)|$.
-A \emph{cut edge} is an edge whose removal disconnects the graph. For $1\le k\le n-1$ let $M(n,k)$ be the maximum of $\Mo(G)$ over connected graphs $G$ on $n$ vertices with exactly
-$k$ cut edges. No graph has exactly $n-2$ cut edges, and for $k=n-1$, that is for trees, the maximum is $(n-1)(n-2)$, attained by the star~\cite{DMSTZ}.
+\[
+\Mo(G)=\sum_{uv\in E(G)} \bigl|n_G(u,v)-n_G(v,u)\bigr|.
+\]
+It measures how far $G$ is from being distance-balanced; see the survey of Ali and Do\v{s}li\'c~\cite{AD}.
 
-For $a,b\ge1$ let $S_{a,b}$ be the complete split graph obtained from a clique on $a$ vertices and an
+A \emph{cut edge} is an edge whose removal disconnects the graph. For $0\le k\le n-1$ let $M(n,k)$ be the maximum of $\Mo(G)$ over connected graphs $G$ on $n$ vertices with exactly
+$k$ cut edges. No graph has exactly $n-2$ cut edges, and for $k=n-1$, that is for trees, the maximum is $(n-1)(n-2)$, attained by the star~\cite{DMSTZ}. For $k=0$ and $n\ge5$ the maximum follows from the theorem of Chen, Liu, Ren and Wang~\cite{CLRW} discussed below. We determine $M(n,k)$ in all other cases, that is, for $1\le k\le n-3$.
+
+For $a,b\ge1$ let $S_{a,b}=K_a\vee\Kbar_b$ be the complete split graph obtained from a clique on $a$ vertices and an
 independent set on $b$ vertices by adding all edges between them, and let $S_{a,0}=K_a$. For integers $m\ge3$, $K\ge0$, $2\le a\le m$ and $b=m-a$ put
 \begin{align*}
 A_K(a,b)&=ab(b-1)+K(m-1),\\
@@ -48,20 +61,38 @@ B_K(a,b)&=a\bigl[(b-1)(b-1+K)+|b-1-K|\bigr]\qquad(b\ge1),
 and let $F(m,K)$ be the largest of these numbers over all $a$ with $2\le a\le m$ (with $B_K$ only for $b\ge1$).
 
 \begin{theorem}\label{thm:cutfull}
-$M(n,k)=k(n-2)+F(n-k,k)$ for all integers $n$ and $k$ with $1\le k\le n-3$.
+For all integers $n$ and $k$ with $1\le k\le n-3$,
+\[
+M(n,k)=k(n-2)+F(n-k,k).
+\]
 \end{theorem}
 
-For $n-k\le11$ this is Theorem~\ref{thm:cutexact} below. It is computer-assisted: it rests on an enumeration of all $2$-edge-connected graphs on at most $11$ vertices. That theorem, and the lower bound for all $n$ and $k$, were proved in~\cite{v4}, where the general formula was stated as a conjecture. What is new here is the
-proof of the upper bound for all $n-k\ge12$, which does not use a computer (Section~\ref{sec:full}).
+The number $k(n-2)+A_k(a,b)$ is the Mostar index of $S_{a,b}$, $a+b=n-k$, with $k$ pendant vertices attached to one vertex of the clique, and $k(n-2)+B_k(a,b)$ is the Mostar index if they are attached
+to one vertex of the independent set. For $n-k\ge7$ the second type is always at least as good, with $a$ in a short range.
 
-\medskip\noindent\textbf{Earlier work.} The maximum of $\Mo$ over all connected graphs on $n$ vertices is $\max_aa(n-a)(n-a-1)$, as conjectured in~\cite{DMSTZ}. This theorem, with a description of all extremal graphs, is due to Chen, Liu, Ren and Wang~\cite{CLRW}; they also cite an earlier proof by Li~\cite{Li}, which we have not been able to read. We claim no priority for it.
-Theorem~\ref{thm:cutfull} refines the maximum according to the number $k\ge1$ of cut edges; it does not describe all extremal graphs. Our proof uses the idea of~\cite{CLRW} to order the vertices by degree and to count each triangle at its first and its middle vertex (Section~\ref{ss:bound}). The new part is
-the treatment of a vertex that carries an additional weight.
+\begin{corollary}\label{cor:range}
+If $k\ge1$ and $m=n-k\ge7$, then
+\[
+M(n,k)=k(n-2)+\max\bigl\{B_k(a,m-a):\lfloor (m+1)/3\rfloor\le a\le m/2\bigr\}.
+\]
+\end{corollary}
 
-Hosamani~\cite[Theorem~3.1]{Hos} stated the upper bound $k(n-2)+k(n-k-1)$ for $M(n,k)$. It does not hold: for $n=5$, $k=1$ it gives $6$, but $K_4$ minus an edge with a pendant vertex attached to a vertex of degree $3$ has Mostar index $10$. Another upper bound was stated in~\cite[Theorem~4]{Asm} and shown to fail in~\cite{LCJ}.
+\medskip\noindent\textbf{Relation to earlier work.} In~\cite[Conjecture~20]{DMSTZ} it was conjectured that among all graphs on $n$ vertices the split graph $S_{n/3,2n/3}$ has the maximal Mostar index. Put
+\[
+f(n)=\max_{1\le a\le n-1}a(n-a)(n-a-1),
+\]
+so that $f(n)$ is the maximum of $\Mo(S_{a,n-a})$. After partial results in~\cite{GT,MPRW,MPRW2}, Chen, Liu, Ren and Wang~\cite{CLRW} (arXiv, 28 December 2026) proved that $\Mo(G)\le f(n)$ for every connected graph on $n\ge3$ vertices and found all graphs with equality. They have priority for this theorem; they also cite a proof of it by
+Li~\cite{Li}, which we have not been able to read. Our Theorem~\ref{thm:cutfull} is a refinement of the value $f(n)$, in the following sense. For $n\ge5$ the case $k=0$ of the formula in Theorem~\ref{thm:cutfull} is their theorem for graphs without cut edges, $f(n)=F(n,0)$, and $f(n)$ is the largest of the numbers $M(n,k)$ over all $k\ge0$.
+Theorem~\ref{thm:cutfull} gives the maximum separately for every $k\ge1$. It does not contain their description of the extremal graphs, and it was not proved independently of their method: they order the vertices by degree and count each triangle at its first and
+its middle vertex, and Section~\ref{ss:bound} below starts from this idea. To treat a vertex $x$ that carries an extra weight $K$, we order the vertices by degree minus $K$ times the distance from $x$, keep track of the layers around $x$, and then have to solve an extremal
+problem for layered digraphs, which is the main part of the proof (Sections~\ref{ss:conf}--\ref{ss:compare}).
 
-\medskip\noindent\textbf{Status.} The proofs in this paper, including the proof of Theorem~\ref{thm:weighted}, and the computer checks were developed largely with an AI system. The proof of Theorem~\ref{thm:weighted} was checked by independent AI readers, which worked separately, re-derived the steps and wrote their own tests; they did not rerun
-the enumeration behind Theorem~\ref{thm:cutexact}. The paper has not yet been peer reviewed. The author takes full responsibility for the content.
+Hosamani~\cite{Hos} studied $M(n,k)$ and stated an upper bound, which holds for $n-k=3$ but fails whenever $n-k\ge4$ (Remark~\ref{rem:hos}).
+
+\medskip\noindent\textbf{Earlier versions.} In a first paper~\cite{v4}, made public on 29 December 2026, we proved the lower bound in Theorem~\ref{thm:cutfull} for all $n$ and $k$, proved equality for $n-k\le11$ by an exhaustive computation, and stated the general case as a conjecture. The first version of the present paper, made public on the same day, proved the upper bound by hand for $n-k\ge12$ and used the computation for $n-k\le11$.
+The proof given here covers all cases and does not use that computation, which is now an independent check (Section~\ref{sec:comp}). Corollary~\ref{cor:range} and its asymptotic consequences in Section~\ref{sec:cons} are also new in this version.
+
+\medskip\noindent\textbf{Appendix.} The first paper~\cite{v4} also contains a second proof of the theorem of Chen et al.\ by Kelmans shifting, found before~\cite{CLRW} appeared. For completeness it is repeated in the appendix, with two statements on a bound of Werner, Pardey and Rautenbach~\cite{W}. It is not used in the proof of Theorem~\ref{thm:cutfull}.
 
 \section{Reduction to one heavy vertex}\label{sec:reduction}
 
@@ -116,54 +147,31 @@ If $x$ is in the independent set, clique edges give $0$, the $a$ edges at $x$ gi
 edges give $b-1+K$ each, for a total of $B_K(a,b)$. Now let $m=n-k$ and attach $k$ pendant vertices to one vertex $x$ of $S_{a,b}$, which is $2$-edge-connected because $a\ge2$ and $m\ge3$. The result has $n$ vertices and exactly $k$ cut edges, all of them pendant, and one bridge-block, on which $\omega(x)=1+k$. So its Mostar index is $k(n-2)+W(S_{a,b},x,k)$ by~\eqref{eq:decomp}.
 \end{proof}
 
-\section{The case \texorpdfstring{$n-k\le11$}{n-k <= 11}}
-
-This section repeats a result of~\cite{v4}.
-
-\begin{theorem}\label{thm:cutexact}
-For every $n$ and every $k$ with $1\le k\le n-3$ and $n-k\le11$, $M(n,k)=k(n-2)+F(n-k,k)$. In particular this holds for every
-$n\le12$ and every $1\le k\le n-3$.
-\end{theorem}
-
-\begin{proof}[Proof (computer-assisted)]
-By Propositions~\ref{prop:cutreduce} and~\ref{prop:cutlower} it suffices to check, for every $m\le11$: (i) for every
-$2$-edge-connected graph $H$ on $m$ vertices, every $x\in V(H)$ and every integer $K\ge0$,
-$W(H,x,K)\le F(m,K)$; and (ii) for every way of writing $m-1=\sum_{i=1}^t(m_i-1)$ with $t\ge2$ and all $m_i\ge3$, and every integer
-$K\ge t-1$, $\sum_iF(m_i,K+m-m_i)\le F(m,K)$. (By (i), a bridge-block on $m_i$ vertices contributes at most
-$F(m_i,n-m_i)$, and $n-m_i=k+m-m_i$; a graph with $t$ bridge-blocks has $k\ge t-1$.) For fixed $(H,x)$,
-$W(H,x,K)=\sum_{e}|c_e+K\sigma_e|$ with integers $|c_e|\le m-2$ and $\sigma_e\in\{-1,0,1\}$, so for $K\ge m-2$ it is
-a linear function of $K$, while $F(m,K)$ is a maximum of linear functions of $K$. We therefore compare all $K<m-2$ directly, and
-for $K\ge m-2$ compare the line of each $(H,x)$ with $F$ at $K=m-2$, at every breakpoint of $F$, and by slope. In part (ii) both sides are maxima of linear functions; we compared them directly
-for all $K\le3000$ and beyond that by slope (all constant terms are below $700$ in absolute value, so every breakpoint
-lies below $K=3000$). All $2$-edge-connected graphs on $m\le11$ vertices were generated (with nauty's \texttt{geng};
-$902{,}818{,}087$ of them for $m=11$). No case exceeded the formula.
-\end{proof}
-
-As an independent check, an exhaustive search over all connected graphs on $n\le11$ vertices (about $1.02\times10^9$ graphs)
-agrees with $k(n-2)+F(n-k,k)$ for every $4\le n\le11$ and $1\le k\le n-3$, and with the star value $(n-1)(n-2)$ for
-$k=n-1$ ($44$ pairs in all).
-
-
-\section{The case \texorpdfstring{$n-k\ge12$}{n-k >= 12}}\label{sec:full}
+\section{Proof of the main theorem}\label{sec:full}
 
 \begin{theorem}\label{thm:weighted}
-Let $m\ge12$ and $K\ge1$. Then $W(H,x,K)\le F(m,K)$ for every connected graph $H$ on $m$ vertices and every $x\in V(H)$.
+Let $m\ge5$ and $K\ge0$. Then $W(H,x,K)\le F(m,K)$ for every connected graph $H$ on $m$ vertices and every $x\in V(H)$.
 \end{theorem}
 
-\begin{remark}
-For $m=3$ and $m=4$ this inequality does not hold for all connected graphs: if $H$ is the star with centre $x$, then $W(H,x,K)=(m-1)(m-2+K)$, which exceeds $F(m,K)$ for $m=3$ and, for example, for $m=4$, $K=1$. Theorem~\ref{thm:cutexact} is not affected, because it only uses $2$-edge-connected graphs.
-\end{remark}
+By Proposition~\ref{prop:cutlower} the bound is attained. For $m=3$ and $m=4$ it does not hold for all connected graphs: if $H$ is the star with centre $x$, then $W(H,x,K)=(m-1)(m-2+K)$, which exceeds $F(m,K)$ for $m=3$ and, for example, for $m=4$, $K=1$. For $2$-edge-connected graphs it does hold.
+
+\begin{lemma}\label{lem:small}
+If $H$ is a $2$-edge-connected graph on $m\in\{3,4\}$ vertices and $K\ge1$, then $W(H,x,K)\le F(m,K)$ for every $x\in V(H)$.
+\end{lemma}
+\begin{proof}
+For $m=3$, $H=K_3$ and $W(K_3,x,K)=2K=A_K(3,0)$. For $m=4$, $H$ is $K_4$, $S_{2,2}$ or the $4$-cycle. By Proposition~\ref{prop:cutlower} the first two satisfy the bound. In the $4$-cycle every edge has two vertices on each side, so $W(C_4,x,K)=4K$, and $4K=B_K(2,2)$ since $K\ge1$.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cutfull} from Theorem~\ref{thm:weighted}]
-The lower bound is Proposition~\ref{prop:cutlower}, and the case $n-k\le11$ is Theorem~\ref{thm:cutexact}. Let $m=n-k\ge12$, and let $G$ be a connected graph with $n$ vertices, exactly $k\ge1$ cut edges and bridge-blocks $B_1,\dots,B_h$. Then $h\ge1$, since otherwise $G$ is a tree and $k=n-1$. By Proposition~\ref{prop:cutreduce} there are $x_i\in B_i$ with
+The lower bound is Proposition~\ref{prop:cutlower}. Let $1\le k\le n-3$, let $G$ be a connected graph with $n$ vertices, exactly $k$ cut edges and bridge-blocks $B_1,\dots,B_h$, and let $m=n-k\ge3$. Then $h\ge1$, since otherwise $G$ is a tree and $k=n-1$. By Proposition~\ref{prop:cutreduce} there are $x_i\in B_i$ with
 $\Mo(G)\le k(n-2)+\sum_iW(B_i,x_i,n-|B_i|)$. Let $H$ be the graph obtained from disjoint copies of $B_1,\dots,B_h$ by identifying
-$x_1,\dots,x_h$ to one vertex $x$. Since $\sum_i(|B_i|-1)=m-1$, $H$ has $m$ vertices, and it is connected. In $H$ with the weight $1+k$ at $x$ and $1$ elsewhere, every
+$x_1,\dots,x_h$ to one vertex $x$. Since $\sum_i(|B_i|-1)=m-1$, $H$ has $m$ vertices, and it is $2$-edge-connected. In $H$ with the weight $1+k$ at $x$ and $1$ elsewhere, every
 vertex outside $B_i$ reaches $B_i$ through $x$, and distances in $B_i$ are the same in $H$. So for an edge of $B_i$ the vertices outside $B_i$ act as additional weight at $x$, which then has total weight
-$1+k+\sum_{j\ne i}(|B_j|-1)=1+n-|B_i|$. Hence $W(H,x,k)=\sum_iW(B_i,x_i,n-|B_i|)$, and Theorem~\ref{thm:weighted} gives
+$1+k+\sum_{j\ne i}(|B_j|-1)=1+n-|B_i|$. Hence $W(H,x,k)=\sum_iW(B_i,x_i,n-|B_i|)$, and Theorem~\ref{thm:weighted} or Lemma~\ref{lem:small} gives
 $\Mo(G)\le k(n-2)+F(m,k)$.
 \end{proof}
 
-The rest of this section proves Theorem~\ref{thm:weighted}. Fix $m\ge12$ and $K\ge1$, and put
+The rest of this section proves Theorem~\ref{thm:weighted} for $K\ge1$; the case $K=0$ is proved in Section~\ref{sec:cons}. Fix $m\ge5$ and $K\ge1$, and put
 \[
 \sigma_q=\max\{0,3q-m-1\},\quad S(r)=\sum_{q=1}^r\sigma_q,\quad a^*=\lfloor (m+1)/3\rfloor,\quad g(a)=a(m-a)(m-a-1)
 \]
@@ -172,7 +180,7 @@ $S(r+s)\ge S(r)+S(s)$. Since $g(q)-g(q-1)=(m-q)(m+1-3q)$ for $1\le q\le m$ (with
 \begin{equation}\label{eq:gS}
 \max_ag(a)=g(a^*)=\sum_{q=1}^{a^*}(m-q)(m+1-3q),\qquad g(a)=g(a^*)-\sum_{q\le a}\sigma_q(m-q)\quad(a^*\le a\le m).
 \end{equation}
-Let $f(m)=\max_ag(a)=g(a^*)$. Note that $a^*\ge4$ and $2a^*\le m-2$.
+So $f(m)=g(a^*)$. Note that $a^*\ge2$, $a^*\le m/2$ and $2a^*-1\le m-2$.
 
 \subsection{A bound by degrees and layers}\label{ss:bound}
 Let $H,x$ be as in Theorem~\ref{thm:weighted}, let $\lambda(v)$ be the distance from $x$ to $v$ in $H$, let $d(v)$ be the degree of $v$ and $c_{uv}=|N(u)\cap N(v)|$. In this section $\operatorname{dist}$ is the distance in $H$. Order the vertices
@@ -275,8 +283,8 @@ Here $\xi(t)=\max\{K-2t,-K\}$ and $Q_1(j,t)$ are also used for real $t\ge0$. By 
 \medskip\noindent\textbf{The case $e\ge3$.}
 
 \emph{Step 1: all $A_v$, $v\in L_e$, are equal to one non-empty set $A$ and $L_{e-1}=A$.}
-The set $A_v$ of $v\in L_e$ enters $\Theta$ only through $\omega(A_v)=\kappa(r_v)-S(r_v)-\mu(A_v)-2\sum_{y\in A_v}r_y$. Replace all sets $A_v$, $v\in L_e$, by one of them with $\omega$ maximum, and delete all edges inside $L_e$. This does not decrease $\Theta$ and keeps $\Lambda$. If $A=\emptyset$,
-then $\omega=-K$, and moving one vertex of $L_e$ to $L_1$ as an isolated vertex that belongs to no $A_i$ replaces $-K$ by $\xi(0)-S(1)=K$, a contradiction. So $A\ne\emptyset$.
+The set $A_v$ of $v\in L_e$ enters $\Theta$ only through $\zeta(A_v)=\kappa(r_v)-S(r_v)-\mu(A_v)-2\sum_{y\in A_v}r_y$. Replace all sets $A_v$, $v\in L_e$, by one of them with $\zeta$ maximum, and delete all edges inside $L_e$. This does not decrease $\Theta$ and keeps $\Lambda$. If $A=\emptyset$,
+then $\zeta(A)=-K$, and moving one vertex of $L_e$ to $L_1$ as an isolated vertex that belongs to no $A_i$ replaces $-K$ by $\xi(0)-S(1)=K$, a contradiction. So $A\ne\emptyset$.
 Suppose $y\in L_{e-1}\setminus A$. Then $y$ belongs to no $A_i$. Delete the edges inside $L_{e-1}$ at $y$; this does not decrease $\Theta$. Fix $v\in L_e$. Let $\mathcal C_1$ arise by deleting $v$ and adding a second copy of $y$ (same layer, same
 set $A_y$, no edges in the layer), and $\mathcal C_2$ by deleting $y$ and adding a second copy of $v$. The contributions of $v$ and its copies are additive. The same holds for $y$, except that in the case $e=3$ the terms $\xi(\varphi_u)$ with $u\in A_y$ change to $\xi(\varphi_u+1)$ and $\xi(\varphi_u-1)$. As $\xi$ is convex,
 $\Theta(\mathcal C_1)+\Theta(\mathcal C_2)\ge2\Theta(\mathcal C)$. So $\mathcal C_1$ has maximum value, and $\Lambda(\mathcal C_1)=\Lambda(\mathcal C)-1$, a contradiction. So we may assume that $\mathcal C$ has the stated form.
@@ -290,7 +298,7 @@ the sum of any $i$ of the $\varphi_u$ is at most $\sum_y\min\{r_y,i\}=n_1+\dots+
 Now $n_2\ge1$. Fix $v\in L_e$. Let $\mathcal C_+$ arise from $\mathcal C$ by deleting $v$, inserting a copy $u_2'$ of $u_2$ (same layer and, if $e\ge4$, same set $A_{u_2}$) into the enumeration of $U$ directly after $u_2$, and replacing $r_y$ by $r_y+1$ for every $y\in A$ with $r_y\ge2$, where $A_y$ is again an initial segment and $U$ again carries the graph of
 Lemma~\ref{lem:nested}. Let $\mathcal C_-$ arise by adding a copy of $v$, deleting $u_2$, and replacing $r_y$ by $r_y-1$ for every $y\in A$ with $r_y\ge2$, with initial segments and the graph of Lemma~\ref{lem:nested} again. The graph on $A$ is unchanged. Both are configurations: $U$ has $|U|+1$ elements in $\mathcal C_+$, and in $\mathcal C_-$ it still contains $u_1$, so $L_1\ne\emptyset$; if $l=1$, then $L_e$ is empty in $\mathcal C_+$, which is allowed. We compute $D=\Theta(\mathcal C_+)+\Theta(\mathcal C_-)-2\Theta(\mathcal C)$.
 \begin{itemize}
-\item The vertices of $L_e$: with $R=\sum_{y\in A}r_y$ each of them contributes $C-2R$ in $\mathcal C$, where $C=\kappa(\alpha)-S(\alpha)-\mu(A)$, and $C-2(R\pm n_2)$ in $\mathcal C_\pm$. Their share of $D$ is $(l-1)(C-2R-2n_2)+(l+1)(C-2R+2n_2)-2l(C-2R)=4n_2$.
+\item The vertices of $L_e$: with $R=\sum_{y\in A}r_y$ each of them contributes $c_0-2R$ in $\mathcal C$, where $c_0=\kappa(\alpha)-S(\alpha)-\mu(A)$, and $c_0-2(R\pm n_2)$ in $\mathcal C_\pm$. Their share of $D$ is $(l-1)(c_0-2R-2n_2)+(l+1)(c_0-2R+2n_2)-2l(c_0-2R)=4n_2$.
 \item The terms $\kappa(r_y)$, $y\in A$: share $0$, because $r_y-1\ge1$ whenever $r_y$ changes. The terms $-S(r_y)$: share $-\sum_{y:r_y\ge2}(\sigma_{r_y+1}-\sigma_{r_y})\ge-3n_2$. The terms $S(s_y)$, $y\in A$, do not change.
 \item The own terms $\kappa(r_u)-S(r_u)-\mu(A_u)$ of $u=u_2$ if $e\ge4$, and the terms $-2r_w$ for $w\in A_{u_2}$ if $e\ge5$: share $0$. If $e=4$, the terms $\xi(\varphi_w)$, $w\in A_{u_2}\subseteq L_1$: share $\ge0$ by convexity.
 \item If $e\ge4$, the terms $-2\sum_{y\in A}\sum_{u\in A_y}r_u=-2\sum_jr_{u_j}n_j$: they change by $\mp2r_{u_2}n_2$, share $0$. If $e=3$, the terms $\sum_j\xi(n_j)$ change by $\pm\xi(n_2)$, share $0$.
@@ -308,16 +316,20 @@ So $D\ge4n_2-3n_2-n_2=0$. Hence $\mathcal C_+$ also has maximum value, but $\Lam
 members of the sets $A_y$, $y\in A$, and $\xi$ is non-increasing. (If $e\ge4$, we also drop the terms $-2r_u\le0$, $u\in A_y$, $y\in A$.) The other terms of $y\in A$, together with the terms $-2r_y$ in the contributions of $L_e$, were at most $K-2l$ (if $r_y=1$) or $-K$ (if $r_y=0$), minus $S(s_y)$; now they are $\xi(l)-S(s_y+1)=\xi(l)$, as $s_y+1\le\alpha$. The other terms of $L_e$ do not change. So $\Theta$
 does not decrease while $\Lambda$ decreases (as $e\ge3$), a contradiction.
 
-\emph{Step 4: $\Theta(\mathcal C)\le\Gamma(\alpha)$.} Now $\sigma:=\sigma_\alpha=3\alpha-m-1\ge1$, so $\alpha\ge a^*+1\ge5$. Let $Z=L_1\cup\dots\cup L_{e-2}$ and $\rho=|Z|\ge|L_1|\ge1$; so $\alpha+l+\rho=m-1$. Let $\varepsilon=1$ if $r_y=1$ for some $y\in A$ and $\varepsilon=0$ otherwise.
-Choose $y\in A$ with $r_y=\varepsilon$ and $v\in L_e$. Removing $y$ from $A_v$ alone changes $\Theta$ by at least $-K+\sigma+2r_y$ (as $\alpha\ge2$), so by maximality
+\emph{Step 4: $\Theta(\mathcal C)\le\Gamma(\alpha)$.} Now $\sigma:=\sigma_\alpha=3\alpha-m-1\ge1$, so $\alpha\ge a^*+1\ge3$. Let $Z=L_1\cup\dots\cup L_{e-2}$ and $\rho=|Z|\ge|L_1|\ge1$; so $\alpha+l+\rho=m-1$. Let $\alpha_1$ be the number of $y\in A$ with $r_y=1$, and let $\varepsilon=1$ if $\alpha_1\ge1$ and $\varepsilon=0$ otherwise.
+Choose $y\in A$ with $r_y=\varepsilon$ and $v\in L_e$. Removing $y$ from $A_v$ alone changes $\Theta$ by at least $-K+\sigma+2r_y$ (note $\alpha\ge2$), so by maximality
 \begin{equation}\label{eq:Kbig}
 K\ge\sigma+2\varepsilon .
 \end{equation}
-A vertex of $L_1$ contributes at most $K$ and a vertex $i\in L_j$, $j\ge2$, at most $K|L_{j-1}|$. So $Z$ contributes at most $K(|L_1|+\sum_{j=2}^{e-2}|L_j||L_{j-1}|)$. This is $K$ times the number of pairs in consecutive layers of $\{x\}\cup Z$ (with $x$ in layer $0$). These pairs form a bipartite graph on
-$\rho+1$ vertices, so $Z$ contributes at most $K(\rho+1)^2/4$. As in Step 3, $y\in A$ contributes, together with the terms $-2r_y$ in $L_e$ (and dropping the terms $-2r_u\le0$, $u\in A_y$, if $e\ge4$), at most $w_y-S(s_y)$, where $w_y=K-2l$ if $r_y=1$ and $w_y=-K$ if $r_y=0$. By Lemma~\ref{lem:nested}, with $c=0$ and $l$ copies of the set $A$ in $U=A$,
+
+We bound the contribution of $Z$ together with the terms $-2r_u$, $u\in A_y$, $y\in A$ (these occur if $e\ge4$). A vertex of $L_1$ contributes at most $K$ and a vertex $i\in L_j$, $j\ge2$, at most $K|L_{j-1}|$. So $Z$ contributes at most $K\bigl(|L_1|+\sum_{j=2}^{e-2}|L_j||L_{j-1}|\bigr)$. This is $K$ times
+the number of pairs in consecutive layers of $\{x\}\cup Z$, with $x$ in layer $0$. These pairs form a bipartite graph on $\rho+1$ vertices, so there are at most $\lfloor(\rho+1)^2/4\rfloor$ of them. This bound can be improved by $\min\{2\alpha_1,K\}$. If $e=3$, then the $\alpha_1$ one-element sets $A_y$ give
+$\sum_{u\in L_1}\xi(\varphi_u)=\sum_{u\in L_1}(K-\min\{2\varphi_u,2K\})\le K|L_1|-\min\{2\alpha_1,2K\}$. If $e\ge4$, then either $r_u\ge1$ for all $u\in\bigcup_{y\in A}A_y$, and the terms $-2r_u$ add up to at most $-2\alpha_1$, or some $u\in U$ has $r_u=0$ and contributes at most $-K$ where we used a bound that is at least $0$.
+
+As in Step 3, the other terms of $y\in A$, together with the terms $-2r_y$ in $L_e$, are at most $w_y-S(s_y)$, where $w_y=K-2l$ if $r_y=1$ and $w_y=-K$ if $r_y=0$. By Lemma~\ref{lem:nested}, with $c=0$ and $l$ copies of the set $A$ in $U=A$,
 $\sum_{y\in A}S(s_y)+l\mu(A)\ge\sum_{j\le\alpha}Q_0(j,l)$. Hence
 \[
-\Theta(\mathcal C)\le\tfrac14K(\rho+1)^2+\sum_{y\in A}w_y+l\bigl(K\alpha-S(\alpha)\bigr)-\sum_{j=1}^\alpha Q_0(j,l).
+\Theta(\mathcal C)\le K\Bigl\lfloor\frac{(\rho+1)^2}4\Bigr\rfloor-\min\{2\alpha_1,K\}+\sum_{y\in A}w_y+l\bigl(K\alpha-S(\alpha)\bigr)-\sum_{j=1}^\alpha Q_0(j,l).
 \]
 We compare with $\Gamma(\alpha)$, where $t=l+\rho$. If $r_y=0$, then $\xi(t)-w_y\ge0$. If $r_y=1$, then $\xi(t)-w_y\ge(K-2t)-(K-2l)=-2\rho$ and $\xi(t)-w_y\ge-K-(K-2l)\ge-2(K-1)$. Let $\nu=\alpha-a^*\ge1$, the number of $q\le\alpha$ with $\sigma_q\ge1$. Then
 \[
@@ -325,21 +337,29 @@ We compare with $\Gamma(\alpha)$, where $t=l+\rho$. If $r_y=0$, then $\xi(t)-w_y
 \]
 Therefore, with $S=S(\alpha)$ and $P=S+\binom\nu2$,
 \[
-\Gamma(\alpha)-\Theta(\mathcal C)\ \ge\ V(\rho,K):=\rho(K\alpha-P)-2\varepsilon\alpha\min\{\rho,K-1\}-\tfrac14K(\rho+1)^2-S .
+\Gamma(\alpha)-\Theta(\mathcal C)\ \ge\ V^*:=\rho(K\alpha-P)-2\alpha_1\min\{\rho,K-1\}-K\Bigl\lfloor\frac{(\rho+1)^2}4\Bigr\rfloor-S+\min\{2\alpha_1,K\} .
 \]
 \begin{lemma}\label{lem:V}
-$V(\rho,K)\ge0$.
+Let $m\ge5$, let $\alpha,l,\rho\ge1$ be integers with $\alpha+l+\rho=m-1$ and $\sigma=3\alpha-m-1\ge1$, let $0\le\alpha_1\le\alpha$, let $\varepsilon=1$ if $\alpha_1\ge1$ and $\varepsilon=0$ otherwise, and let $K\ge\sigma+2\varepsilon$. Then $V^*\ge0$.
 \end{lemma}
 \begin{proof}
-From $m\ge12$ and $m=3\alpha-1-\sigma$ we get $\alpha\ge(\sigma+13)/3$. From $l\ge1$ we get $\rho\le\rho_1:=m-2-\alpha=2\alpha-3-\sigma$. So $1\le\rho\le\rho_1$ and $\alpha\ge(\sigma+3+\rho)/2\ge(\sigma+4)/2$. Let $\sigma'=\sigma_{a^*+1}\in\{1,2,3\}$. Then $\sigma=\sigma'+3(\nu-1)$ and $S=\nu(\sigma'+\sigma)/2$, and
-considering the three values of $\sigma'$ we get
+From $m=3\alpha-1-\sigma$ and $l\ge1$ we get $1\le\rho\le\rho_1:=m-2-\alpha=2\alpha-3-\sigma$, so $\alpha\ge(\sigma+3+\rho)/2\ge(\sigma+4)/2$.
+
+\emph{The case $5\le m\le11$.} There are $33$ triples $(m,\alpha,\rho)$ with $a^*<\alpha\le m-3$ and $1\le\rho\le m-2-\alpha$, all with $m\ge6$. For fixed $(m,\alpha,\rho,\alpha_1)$ the number $V^*$ is non-decreasing in $K$ for $K\ge\rho+1$, because then $\min\{\rho,K-1\}=\rho$ and $\rho\alpha\ge\frac12\rho(\rho+4)\ge\frac14(\rho+1)^2$. So
+only finitely many quintuples $(m,\alpha,\rho,\alpha_1,K)$ with \eqref{eq:Kbig} have to be checked. In all of them $V^*\ge0$; Table~\ref{tab:V} lists the minimum over $K$ and $\alpha_1$ for each triple.
+
+\emph{The case $m\ge12$.} We use only $\alpha_1\le\varepsilon\alpha$ and drop the last term, and show that
+\[
+V(\rho,K):=\rho(K\alpha-P)-2\varepsilon\alpha\min\{\rho,K-1\}-\tfrac14K(\rho+1)^2-S\ge0 .
+\]
+Now $\alpha=(m+1+\sigma)/3\ge(\sigma+13)/3$. Let $\sigma'=\sigma_{a^*+1}\in\{1,2,3\}$. Then $\sigma=\sigma'+3(\nu-1)$ and $S=\nu(\sigma'+\sigma)/2$, and considering the three values of $\sigma'$ we get
 \begin{equation}\label{eq:SP}
 S\le\tfrac16(\sigma+1)(\sigma+2),\qquad P\le\tfrac19(\sigma+2)(2\sigma+1).
 \end{equation}
-In particular, as $S,P$ are integers, $(S,P)\le(1,1),(2,2),(3,3),(5,6),(7,8)$ for $\sigma=1,2,3,4,5$. Moreover $\alpha\ge5$, and so $\rho_1\ge6$ if $\sigma=1$, $\rho_1\ge5$ if $\sigma=2$; and $\rho_1\ge(17-\sigma)/3\ge4$, $\alpha\ge6$ if $3\le\sigma\le5$.
+In particular, as $S,P$ are integers, $(S,P)\le(1,1),(2,2),(3,3),(5,6),(7,8)$ for $\sigma=1,2,3,4,5$. Moreover $\alpha\ge5$, and so $\rho_1\ge6$ if $\sigma=1$ and $\rho_1\ge5$ if $\sigma=2$; if $3\le\sigma\le5$, then $\alpha\ge6$ and $\rho_1\ge4$.
 
 \emph{Monotonicity in $K$.} For integers $K$, $V(\rho,K+1)-V(\rho,K)=\rho\alpha-\frac14(\rho+1)^2-2\varepsilon\alpha\delta$ with $\delta=1$ if $\rho\ge K$ and $\delta=0$ otherwise. As $\alpha\ge(\rho+4)/2$, this is at least $\frac12\rho(\rho+4)-\frac14(\rho+1)^2>0$ if $\varepsilon\delta=0$. If $\varepsilon\delta=1$, then $\rho\ge K\ge3$ by \eqref{eq:Kbig}, and
-$(\rho-2)\alpha-\frac14(\rho+1)^2$ is at least $5-4>0$ for $\rho=3$, and at least $\frac12(\rho-2)(\rho+4)-\frac14(\rho+1)^2=\frac14(\rho^2+2\rho-17)>0$ for $\rho\ge4$. So we may assume $K=\sigma+2\varepsilon$.
+$(\rho-2)\alpha-\frac14(\rho+1)^2$ is at least $5-4>0$ for $\rho=3$, and at least $\frac12(\rho-2)(\rho+4)-\frac14(\rho+1)^2=\frac14(\rho^2+2\rho-17)>0$ for $\rho\ge4$. So, by \eqref{eq:Kbig}, we may assume $K=\sigma+2\varepsilon$.
 
 \emph{Case $\varepsilon=0$, $K=\sigma$.} $V$ is concave in $\rho$, so we check $\rho=1$ and $\rho=\rho_1$. First, $V(1)=\sigma\alpha-P-\sigma-S$. Using \eqref{eq:SP} and $\alpha\ge(\sigma+4)/2$ gives $V(1)\ge\frac1{18}(2\sigma^2-\sigma-10)>0$ for $\sigma\ge3$. For $\sigma=1,2$, $\alpha\ge5$ gives $V(1)\ge2$. For $\rho=\rho_1$ we have $\alpha=(\rho+3+\sigma)/2$ and
 \[
@@ -372,6 +392,25 @@ The derivative of the right side with respect to $\rho_1$ is $\frac12(\sigma+2)(
 $\sigma=1$ and $\rho_1=6$ it is $6\cdot14-20-\frac{147}4-1>0$. For $\sigma=2$ and $\rho_1=5$ it is at least $5\cdot18-30-36-2>0$.
 \end{proof}
 
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{cccc@{\qquad}cccc@{\qquad}cccc}
+$m$ & $\alpha$ & $\rho$ & $\min V^*$ & $m$ & $\alpha$ & $\rho$ & $\min V^*$ & $m$ & $\alpha$ & $\rho$ & $\min V^*$\\ \hline
+6 & 3 & 1 & 0 & 9 & 5 & 2 & 17 & 10 & 7 & 1 & 10\\
+7 & 3 & 1 & 0 & 9 & 6 & 1 & 7 & 11 & 5 & 1 & 6\\
+7 & 3 & 2 & 0 & 10 & 4 & 1 & 1 & 11 & 5 & 2 & 15\\
+7 & 4 & 1 & 1 & 10 & 4 & 2 & 2 & 11 & 5 & 3 & 18\\
+8 & 4 & 1 & 3 & 10 & 4 & 3 & 4 & 11 & 5 & 4 & 20\\
+8 & 4 & 2 & 9 & 10 & 4 & 4 & 5 & 11 & 6 & 1 & 11\\
+8 & 5 & 1 & 5 & 10 & 5 & 1 & 5 & 11 & 6 & 2 & 31\\
+9 & 4 & 1 & 2 & 10 & 5 & 2 & 15 & 11 & 6 & 3 & 45\\
+9 & 4 & 2 & 6 & 10 & 5 & 3 & 19 & 11 & 7 & 1 & 15\\
+9 & 4 & 3 & 4 & 10 & 6 & 1 & 8 & 11 & 7 & 2 & 48\\
+9 & 5 & 1 & 5 & 10 & 6 & 2 & 28 & 11 & 8 & 1 & 18\\
+\end{tabular}
+\caption{The minimum of $V^*$ over all $K\ge\max\{1,\sigma+2\varepsilon\}$ and $0\le\alpha_1\le\alpha$, for $5\le m\le11$.}\label{tab:V}
+\end{table}
+
 \medskip\noindent\textbf{The case $e\le2$.} Delete the edges inside $L_2$; this does not decrease $\Theta$. Suppose the sets $A_i$, $i\in L_2$, take at least two different values; let $A',A''$ be two of them, taken by $h'$ and $h''$ vertices $i$. For $-h'\le\eta\le h''$ let $\Theta_\eta$ be the value if $h'+\eta$ of these $h'+h''$ vertices get the set $A'$ and
 $h''-\eta$ get $A''$. Each $\varphi_u$ is an affine function of $\eta$ and the other terms are affine in $\eta$, so $\Theta_\eta$ is convex in $\eta$ and $\Theta_\eta\ge\Theta_0$ for $\eta=-h'$ or $\eta=h''$. Here $\Lambda$ does not change. Repeating this we may assume that all $A_i$, $i\in L_2$, are equal to one set $A$. If $L_2=\emptyset$ or $A=\emptyset$, every vertex contributes at most $K$ and
 $\Theta(\mathcal C)\le K(m-1)$. Otherwise let $\alpha=|A|\ge1$ and $t=|L_2|\ge1$, so $t+\alpha\le m-1$. Then $\varphi_u=t$ for $u\in A$ and $\varphi_u=0$ for $u\in L_1\setminus A$. By Lemma~\ref{lem:nested} with $c=1$, $U=L_1$ and $t$ copies of $A$,
@@ -381,10 +420,10 @@ $\Theta(\mathcal C)\le K(m-1)$. Otherwise let $\alpha=|A|\ge1$ and $t=|L_2|\ge1$
 Since $Q_1(j,t)$ is concave and $\xi(t)$ is convex in $t$, $\psi$ is convex, so $\psi(t)\le\max\{\psi(0),\psi(m-1-\alpha)\}=\max\{K(m-1),\Gamma(\alpha)\}$; note $\alpha\le m-2$.
 
 \subsection{Comparison with $F(m,K)$}\label{ss:compare}
-We have shown that $\Theta(\mathcal C)\le K(m-1)$ or $\Theta(\mathcal C)\le\Gamma(\alpha)$ with $1\le\alpha\le m-2$. In the first case $f(m)+\Theta(\mathcal C)\le g(a^*)+K(m-1)=A_K(a^*,m-a^*)\le F(m,K)$. The following lemma finishes the proof of Theorem~\ref{thm:weighted}.
+We have shown that $\Theta(\mathcal C)\le K(m-1)$ or $\Theta(\mathcal C)\le\Gamma(\alpha)$ with $1\le\alpha\le m-2$. In the first case $f(m)+\Theta(\mathcal C)\le g(a^*)+K(m-1)=A_K(a^*,m-a^*)\le F(m,K)$. The following lemma finishes the proof of Theorem~\ref{thm:weighted} for $K\ge1$.
 
 \begin{lemma}\label{lem:Gamma}
-$f(m)+\Gamma(\alpha)\le F(m,K)$ for $1\le\alpha\le m-2$.
+For $1\le\alpha\le m-2$ there is an integer $a$ with $a^*\le a\le m/2$ and $f(m)+\Gamma(\alpha)\le B_K(a,m-a)\le F(m,K)$.
 \end{lemma}
 \begin{proof}
 \emph{(a) $a^*\le\alpha\le m/2$.} Here $t=m-1-\alpha\ge m/2-1\ge3\alpha-m-1$, so $\sigma_j\le t$ for $j\le\alpha$ and $Q_1(j,t)=S(j)$. By \eqref{eq:gS}
@@ -394,7 +433,7 @@ tS(\alpha)+\sum_{j=1}^\alpha S(j)=\sum_{q=1}^\alpha\sigma_q(t+\alpha-q+1)=\sum_{
 With $b=m-\alpha=t+1$ we get $f(m)+\Gamma(\alpha)=\alpha b(b-1)+\alpha K(b-1)+\alpha\max\{K-2(b-1),-K\}=\alpha\bigl[(b-1)(b-1+K)+|b-1-K|\bigr]=B_K(\alpha,b)\le F(m,K)$.
 
 \emph{(b) $1\le\alpha<a^*$.} Now $S(\alpha)=0$ and
-$\Gamma(\alpha)=\max\{K\alpha(m-2-\alpha),\ (K-2)\alpha(m-1-\alpha)+K\alpha\}$. Since $\alpha+a^*\le m-2$, we have $\alpha(m-2-\alpha)\le a^*(m-2-a^*)$ and $\alpha(m-1-\alpha)\le a^*(m-1-a^*)$. If $K\ge2$, this gives $\Gamma(\alpha)\le\Gamma(a^*)$. If $K=1$, the first expression is the maximum, because $t\ge1$, and again $\Gamma(\alpha)\le\Gamma(a^*)$. Use (a).
+$\Gamma(\alpha)=\max\{K\alpha(m-2-\alpha),\ (K-2)\alpha(m-1-\alpha)+K\alpha\}$. Since $\alpha+a^*\le2a^*-1\le m-2$, we have $\alpha(m-2-\alpha)\le a^*(m-2-a^*)$ and $\alpha(m-1-\alpha)\le a^*(m-1-a^*)$. If $K\ge2$, this gives $\Gamma(\alpha)\le\Gamma(a^*)$. If $K=1$, the first expression is the maximum, because $t\ge1$, and again $\Gamma(\alpha)\le\Gamma(a^*)$. Use (a).
 
 \emph{(c) $\alpha>m/2$.} Let $\beta=m-\alpha=t+1$, so $2\le\beta<m/2$, and $\delta=2\alpha-m=\alpha-1-t\ge1$. We show $\Gamma(\alpha)\le\Gamma(\beta)$; then (a) or (b), applied to $\beta$, finishes the proof. As $m-1-\beta=\alpha-1$ and $(t+1)(\alpha-1)-\alpha t=\delta$,
 \[
@@ -409,26 +448,536 @@ $X\ge t\delta\sigma_{t+2}-\delta S(t+1)\ge3t\delta\ge2\delta$. Now suppose $\sig
 \end{proof}
 
 
+\section{Consequences and remarks}\label{sec:cons}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted} for $K=0$ and of Corollary~\ref{cor:range}]
+Lemma~\ref{lem:sum} and its proof hold for $K=0$, and then all terms of the last sum are at most $0$. So $W(H,x,0)=\Mo(H)\le f(m)=g(a^*)=A_0(a^*,m-a^*)\le F(m,0)$, since $a^*\ge2$ for $m\ge5$.
+
+Let $K\ge1$ and $m\ge7$. All numbers $A_K(a,b)$ and $B_K(a,b)$ with $a+b=m$ are values $W(S_{a,b},x,K)$. By the proof of Theorem~\ref{thm:weighted}, each of them is at most $A_K(a^*,m-a^*)$ or at most $B_K(a,m-a)$ for some $a$ with $a^*\le a\le m/2$. Moreover
+$B_K(a^*,m-a^*)\ge g(a^*)+Ka^*(m-2-a^*)$, by $|z|\ge z$, and $a^*(m-2-a^*)\ge m-1$: for $m=7$ both sides are $6$, and for $m\ge8$ the left side is at least $\frac{m-1}3\cdot\frac{2m-7}3\ge m-1$. So $B_K(a^*,m-a^*)\ge A_K(a^*,m-a^*)$. Hence $F(m,K)$ is the maximum of $B_K(a,m-a)$ over $a^*\le a\le m/2$, and Corollary~\ref{cor:range} follows from Theorem~\ref{thm:cutfull}.
+\end{proof}
+
+\begin{remark}
+The inequality $\Mo(H)\le f(m)$ obtained here for $K=0$ is the theorem of Chen, Liu, Ren and Wang~\cite{CLRW}, and the proof is, up to presentation, the first step of their argument. We make no claim to it.
+\end{remark}
+
+\begin{remark}
+For fixed $k$ and $n\to\infty$ the maximum in Corollary~\ref{cor:range} is attained near $a=n/3$, and a short calculation gives
+$M(n,k)=\frac4{27}n^3-\frac29(k+1)n^2+O_k(n)$. As $f(n)=\frac4{27}n^3-\frac29n^2+O(n)$, each required cut edge lowers the maximum by about $\frac29n^2$. On the other hand, if $m\ge7$ is fixed and $k$ is large, then $B_k(a,m-a)=k\,a(m-a)+O_m(1)$ and the maximum is attained at $a=\lfloor m/2\rfloor$.
+\end{remark}
+
+\begin{remark}
+The graphs attaining $M(n,k)$ need not be unique, and we do not determine all of them. For
+instance the $4$-cycle with $n-4$ pendant edges at one vertex attains $M(n,n-4)$ for every $n\ge8$, since $W(C_4,x,K)=4K=F(4,K)$ for $K\ge4$, and so does $S_{2,2}$ with $n-4$ pendant edges at a vertex of degree~$2$.
+\end{remark}
+
+\begin{remark}\label{rem:hos}
+Theorem~3.1 of~\cite{Hos} states that $\Mo(G)\le k(n-2)+k(n-k-1)$ for every connected graph on $n$ vertices with exactly $k$
+cut edges, with equality only for $K_{n-k}$ with $k$ pendant edges at one vertex. For $n-k=3$ the bound equals $M(n,k)$, but for all $n-k\ge4$ it is smaller than $M(n,k)$, since $F(m,k)\ge A_k(2,m-2)>k(m-1)$ for $m\ge4$. For $n=5$, $k=1$, the
+graph obtained from $K_4$ by deleting one edge and attaching a pendant vertex to a vertex of degree $3$ has exactly one cut edge
+and Mostar index $10=M(5,1)$, while the stated bound is $6$. The proof in~\cite{Hos} uses the claim that adding an edge between two
+non-adjacent vertices increases the Mostar index, which fails already for $P_3$ (Mostar index $2$) and $K_3$ (Mostar index $0$).
+A different upper bound for $M(n,k)$ was stated by Asmat~\cite[Theorem~4]{Asm}; Liu, Chen and Jahanbani~\cite{LCJ} showed that
+it fails for $n=4$, $k=1$ (a triangle with a pendant vertex has Mostar index $4$) and kept only the general bound
+$\Mo(G)\le|E(G)|(n-2)$. Neither paper determines $M(n,k)$.
+\end{remark}
+
+\section{Computational checks}\label{sec:comp}
+
+The proof of Theorem~\ref{thm:cutfull} uses no computation except the finite check behind Table~\ref{tab:V} (cases $m\le11$ of Lemma~\ref{lem:V}); it is a few lines of code. As safeguards we ran the following checks. Code and results are included as ancillary files.
+\begin{itemize}
+\item \emph{Exhaustive check of Theorem~\ref{thm:weighted} for $m\le11$.} For every $2$-edge-connected graph $H$ on $m\le11$ vertices ($902{,}818{,}087$ of them for $m=11$, generated with nauty's \texttt{geng}~\cite{nauty}), every $x$ and every integer $K\ge0$, $W(H,x,K)\le F(m,K)$, where $K\ge1$ if $m\le4$. For $K\ge m-2$, $W(H,x,K)=\sum_e|c_e+K\eta_e|$ with integers $|c_e|\le m-2$ and $\eta_e\in\{-1,0,1\}$ is a linear function of $K$, and $F(m,K)$ is a maximum of finitely many linear functions of $K$. So all $K$ are covered by checking $K\le m-2$, the breakpoints of $F(m,\cdot)$ beyond $m-2$, and that the slope of $W(H,x,\cdot)$ is at most the largest slope of $F(m,\cdot)$, which we did.
+\item \emph{Exhaustive check of Theorem~\ref{thm:cutfull} for $n\le11$.} The maximum of $\Mo$ over all connected graphs on $n\le11$ vertices (about $1.02\times10^9$ graphs) with $k$ cut edges equals the formula for all $4\le n\le11$, $1\le k\le n-3$.
+\item \emph{Lemmas~\ref{lem:sum} and~\ref{lem:conf}.} For every connected graph on $5\le m\le8$ vertices, every $x$ and every $0\le K\le2m+6$, $W(H,x,K)\le f(m)+\Theta(\mathcal C)\le F(m,K)$ for the configuration $\mathcal C$ of Lemma~\ref{lem:conf}.
+\item \emph{Configurations.} Simulated annealing over all configurations, not only those that come from graphs, for $m\in\{5,\dots,10,12,14\}$ and at least six values of $K$ for each $m$, never exceeded $F(m,K)-f(m)$ and reached it in every case. With $L_1,L_2,L_3$ non-empty and some $A_i\ne\emptyset$, $i\in L_3$, prescribed, it always stayed below.
+\item \emph{Larger cores.} Simulated annealing over graphs for $m\in\{12,\dots,16,18,20,22,24,26\}$ and ten or eleven values of $K$ for each $m$ never exceeded $F(m,K)$ and reached it in every case.
+\item \emph{Arithmetic.} The inequality $V\ge0$ of Lemma~\ref{lem:V} was evaluated for $12\le m<200$, all $\alpha$ and $\rho$ and several $K$, and Lemma~\ref{lem:Gamma} for $5\le m<60$ and all $K<4m$.
+\end{itemize}
+The checks for the appendix are described at its end.
+
+\appendix
+\section{The maximum of the Mostar index by Kelmans shifting}\label{app:shift}
+
+Appendices~\ref{app:shift}--\ref{app:checks} are independent of Sections~\ref{sec:reduction}--\ref{sec:comp}. They use $\Mo$, $S_{a,b}$ and $f(n)$ from the introduction; all other notation is defined anew. They prove the following three statements.
+
+\begin{theorem}\label{thm:Lbound}
+For every graph $H$ on $n\ge 2$ vertices, connected or not,
+\[
+\Moss(H):=\sum_{uv\in E(H)}\Bigl(n-2\min\{d(u),d(v)\}+|N(u)\cap N(v)|\Bigr)\le f(n).
+\]
+\end{theorem}
+
+\begin{theorem}[Chen, Liu, Ren and Wang~\cite{CLRW}]\label{thm:main}
+Let $G$ be a connected graph on $n\ge 3$ vertices. Then $\Mo(G)\le f(n)$, with equality if and only if $G\cong S_{a,n-a}$
+with $a=\lfloor n/3\rfloor$, or, only when $n\equiv 2\pmod 3$, with $a=\lfloor n/3\rfloor+1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:universal}
+Let $n\ge 3$. Every graph on $n$ vertices with $\Moss(G)=f(n)$ has a universal vertex.
+\end{theorem}
+
+\medskip\noindent\textbf{Background and credit.} The trivial bound is $\Mo(G)<n^3/2$. Geneson and Tsai~\cite{GT} proved
+$\Mo(G)\le\frac{5}{24}(1+o(1))n^3$, and Miklavi\v{c}, Pardey, Rautenbach and Werner~\cite{MPRW} improved this to
+$\Mo(G)\le(\frac{2}{\sqrt3}-1)n^3\approx 0.1547n^3$. Both proofs bound $\Mo(G)$ by
+$\Mos(G)=\sum_{uv\in E(G)}(n-\min\{d(u),d(v)\})$, and~\cite{MPRW} shows that the maximum of $\Mos$ exceeds $\frac{4}{27}n^3$ by
+order $n^3$. The same authors proved the conjecture of~\cite{DMSTZ} within split graphs and studied the bipartite analogue~\cite{MPRW2}. They also suggested~\cite{MPRW} proving that some maximiser has a universal
+vertex, which reduces the problem to diameter~$2$, where $\Mo(G)$ equals the irregularity
+$\sum_{uv\in E(G)}|d(u)-d(v)|$, whose maximum is known~\cite{Alb,ACD}. In his thesis, Werner~\cite[Appendix
+C.2]{W}, reporting unpublished joint work with Pardey and Rautenbach, introduced the sharper bound $\Moss$, proved $\Mo(G)\le\Moss(G)\le\Mos(G)$, showed that some graph of maximum $\Moss$ has a universal vertex, and stated that
+determining the maximum of $\Moss$ remains open. It is now determined, by Theorem~\ref{thm:Lbound} and also by the argument of Chen et al., as explained next.
+
+Theorem~\ref{thm:main} is due to Chen et al.~\cite{CLRW}; it confirms Conjecture~20 of~\cite{DMSTZ}. Their argument bounds a weighted sum that, for equal
+weights, is $\Moss(G)$, for every graph $G$; so it also gives Theorem~\ref{thm:Lbound}, although it is not phrased in
+terms of $\Moss$. Its equality conditions (Lemma~2.2 and Proposition~3.1 of~\cite{CLRW}) also give Theorem~\ref{thm:universal}: they force every vertex except the last one in a degree order to have a later neighbour,
+which makes the graph connected, and the rest of their argument then yields a universal vertex. This consequence is not
+stated in~\cite{CLRW}. The proofs below were written in early December 2026, before we learned of~\cite{CLRW}, and use a different method. For vertices $x,y$, the Kelmans
+transformation~\cite{Kel,Csik} moves to $x$ every edge $yw$ with $w\notin N[x]$. If $x$ and $y$ are chosen by a
+simple degree rule, $\Moss$ does not decrease (Lemma~\ref{lem:shift}). Repeated shifts end in a threshold graph, which is in particular a split graph, and there $\Moss$ has an explicit form (Lemma~\ref{lem:splitL}). The shifting argument is new as far as we know.
+
+\section{\texorpdfstring{Notation and the bound $\Mo\le\Moss$}{Notation and the bound Mo <= Mo**}}
+
+For a graph $G$ we write $V=V(G)$, $n=|V|$, $E=E(G)$, $N(v)$ and $N[v]=N(v)\cup\{v\}$ for the open and closed
+neighbourhoods, $d(v)=|N(v)|$, and $T(G)$ for the number of triangles. For an edge $uv$ let $c_{uv}=|N(u)\cap N(v)|$ and
+let $\gamma_{uv}$ be the number of vertices adjacent to neither $u$ nor $v$. For disjoint sets $X,Y$ let $e(X)$ be the
+number of edges inside $X$ and $e(X,Y)$ the number of edges between $X$ and $Y$. The quantity $\Moss$ is defined by the
+displayed formula above for every graph, connected or not. We write
+\[
+\Moss(G)=\sum_{uv\in E}\ell(uv),\qquad \ell(uv)=n-2\min\{d(u),d(v)\}+c_{uv}.
+\]
+Since every triangle contains three edges, $\sum_{uv\in E}c_{uv}=3T(G)$, and therefore
+\begin{equation}\label{eq:Lform}
+\Moss(G)=n|E|+3T(G)-2\Sigma(G),\qquad \Sigma(G)=\sum_{uv\in E}\min\{d(u),d(v)\}.
+\end{equation}
+
+\begin{lemma}[Werner, Pardey, Rautenbach~\cite{W}]\label{lem:MoL}
+Let $G$ be connected and $uv\in E(G)$. Then $|n_G(u,v)-n_G(v,u)|\le |d(u)-d(v)|+\gamma_{uv}=\ell(uv)$. In particular
+$\Mo(G)\le\Moss(G)$. If moreover $G$ has diameter at most $2$, then $|n_G(u,v)-n_G(v,u)|=|d(u)-d(v)|$.
+\end{lemma}
+
+\begin{proof}
+Partition $V\setminus\{u,v\}$ into $C=N(u)\cap N(v)$, $A=N(u)\setminus N[v]$, $B=N(v)\setminus N[u]$ and the set $W$ of
+vertices adjacent to neither, with $|A|=\alpha$, $|B|=\beta$, $|W|=\gamma_{uv}$. Vertices of $C$ are at distance $1$ from
+both $u$ and $v$. Vertices of $A$ are at distance $1$ from $u$ and $2$ from $v$; vertices of $B$ are at distance $1$ from
+$v$ and $2$ from $u$. Let $w_u$ and $w_v$ be the numbers of vertices of $W$ strictly closer to $u$ and to $v$,
+respectively, so $w_u+w_v\le\gamma_{uv}$. Counting $u$ and $v$ themselves,
+\[
+n_G(u,v)-n_G(v,u)=(1+\alpha+w_u)-(1+\beta+w_v)=(\alpha-\beta)+(w_u-w_v),
+\]
+so $|n_G(u,v)-n_G(v,u)|\le|\alpha-\beta|+\gamma_{uv}$. As $\alpha=d(u)-1-c_{uv}$ and $\beta=d(v)-1-c_{uv}$ we have
+$|\alpha-\beta|=|d(u)-d(v)|$, and $\gamma_{uv}=n-2-\alpha-\beta-c_{uv}=n-d(u)-d(v)+c_{uv}$. Hence
+$|d(u)-d(v)|+\gamma_{uv}=n-2\min\{d(u),d(v)\}+c_{uv}=\ell(uv)$. Summing over all edges gives $\Mo(G)\le\Moss(G)$.
+If $G$ has diameter at most $2$, every vertex of $W$ is at distance exactly $2$ from both $u$ and $v$, so $w_u=w_v=0$ and
+$n_G(u,v)-n_G(v,u)=\alpha-\beta=d(u)-d(v)$.
+\end{proof}
+
+\section{Shifting}
+
+\subsection{Incomparable pairs and the shift}
+Two distinct vertices $x,y$ are \emph{incomparable} if $N(y)\setminus N[x]\ne\emptyset$ and $N(x)\setminus N[y]\ne\emptyset$,
+and \emph{comparable} otherwise. Let $P(G)$ be the set of vertices that are incomparable with at least one other vertex.
+
+For distinct $x,y$ let $A=N(y)\setminus N[x]$, $B=N(x)\setminus N[y]$ and $C=N(x)\cap N(y)$; these are pairwise disjoint and
+do not contain $x$ or $y$. Let $p=|A|$, $q=|B|$, and $\varepsilon=1$ if $xy\in E$ and $\varepsilon=0$ otherwise. Then
+\[
+d(x)=q+|C|+\varepsilon,\qquad d(y)=p+|C|+\varepsilon.
+\]
+The \emph{shift of $y$ into $x$} is the graph $G'$ obtained from $G$ by deleting the edge $ya$ and adding the edge $xa$
+for every $a\in A$ (this is the Kelmans transformation~\cite{Kel}). Since $a\notin N[x]$ the added edges are new. In
+$G'$ the vertex $x$ has degree $d(x)+p$, the vertex $y$ has degree $d(y)-p$, every vertex of $A$ exchanges its neighbour $y$
+for $x$, and all other neighbourhoods are unchanged. In particular $G'$ has as many edges as $G$, and every vertex other than $x,y$ has the
+same degree in $G'$ as in $G$.
+
+\begin{lemma}\label{lem:shift}
+Let $G$ be a graph with $P(G)\ne\emptyset$. Choose $x\in P(G)$ of maximum degree among the vertices of $P(G)$, and choose
+$y$ of maximum degree among the vertices incomparable with $x$. Let $G'$ be the shift of $y$ into $x$, with $A,B,C,p,q,\varepsilon$
+as above. Then $\Moss(G')\ge\Moss(G)$. More precisely, if $\varepsilon=0$ then $\Moss(G')-\Moss(G)\ge 3e(A,B)\ge0$, and if
+$\varepsilon=1$ then $\Moss(G')-\Moss(G)\ge e(A,B)+2p\ge 2$.
+\end{lemma}
+
+We call the shift in Lemma~\ref{lem:shift} a \emph{rule shift}. Connectivity is not used in the lemma.
+
+\begin{proof}
+Since $x,y$ are incomparable, $p,q\ge1$. Since $y\in P(G)$, the choice of $x$ gives $d(y)\le d(x)$, that is, $p\le q$.
+
+\emph{Step 1: every vertex of $A\cup B$ is in $P(G)$, hence has degree at most $d(x)$.} Let $a\in A$ and $b\in B$. Then
+$a\ne b$, because $A\subseteq N(y)$ and $B\cap N(y)=\emptyset$. Moreover $y\in N(a)$, and $y\notin N[b]$ because $b\ne y$ and
+$b\notin N(y)$; so $y\in N(a)\setminus N[b]$. Similarly $x\in N(b)\setminus N[a]$. Hence $a$ and $b$ are incomparable, and
+as $A,B\ne\emptyset$, every vertex of $A\cup B$ lies in $P(G)$.
+
+\emph{Step 2: triangles.} A triangle of $G$ that is destroyed contains an edge $ya$ with $a\in A$, and its third vertex $z$
+lies in $N(y)\cap N(a)$. Here $z\ne x$ since $a\notin N(x)$, so $z\in A\cup C$. Thus exactly $e(A)+e(A,C)$ triangles are
+destroyed (a triangle $yaa'$ with $a,a'\in A$ is counted once, through the edge $aa'$). A triangle of $G'$ that is created contains an edge $xa$ with $a\in A$, and its third vertex lies in
+$N_{G'}(x)\cap N_{G'}(a)$; it is not $y$, which is no longer adjacent to $a$, so it lies in $(A\cup B\cup C)\cap N(a)$.
+Thus exactly $e(A)+e(A,B)+e(A,C)$ triangles are created. No other triangle changes, so $T(G')-T(G)=e(A,B)$.
+
+\emph{Step 3: the sum $\Sigma$.} Only the degrees of $x$ and $y$ change, so only the terms of edges at $x$ or $y$ in $G$ or
+$G'$ can change. We compare them edge by edge.
+\begin{itemize}
+\item Edge $xb$, $b\in B$: the term changes by $\sigma_b=\min\{d(x)+p,d(b)\}-\min\{d(x),d(b)\}$. By Step~1, $d(b)\le d(x)$, so
+$\sigma_b=0$.
+\item Edges $xc$ and $yc$, $c\in C$: the term of $xc$ changes by $\kappa_c=\min\{d(x)+p,d(c)\}-\min\{d(x),d(c)\}$ and the term
+of $yc$ changes by $-\kappa'_c$, where $\kappa'_c=\min\{d(y),d(c)\}-\min\{d(y)-p,d(c)\}$. With $h(t)=\min\{\max\{t,0\},p\}$
+we have $\kappa_c=h(d(c)-d(x))$ and $\kappa'_c=h(d(c)-d(y)+p)$. Since $h$ is non-decreasing and $d(y)-p\le d(x)$, we get
+$\kappa_c\le\kappa'_c$.
+\item The edge $ya$ ($a\in A$) is replaced by $xa$, changing the sum by $t_a=\min\{d(x)+p,d(a)\}-\min\{d(y),d(a)\}$.
+\item If $\varepsilon=1$, the term of $xy$ changes by $\min\{d(x)+p,d(y)-p\}-\min\{d(x),d(y)\}=(d(y)-p)-d(y)=-p$.
+\end{itemize}
+Hence $\Sigma(G')-\Sigma(G)=\sum_{c\in C}(\kappa_c-\kappa'_c)+\sum_{a\in A}t_a-\varepsilon p\le\sum_{a\in A}t_a-\varepsilon p$.
+As $n$ and $|E|$ do not change, \eqref{eq:Lform} gives
+\begin{equation}\label{eq:dL}
+\Moss(G')-\Moss(G)\ \ge\ 3e(A,B)-2\sum_{a\in A}t_a+2\varepsilon p.
+\end{equation}
+
+\emph{Step 4: the terms $t_a$.} Let $a\in A$. Since $d(x)+p\ge d(y)$, we have $t_a\ge0$. If $d(a)\le d(y)$, then $t_a=0$.
+Otherwise $d(y)<d(a)\le d(x)$ by Step~1, so $t_a=d(a)-d(y)$. Then $a$ is comparable with $x$, since otherwise $a$ would be a
+vertex incomparable with $x$ of larger degree than $y$. As $a\notin N[x]$, comparability of $a$ and $x$ means
+$N(a)\subseteq N(x)$ or $N(x)\subseteq N(a)$.
+\begin{itemize}
+\item If $N(x)\subseteq N(a)$, then $d(a)\le d(x)$ forces $N(a)=N(x)$. So $y\in N(a)=N(x)$, that is $\varepsilon=1$, and $a$ is
+adjacent to every vertex of $B$. Hence $t_a=d(a)-d(y)\le d(x)-d(y)=q-p\le q=|N(a)\cap B|$.
+\item If $N(a)\subseteq N(x)$, then $y\in N(a)\subseteq N(x)$, so $\varepsilon=1$ and $N(a)\subseteq B\cup C\cup\{y\}$. Hence
+$d(a)\le|N(a)\cap B|+|C|+1$ and $t_a=d(a)-d(y)\le|N(a)\cap B|+|C|+1-(p+|C|+1)\le|N(a)\cap B|$.
+\end{itemize}
+So $t_a>0$ only if $\varepsilon=1$, and always $t_a\le|N(a)\cap B|$.
+
+\emph{Step 5.} If $\varepsilon=0$, all $t_a$ vanish and~\eqref{eq:dL} gives $\Moss(G')-\Moss(G)\ge3e(A,B)\ge0$. If
+$\varepsilon=1$, then $\sum_{a\in A}t_a\le\sum_{a\in A}|N(a)\cap B|=e(A,B)$, and~\eqref{eq:dL} gives
+$\Moss(G')-\Moss(G)\ge e(A,B)+2p\ge2$.
+\end{proof}
+
+\begin{remark}
+The choice rule matters: for other incomparable pairs a shift can decrease $\Moss$. In the path $1\,2\,3\,4$ the vertices $1$
+and $4$ are incomparable, $\Moss(P_4)=4$, and shifting $4$ into $1$ gives $K_3$ plus an isolated vertex, with $\Moss=3$.
+(The rule picks $x=2$ or $x=3$ instead.)
+\end{remark}
+
+\begin{lemma}\label{lem:terminate}
+Starting from any graph $G$ and applying rule shifts as long as $P\ne\emptyset$, one reaches after finitely many steps a
+graph $G^*$ on the same vertex set with $P(G^*)=\emptyset$ and $\Moss(G^*)\ge\Moss(G)$.
+\end{lemma}
+
+\begin{proof}
+A shift changes $\sum_v d(v)^2$ by $(d(x)+p)^2+(d(y)-p)^2-d(x)^2-d(y)^2=2p(d(x)-d(y))+2p^2=2pq\ge2$. This sum is at most
+$n(n-1)^2$, so the process stops. By Lemma~\ref{lem:shift}, $\Moss$ never decreases.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+If $P(G)=\emptyset$, then $G$ is a split graph: $V$ can be partitioned into a clique and an independent set.
+\end{lemma}
+
+\begin{proof}
+By F\"oldes and Hammer~\cite{FH}, a graph is split if and only if it has no induced subgraph isomorphic to $2K_2$, $C_4$ or
+$C_5$. Each of these contains an incomparable pair, and the witnessing vertices are vertices of $G$, so the pair is
+incomparable in $G$ as well: in $2K_2$ with edges $ab,cd$ take $a,c$ (witnesses $b$ and $d$); in the $4$-cycle $abcda$ take
+$a,b$ (witnesses $d$ and $c$); in the $5$-cycle $abcdea$ take $a,b$ (witnesses $e$ and $c$).
+\end{proof}
+
+Graphs with $P(G)=\emptyset$ are exactly the threshold graphs of Chv\'atal and Hammer~\cite{CH} (see~\cite{MP}); we only need
+Lemma~\ref{lem:split}.
+
+\section{Split graphs}
+
+\begin{lemma}\label{lem:g}
+Let $n\ge2$ and $g(a)=a(n-a)(n-a-1)$ for $1\le a\le n-1$. Then $g(a+1)-g(a)=(n-a-1)(n-3a-2)$ for $1\le a\le n-2$.
+Consequently $g$ attains its maximum $f(n)$ exactly at $a=\lfloor n/3\rfloor$, and additionally at $a=\lfloor n/3\rfloor+1$
+when $n\equiv2\pmod3$. Moreover $f(3m)=2m^2(2m-1)$, $f(3m+1)=2m^2(2m+1)$ and $f(3m+2)=2m(m+1)(2m+1)$.
+\end{lemma}
+
+\begin{proof}
+The difference formula is a direct expansion. For $n=2$ the only value is $g(1)=0=f(2)$, so let $n\ge3$. For $1\le a\le n-2$ the factor $n-a-1$ is positive, so $g(a+1)-g(a)$ is
+positive for $a<(n-2)/3$, zero for $a=(n-2)/3$ and negative for $a>(n-2)/3$. Hence $g$ is maximised exactly at
+$a=\lceil(n-2)/3\rceil=\lfloor n/3\rfloor$, and also at $a=(n-2)/3+1$ when $(n-2)/3$ is an integer, i.e.\ when
+$n\equiv2\pmod3$. Evaluating $g(\lfloor n/3\rfloor)$ gives the three formulas.
+\end{proof}
+
+
+\begin{lemma}\label{lem:splitL}
+Let $G$ be a split graph on $n$ vertices with at least one edge, and let $V=K\cup S$ be a partition into a clique $K$ with
+$k=|K|\ge1$ and an independent set $S$ with $s=|S|=n-k$. For $v\in S$ let $r_v=d(v)\in[0,k]$. Then there are an integer
+$\lambda$ with $0\le \lambda\le k$ and a number $\Psi$, both depending only on $n$ and $k$, such that, with
+\[
+\psi(r)=\tfrac12\,r\,(2n-3-4\lambda-r)\quad\text{and}\quad R=\tbinom k2+\lambda(\lambda+1),
+\]
+we have
+\begin{enumerate}
+\item[(a)] $\psi(r)\le\Psi$ for every integer $0\le r\le k$;
+\item[(b)] $\Moss(G)\le\sum_{v\in S}\psi(r_v)+sR$;
+\item[(c)] $s(\Psi+R)\le f(n)$.
+\end{enumerate}
+In particular $\Moss(G)\le f(n)$. One may take $\lambda=k$ and $\Psi=\psi(k)=\frac12k(2n-3-5k)$ if $6k\le2n-3$, and
+$\lambda=\lfloor(n-1)/3\rfloor$ and $\Psi=\frac12\lfloor \mu^2/4\rfloor$ with $\mu=2n-3-4\lambda$ if $6k>2n-3$.
+\end{lemma}
+
+\begin{proof}
+For $u\in K$ let $t_u=|N(u)\cap S|$, and let $t_{(1)}\ge\dots\ge t_{(k)}$ be these numbers in non-increasing order. Then
+$\sum_{v\in S}r_v=\sum_{u\in K}t_u$, and $d(u)=k-1+t_u$ for $u\in K$.
+
+\emph{Edges between $K$ and $S$.} Let $u\in K$, $v\in S$, $uv\in E$. Then $d(v)=r_v\le k\le k-1+t_u=d(u)$, and the common
+neighbours of $u$ and $v$ are the vertices of $N(v)\setminus\{u\}\subseteq K$, so $c_{uv}=r_v-1$. Hence
+$\ell(uv)=n-1-r_v$, and the edges at $v$ contribute $r_v(n-1-r_v)$.
+
+\emph{Edges inside $K$.} Let $u,w\in K$. Then $\min\{d(u),d(w)\}=k-1+\min\{t_u,t_w\}$ and $c_{uw}=k-2+t_{uw}$, where $t_{uw}$
+is the number of common neighbours of $u$ and $w$ in $S$. Hence $\ell(uw)=s-2\min\{t_u,t_w\}+t_{uw}$. Now
+$\sum_{\{u,w\}\subseteq K}t_{uw}=\sum_{v\in S}\binom{r_v}2$, and $\sum_{\{u,w\}\subseteq K}\min\{t_u,t_w\}=\sum_{j=1}^k(j-1)t_{(j)}$,
+since $t_{(j)}$ is the smaller value in its pairs with $t_{(1)},\dots,t_{(j-1)}$ (ties broken by position).
+
+Adding up, and using $r(n-1-r)+\binom r2=\frac12r(2n-3-r)=:\varphi(r)$ and $\binom k2=\sum_{j=1}^k(j-1)$,
+\begin{equation}\label{eq:splitL}
+\Moss(G)=\sum_{v\in S}\varphi(r_v)+\sum_{j=1}^k(j-1)\bigl(s-2t_{(j)}\bigr).
+\end{equation}
+Let $\lambda$ be any integer with $0\le \lambda\le k$. Subtracting $2\lambda\bigl(\sum_{v\in S}r_v-\sum_{j}t_{(j)}\bigr)=0$ from~\eqref{eq:splitL},
+\[
+\Moss(G)=\sum_{v\in S}\psi(r_v)+\sum_{j=1}^k\Bigl((j-1)s+\bigl(2\lambda-2(j-1)\bigr)t_{(j)}\Bigr).
+\]
+Each summand of the second sum is linear in $t_{(j)}\in[0,s]$, so it is at most $(j-1)s+s\,(2\lambda-2(j-1))^+$. Since $\lambda\le k$,
+$\sum_{j=1}^k(2\lambda-2j+2)^+=2\lambda+(2\lambda-2)+\dots+2=\lambda(\lambda+1)$. This proves~(b) for every integer $0\le \lambda\le k$.
+
+\emph{Case $6k\le2n-3$.} Take $\lambda=k$. The quadratic $\psi(r)=\frac12r(2n-3-4k-r)$ is increasing for $r\le\frac12(2n-3-4k)$,
+and $\frac12(2n-3-4k)\ge k$ by the case assumption, so $\Psi=\psi(k)=\frac12k(2n-3-5k)$ satisfies~(a). Then
+\[
+\Psi+R=\tfrac12k(2n-3-5k)+\tfrac12k(k-1)+k(k+1)=k(n-1-k),
+\]
+so $s(\Psi+R)=k(n-k)(n-k-1)\le f(n)$.
+
+\emph{Case $6k>2n-3$.} Write $n=3m$, $3m+1$ or $3m+2$. Then $k>\frac n3-\frac12$ gives $k\ge m$, $k\ge m$ and $k\ge m+1$,
+respectively. Take $\lambda=\lfloor(n-1)/3\rfloor$, that is $\lambda=m-1$, $m$, $m$; so $\lambda\le k$. Then $\mu=2n-3-4\lambda$ equals $2m+1$, $2m-1$,
+$2m+1$. For every integer $r$, $r(\mu-r)\le\lfloor \mu^2/4\rfloor$, so $\Psi=\frac12\lfloor \mu^2/4\rfloor$ satisfies~(a); here
+$\lfloor \mu^2/4\rfloor=m(m+1)$, $m(m-1)$, $m(m+1)$. Writing $k=m+j$, $m+j$, $m+1+j$ with an integer $j\ge0$ (so
+$s=2m-j$, $2m+1-j$, $2m+1-j$), a direct expansion of $2s(\Psi+R)$ gives, for $n=3m$, $3m+1$, $3m+2$ respectively,
+\begin{align*}
+&(2m-j)\bigl(4m^2-2m+2mj+j^2-j\bigr)&&=2f(n)-j^2(j-1),\\
+&(2m+1-j)\bigl(4m^2+2mj+j^2-j\bigr)&&=2f(n)-j(j-1)^2,\\
+&(2m+1-j)\bigl(4m^2+4m+2mj+j^2+j\bigr)&&=2f(n)-(j-1)j(j+1),
+\end{align*}
+using the values of $f$ from Lemma~\ref{lem:g}. Each correction term is non-negative for every integer $j\ge0$, which
+proves~(c).
+\end{proof}
+
+
+\section{Proof of the upper bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lbound}]
+Let $H$ be a graph on $n\ge2$ vertices. If $n=2$, then $H$ is $K_2$ or edgeless and $\Moss(H)=0=f(2)$; so let $n\ge3$. By Lemma~\ref{lem:terminate} there is a graph $H^*$ on $n$ vertices with
+$P(H^*)=\emptyset$ and $\Moss(H)\le\Moss(H^*)$. By Lemma~\ref{lem:split}, $H^*$ is a split graph. If $H^*$ has no edge,
+$\Moss(H^*)=0\le f(n)$; otherwise $\Moss(H^*)\le f(n)$ by Lemma~\ref{lem:splitL}.
+\end{proof}
+
+\begin{lemma}\label{lem:split-value}
+For $a\ge1$, $b\ge1$ and $n=a+b$, $\Mo(S_{a,b})=\Moss(S_{a,b})=ab(b-1)=g(a)$.
+\end{lemma}
+
+\begin{proof}
+$S_{a,b}$ has diameter at most $2$. By Lemma~\ref{lem:MoL}, each edge $uv$ contributes $|d(u)-d(v)|$ to $\Mo$. Edges inside the
+clique contribute $0$, and each of the $ab$ edges between the clique and the independent set contributes
+$(n-1)-a=b-1$. Every edge has $\gamma_{uv}=0$, so the same value is obtained for $\Moss$.
+\end{proof}
+
+\begin{proof}[Proof of the bound in Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:MoL} and Theorem~\ref{thm:Lbound}, $\Mo(G)\le\Moss(G)\le f(n)$ for every connected $G$ on $n$ vertices, and
+by Lemmas~\ref{lem:split-value} and~\ref{lem:g} the bound is attained by $S_{a,n-a}$ for $a=\lfloor n/3\rfloor$.
+\end{proof}
+
+\section{The extremal graphs}
+
+\subsection{\texorpdfstring{Every graph with $\Moss=f(n)$ has a universal vertex}{Every graph with Mo** = f(n) has a universal vertex}}
+
+\begin{lemma}\label{lem:isolated}
+Let $n\ge5$. If $P(H)=\emptyset$ and $H$ has an isolated vertex, then $\Moss(H)<f(n)$.
+\end{lemma}
+
+\begin{proof}
+If $H$ has no edge, $\Moss(H)=0<f(n)$. Otherwise take a split partition $V=K\cup S$ (Lemma~\ref{lem:split}); $K\ne\emptyset$
+because $S$ is independent and $H$ has an edge. Let $z$ be isolated. If $z\in K$, then $K=\{z\}$, since every other vertex of
+$K$ would be a neighbour of $z$, and then $H$ has no edge; this case is excluded. So $z\in S$ and $r_z=0$, $\psi(0)=0$. By
+Lemma~\ref{lem:splitL},
+\[
+\Moss(H)\le\sum_{v\in S\setminus\{z\}}\psi(r_v)+sR\le(s-1)\Psi+sR=s(\Psi+R)-\Psi\le f(n)-\Psi.
+\]
+It remains to check $\Psi>0$. If $6k\le2n-3$, then $5k<2n-3$ and $\Psi=\frac12k(2n-3-5k)>0$. Otherwise
+$\Psi=\frac12\lfloor \mu^2/4\rfloor$, which is positive if and only if $\mu\ge2$; with $\mu=2m+1$, $2m-1$, $2m+1$ for $n=3m$,
+$3m+1$, $3m+2$, this holds for all $n\ge5$.
+\end{proof}
+
+\begin{lemma}\label{lem:maxdeg}
+If $P(H)=\emptyset$ and $H$ has no isolated vertex, then every vertex of maximum degree in $H$ is universal.
+\end{lemma}
+
+\begin{proof}
+Let $x$ have maximum degree and suppose some $y\ne x$ is not adjacent to $x$. As $x,y$ are comparable and non-adjacent,
+$N(y)\subseteq N(x)$ or $N(x)\subseteq N(y)$, and in the second case $d(y)\le d(x)$ forces equality; so $N(y)\subseteq N(x)$.
+As $y$ is not isolated, pick $z\in N(y)$; then $z\in N(x)$, so $z\ne x$. Now $y\in N(z)\setminus N[x]$, so comparability of $x$
+and $z$ forces $N(x)\setminus N[z]=\emptyset$, that is, $N(x)\setminus\{z\}\subseteq N(z)$. Since also $x,y\in N(z)$ and
+$x,y\notin N(x)$, we get $d(z)\ge(d(x)-1)+2>d(x)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:back}
+Let $G'$ be the shift of $y$ into $x$ in $G$ with $\varepsilon=0$. If $G'$ has a universal vertex, then so does $G$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be universal in $G'$. Only $x$, $y$ and the vertices of $A$ have different neighbourhoods in $G$ and $G'$, so it
+suffices to show $w\notin A\cup\{x,y\}$. A vertex of $A$ is not adjacent to $y$ in $G'$. The vertex $y$ is not adjacent to
+the vertices of $A\ne\emptyset$ in $G'$. The vertex $x$ is not adjacent to $y$ in $G'$, because $N_{G'}(x)=N_G(x)\cup A$,
+$y\notin N_G(x)$ as $\varepsilon=0$, and $y\notin A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+For $n=3$, the graphs on $3$ vertices have $\Moss$ equal to $0$ (edgeless), $1$ ($K_2\cup K_1$), $2$ ($P_3$) and $0$ ($K_3$), so
+only $P_3$ attains $f(3)=2$. For $n=4$, the $11$ graphs on $4$ vertices have $\Moss$ equal to $6$ ($K_{1,3}$), $5$ (paw),
+$4$ ($P_4$, diamond, $P_3\cup K_1$, $2K_2$), $3$ ($K_3\cup K_1$), $2$ ($K_2\cup2K_1$) and $0$ ($C_4$, $K_4$, edgeless), so only
+$K_{1,3}$ attains $f(4)=6$. Both have a universal vertex. Now let $n\ge5$ and $\Moss(G)=f(n)$. Apply rule shifts $G=G_0,G_1,\dots,G_t=G^*$ until $P(G^*)=\emptyset$
+(Lemma~\ref{lem:terminate}). By Lemma~\ref{lem:shift} and Theorem~\ref{thm:Lbound},
+$f(n)=\Moss(G_0)\le\Moss(G_1)\le\dots\le\Moss(G^*)\le f(n)$, so every shift leaves $\Moss$ unchanged. By
+Lemma~\ref{lem:shift}, a shift with $\varepsilon=1$ increases $\Moss$ by at least $2$, so every shift has $\varepsilon=0$.
+Moreover $\Moss(G^*)=f(n)$, so $G^*$ has no isolated vertex by Lemma~\ref{lem:isolated} and has a universal vertex by
+Lemma~\ref{lem:maxdeg}. Applying Lemma~\ref{lem:back} $t$ times, $G$ has a universal vertex.
+\end{proof}
+
+\subsection{Equality for the Mostar index}
+
+\begin{lemma}\label{lem:cmp}
+Let $G$ be connected with diameter at most $2$ and $\Mo(G)=\Moss(G)$. Then $\gamma_{uv}=0$ for every edge $uv$, and $G$ is
+complete multipartite.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:MoL}, each edge satisfies $|n_G(u,v)-n_G(v,u)|=|d(u)-d(v)|\le|d(u)-d(v)|+\gamma_{uv}=\ell(uv)$, so equality of
+the sums forces $\gamma_{uv}=0$ for every edge. Now let $x,y,z$ be distinct with $xy\notin E$ and $yz\notin E$. If $xz\in E$,
+then $y$ is adjacent to neither $x$ nor $z$, so $\gamma_{xz}\ge1$, a contradiction. Hence non-adjacency is transitive, the
+relation ``$x=y$ or $xy\notin E$'' is an equivalence relation, its classes are independent sets, and vertices in different
+classes are adjacent.
+\end{proof}
+
+\begin{lemma}\label{lem:cmp-split}
+Let $G$ be a complete multipartite graph on $n\ge3$ vertices with $\Moss(G)=f(n)$. Then at most one part has two or more
+vertices, so $G\cong S_{a,n-a}$ for some $1\le a\le n-1$ or $G\cong K_n$.
+\end{lemma}
+
+\begin{proof}
+Two non-adjacent vertices lie in the same part and have the same neighbourhood, so they are comparable. Hence every
+incomparable pair of $G$ is adjacent. If $P(G)\ne\emptyset$, the rule shift of Lemma~\ref{lem:shift} has $\varepsilon=1$ and
+gives a graph $G'$ with $\Moss(G')\ge f(n)+2$, contradicting Theorem~\ref{thm:Lbound}. So $P(G)=\emptyset$. If two parts
+contained $\{x_1,x_2\}$ and $\{y_1,y_2\}$, then $x_1y_1x_2y_2x_1$ would be an induced $4$-cycle, in which $x_1,y_1$ are
+incomparable (witnesses $y_2$ and $x_2$). Hence at most one part has two or more vertices. If one part has $b\ge2$ vertices, then
+$b\le n-1$, since the edgeless graph has $\Moss=0<f(n)$ for $n\ge3$, and $G\cong S_{n-b,b}$; otherwise $G\cong K_n$.
+\end{proof}
+
+\begin{proof}[Proof of the equality case in Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:split-value} and~\ref{lem:g}, the graphs listed in the theorem have $\Mo=f(n)$. Conversely let $G$ be
+connected on $n\ge3$ vertices with $\Mo(G)=f(n)$.
+
+For $n=3$, the connected graphs are $P_3=S_{1,2}$ with $\Mo=2=f(3)$ and $K_3$ with $\Mo=0$. For $n=4$, $f(4)=6$ and the
+connected graphs $K_{1,3}=S_{1,3}$, $P_4$, the paw, the diamond, $C_4$ and $K_4$ have Mostar index $6,4,4,4,0,0$; so only
+$S_{1,3}$ attains $f(4)$, and $\lfloor4/3\rfloor=1$.
+
+Let $n\ge5$. By Lemma~\ref{lem:MoL} and Theorem~\ref{thm:Lbound}, $f(n)=\Mo(G)\le\Moss(G)\le f(n)$, so $\Moss(G)=f(n)$ and
+$\Mo(G)=\Moss(G)$. By Theorem~\ref{thm:universal}, $G$ has a universal vertex, hence diameter at most $2$. By
+Lemma~\ref{lem:cmp}, $G$ is complete multipartite, and by Lemma~\ref{lem:cmp-split}, $G\cong S_{a,n-a}$ or $G\cong K_n$. As
+$\Mo(K_n)=0<f(n)$, $G\cong S_{a,n-a}$ with $1\le a\le n-2$, and $g(a)=\Mo(G)=f(n)$ by Lemma~\ref{lem:split-value}. By
+Lemma~\ref{lem:g}, $a=\lfloor n/3\rfloor$, or $a=\lfloor n/3\rfloor+1$ when $n\equiv2\pmod3$.
+\end{proof}
+
+
+
+\section{Checks and remarks for the appendix}\label{app:checks}
+
+The proofs of the appendix do not depend on computation. As a safeguard, the main steps were also tested by computer; code and results are among the ancillary files. The graph lists (all graphs up to isomorphism, $n\le10$) were produced by our own generator, whose counts agree
+with the known numbers (OEIS A000088); the lists for $n=11,12$ were produced with nauty's \texttt{geng}~\cite{nauty}.
+\begin{itemize}
+\item Lemma~\ref{lem:MoL} and identity~\eqref{eq:Lform}: every connected graph with $n\le10$.
+\item Lemma~\ref{lem:shift}: for every graph (connected or not) with $P\ne\emptyset$ and $n\le10$, and for every admissible choice
+of $x$ and $y$ under the rule, $\Moss(G')\ge\Moss(G)$, with the stated gain when $\varepsilon=1$; full chains of rule shifts on
+random graphs with up to $40$ vertices.
+\item Lemma~\ref{lem:split}: the graphs with $P=\emptyset$ number $2^{n-1}$ up to isomorphism for $n\le10$, the number of threshold
+graphs.
+\item Lemma~\ref{lem:splitL}: formula~\eqref{eq:splitL} against direct computation on random split graphs; the bound (c) evaluated
+exactly for all $n\le400$ and all $k$.
+\item Theorems~\ref{thm:Lbound} and~\ref{thm:universal}: every graph with $n\le10$ satisfies $\Moss\le f(n)$, and every graph with
+$\Moss=f(n)$ has a universal vertex, with every rule shift along its chain having $\varepsilon=0$; the same for all threshold graphs
+with $n\le24$.
+\item Lemmas~\ref{lem:cmp} and~\ref{lem:cmp-split}: every connected graph with $n\le10$, diameter at most $2$ and $\Mo=\Moss$ is
+complete multipartite; every complete multipartite graph with $n\le45$ has $\Mo=\Moss\le f(n)$, with equality exactly for the
+graphs of Theorem~\ref{thm:main}.
+\item Theorem~\ref{thm:main}: for every connected graph with $n\le10$, $\Mo(G)=f(n)$ holds exactly for the graphs listed. An
+independent exhaustive computation over all $164{,}059{,}830{,}476$ connected graphs on $12$ vertices (generated with nauty's
+\texttt{geng}) found maximum $\Mo=224=f(12)$, attained only by $S_{4,8}$ (the scorer is included with the ancillary files; the
+per-part output files of that run are available from the author).
+\end{itemize}
+
+Two remarks conclude the appendix.
+
+\begin{enumerate}
+\item The graphs with $\Moss(G)=f(n)$ are not only complete split graphs: up to isomorphism there are $5$ such graphs for $n=5$
+and $11$ for $n=8$, while for $n\le10$ with $n\not\equiv2\pmod3$ the maximiser is unique. By Theorem~\ref{thm:universal} all of
+them have a universal vertex. All of them are described by the equality conditions of Chen, Liu, Ren and
+Wang~\cite[Lemma~2.2 and Proposition~3.1]{CLRW}, taken with equal weights: label the vertices so that $d_1\le\dots\le d_n$,
+breaking ties in any order, orient each edge from its earlier to its later end, and let $p_i$ be the number of later
+neighbours of $i$. Then $\Moss(G)=f(n)$ if and only if $N[i]\subseteq N[j]$ for every edge $i\to j$ and
+$\min\{\lfloor n/3\rfloor,n-i\}\le p_i\le\min\{\lfloor(n+1)/3\rfloor,n-i\}$ for every $i$; this holds for one such
+labelling exactly when it holds for all of them. We checked this description by computer against every graph with
+$3\le n\le9$ and every graph with a universal vertex for $n=10$.
+\item The rule in Lemma~\ref{lem:shift} chooses $x$ of maximum degree in $P(G)$. It would be interesting to know which other
+distance-based edge sums can be handled by the same shifting argument after a distance-free relaxation.
+\end{enumerate}
+
+
+\section*{Acknowledgements}
+We thank Florian Werner, Johannes Pardey and Dieter Rautenbach, whose bound $\Moss$ is the starting point of the appendix, and
+\v{S}tefko Miklavi\v{c} and the same authors for the suggestion to look for a universal vertex. The proofs in this paper, including the proof of Theorem~\ref{thm:cutfull}, and the computer
+checks were developed largely with an AI system. The proof of Theorem~\ref{thm:weighted} was also checked by separate instances of an AI system, which re-derived the steps and wrote their own tests; it has not yet been refereed by a human expert. The author takes full responsibility for the content.
+
 \begin{thebibliography}{99}
+
+\bibitem{Alb} M.~O.~Albertson, The irregularity of a graph, \emph{Ars Combin.} 46 (1997) 219--225.
 
 \bibitem{Asm} F.~Asmat, A novel relationship between well-known indices: Sombor, Mostar, and Zagreb indices,
 \emph{MATCH Commun. Math. Comput. Chem.} 97 (2027) 1147--1175.
 
+\bibitem{ACD} H.~Abdo, N.~Cohen, D.~Dimitrov, Graphs with maximal irregularity, \emph{Filomat} 28 (2014) 1315--1322.
+
+\bibitem{AD} A.~Ali, T.~Do\v{s}li\'c, Mostar index: results and perspectives, \emph{Appl. Math. Comput.} 404 (2021) 126245.
+
 \bibitem{CLRW} N.~Chen, M.~Liu, Z.~Ren, G.~Wang, Extremal Mostar indices of graphs of given order, arXiv:2612.45132 (2026).
+
+\bibitem{CH} V.~Chv\'atal, P.~L.~Hammer, Aggregation of inequalities in integer programming, \emph{Ann. Discrete Math.} 1 (1977)
+145--162.
+
+\bibitem{Csik} P.~Csikv\'ari, Applications of the Kelmans transformation: extremality of the threshold graphs,
+\emph{Electron. J. Combin.} 18 (2011) \#P182.
 
 \bibitem{DMSTZ} T.~Do\v{s}li\'c, I.~Martinjak, R.~\v{S}krekovski, S.~Tipuri\'c Spu\v{z}evi\'c, I.~Zubac, Mostar index,
 \emph{J. Math. Chem.} 56 (2018) 2995--3013, doi:10.1007/s10910-018-0928-z.
 
+\bibitem{FH} S.~F\"oldes, P.~L.~Hammer, Split graphs, in: \emph{Proc. 8th Southeastern Conf. on Combinatorics, Graph Theory and
+Computing}, Congr. Numer. 19 (1977) 311--315.
+
+\bibitem{GT} J.~Geneson, S.-F.~Tsai, Peripherality in networks: theory and applications, \emph{J. Math. Chem.} (2022),
+doi:10.1007/s10910-022-01345-8; arXiv:2110.04464.
+
 \bibitem{Hos} S.~M.~Hosamani, Extremal Mostar index of graphs with given number of cut edges, arXiv:2604.06839 (2026).
+
+\bibitem{Kel} A.~K.~Kelmans, On graphs with randomly deleted edges, \emph{Acta Math. Acad. Sci. Hungar.} 37 (1981) 77--88.
 
 \bibitem{Li} Y.~Li, The maximum Mostar index of connected graphs, Hexagon preprint 2612.08418 (2026), as cited in~\cite{CLRW}; not seen by the author.
 
 \bibitem{LCJ} J.-B.~Liu, Y.-P.~Chen, A.~Jahanbani, Sombor, Mostar, and Zagreb indices: corrections and new bounds,
 \emph{MATCH Commun. Math. Comput. Chem.} 98 (2027) 431--449, doi:10.46793/match.98-1.38526.
 
+\bibitem{MP} N.~V.~R.~Mahadev, U.~N.~Peled, \emph{Threshold Graphs and Related Topics}, Ann. Discrete Math. 56, North-Holland,
+1995.
+
+\bibitem{MPRW} \v{S}.~Miklavi\v{c}, J.~Pardey, D.~Rautenbach, F.~Werner, Bounding the Mostar index, \emph{Discrete Math.} 347
+(2024) 113704, doi:10.1016/j.disc.2023.113704; arXiv:2211.06682.
+
+\bibitem{MPRW2} \v{S}.~Miklavi\v{c}, J.~Pardey, D.~Rautenbach, F.~Werner, Maximizing the Mostar index for bipartite graphs and
+split graphs, \emph{Discrete Optim.}, doi:10.1016/j.disopt.2023.100768; arXiv:2210.03399.
+
 \bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014) 94--112.
 
 \bibitem{v4} T.~Boykin, A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges (2026), \url{https://github.com/Tyvonneboykin/mostar-cut-edges}.
+
+\bibitem{W} F.~Werner, \emph{On irregular and distance-unbalanced graphs}, PhD thesis, Ulm University, 2026,
+doi:10.18725/oparu-59071.
 
 \end{thebibliography}
 \end{document}

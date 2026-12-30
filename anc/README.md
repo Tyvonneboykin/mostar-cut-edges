@@ -1,4 +1,7 @@
-# Ancillary files for "A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges"
+# Ancillary files
+
+The folder allsizes/ belongs to "The maximum Mostar index of graphs with a given number of cut edges"; see its own README. Everything else belongs to
+"A Kelmans-shifting proof of the maximum Mostar index, and graphs with given cut edges".
 
 Requirements: Linux, gcc, Python 3, nauty's geng (Debian/Ubuntu package "nauty", binary nauty-geng).
 Compile and run programs outside this folder if your filesystem forbids execution.

@@ -1,0 +1,4 @@
+m=5 checked 1785  W>f+Theta:0  f+Theta>F:0 W>F:0
+m=6 checked 12768  W>f+Theta:0  f+Theta>F:0 W>F:0
+m=7 checked 125391  W>f+Theta:0  f+Theta>F:0 W>F:0
+m=8 checked 2045528  W>f+Theta:0  f+Theta>F:0 W>F:0
